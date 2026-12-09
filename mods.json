@@ -155,6 +155,29 @@
       "darner": false
     },
     {
+      "id": "pool-overhead",
+      "name": "PoolOverhead",
+      "author": "jayem1427",
+      "category": "Gameplay",
+      "summary": "A top-down camera for the pool minigame: press R3 to see the whole table while you line up a shot.",
+      "description": "Lining up a pool shot from behind the cue makes angles hard to judge. PoolOverhead puts a camera straight above the table, squared to its rails with the long sides across the screen, so you see every ball, every pocket and the aim line at once. The physics and the shot itself are untouched: it only moves the camera.\n\nPress R3 at a pool table while aiming to turn the overhead view on, and R3 again to turn it off. It steps aside for the minigame's own shot camera and comes back after each shot, and it turns off by itself when you walk away from the table. R3 is read straight from a DualSense (USB or Bluetooth); an Xbox pad's right-stick click works too. The height, the field of view and the button (r3 or l3) are in PoolOverhead.ini.\n\nPoolOverhead is a VISE plugin for game build 1.0.2.1. Open source. Made by jayem1427.",
+      "picture": "https://raw.githubusercontent.com/jayem1427/pool-overhead/main/docs/cover-16x9.png",
+      "page": "https://github.com/jayem1427/pool-overhead",
+      "github": "jayem1427/pool-overhead",
+      "asset": "^PoolOverhead-[2-9][0-9.]*[.]zip$",
+      "steps": [
+        {
+          "copy": "PoolOverhead/bin/PoolOverhead.asi",
+          "to": "plugins"
+        },
+        {
+          "copy": "PoolOverhead/bin/PoolOverhead.ini",
+          "to": "plugins"
+        }
+      ],
+      "darner": false
+    },
+    {
       "id": "window-title",
       "name": "Window Title",
       "author": "zro",
