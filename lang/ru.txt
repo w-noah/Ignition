@@ -4017,3 +4017,93 @@ Choose which version of {0} to install.
 
 Ignition puts the other version of {0} in place of this one, in the same place in the load order.
 Ignition ставит другую версию {0} вместо этой, на то же место в порядке загрузки.
+
+CHOOSE VERSION
+ВЫБРАТЬ ВЕРСИЮ
+
+larp stays on {0}, so Ignition doesn't offer its updates. Choose the newest version here to get them again.
+larp остаётся на {0}, поэтому Ignition не предлагает его обновления. Выберите здесь новейшую версию, чтобы снова их получать.
+
+Install any release of {0}, older ones included. Ignition backs up your saves first.
+Установите любой релиз {0}, в том числе старый. Ignition сначала делает копию ваших сохранений.
+
+Stop the game first, then choose the version.
+Сначала закройте игру, потом выберите версию.
+
+Ignition is installing an update. Choose the version when it's done.
+Ignition устанавливает обновление. Выберите версию, когда оно закончится.
+
+Looking up the releases of {0}…
+Ищу релизы {0}…
+
+{0} has no Windows {1} build to download.
+У {0} нет сборки Windows {1} для загрузки.
+
+Couldn't list the versions.
+Ignition не смог показать список версий.
+
+newest
+новейшая
+
+test
+тестовая
+
+larp is already on {0}.
+larp уже на {0}.
+
+Install {0}?
+Установить {0}?
+
+Ignition downloads {0}{1} from {2} and installs it in place of your larp. It backs up your saves first and keeps your settings, options and game folder.
+Ignition скачивает {0}{1} из {2} и устанавливает его вместо вашего larp. Сначала он делает копию ваших сохранений и оставляет ваши настройки, опции и папку игры.
+
+This isn't the newest version, so Ignition stops offering larp's updates. Choose the newest version here to get them again.
+Это не новейшая версия, поэтому Ignition перестаёт предлагать обновления larp. Выберите здесь новейшую версию, чтобы снова их получать.
+
+This is a test version, and it can have bugs.
+Это тестовая версия, в ней могут быть ошибки.
+
+larp stays on {0}, as you chose in Settings.
+larp остаётся на {0}, как выбрано в настройках.
+
+LARP VERSION
+ВЕРСИЯ LARP
+
+{0} and ReShade both need bin\dxgi.dll, so only one of them can be installed. Uninstall ReShade on the ReShade page first.
+{0} и ReShade оба используют bin\dxgi.dll, поэтому установлен может быть только один из них. Сначала удалите ReShade на странице ReShade.
+
+{0} uses bin\dxgi.dll, the file ReShade needs, so ReShade can't go next to it. Uninstall {0} on the Mods page to use ReShade.
+{0} использует bin\dxgi.dll, файл, который нужен ReShade, поэтому ReShade не может стоять рядом. Удалите {0} на странице модов, чтобы пользоваться ReShade.
+
+ReShade can't go in
+ReShade нельзя установить
+
+Uninstall ReShade first
+Сначала удалите ReShade
+
+Widescreen
+Широкий экран
+
+Screen size
+Размер экрана
+
+Field of view
+Поле зрения
+
+HUD width
+Ширина HUD
+
+Auto (from Resolution)
+Авто (по разрешению)
+
+From the CNF Ultrawide mod. It stretches the picture to 21:9 or 32:9 for an ultrawide monitor. Off starts the game at 16:9 and keeps the mod installed.
+Из мода CNF Ultrawide. Растягивает картинку до 21:9 или 32:9 для сверхширокого монитора. «Выкл.» запускает игру в 16:9 и оставляет мод установленным.
+
+Auto widens Resolution, so 2560 × 1440 becomes 3440 × 1440 at 21:9. Pick your monitor's own size if it isn't one of those.
+«Авто» расширяет разрешение, так что 2560 × 1440 становится 3440 × 1440 при 21:9. Выберите размер своего монитора, если его нет среди этих.
+
+Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.85 or 0.9.
+Меньше 1 приближает камеру, больше 1 отдаляет. При 32:9 попробуйте 0,85 или 0,9.
+
+How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
+Насколько широко расходятся миникарта, деньги и подсказки. Меню и карта остаются 16:9 посередине.

@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Ignition
@@ -206,6 +207,124 @@ namespace Ignition
         /// preset and auto-detect, then a row of choices each (Default, the game's own, and larp's values) with a line on
         /// what it does, cards for the upscaler and the frame generator, and a Lowest button on the groups where less work
         /// is a choice.</summary>
+        // ---- widescreen: the CNF Ultrawide mod's settings, under Resolution while the mod is installed
+
+        Control[] widescreenRows;
+        Action widescreenRead; // puts the file's values into the rows
+        static readonly string[] WideModes = { "off", "21:9", "32:9" };
+        static readonly string[] WideSizes = { "auto", "2560x1080", "3440x1440", "3840x1600", "5120x1440", "5120x2160", "3840x1080" };
+        static readonly string[] WideFov = { "0.8", "0.85", "0.9", "0.95", "1.0", "1.1", "1.2" };
+        static readonly string[] WideHud = { "16:9", "21:9", "32:9" };
+
+        /// <summary>The widescreen mod's settings file (mods\ultrawide\settings.ini in the larp folder).</summary>
+        string WideFile => Path.Combine(pkg.Root, "mods", "ultrawide", "settings.ini");
+
+        /// <summary>Whether the widescreen mod is installed (on or off).</summary>
+        bool WideInstalled()
+        {
+            try { return new ModInstaller(pkg, () => null).Installed("ultrawide") != null; }
+            catch { return false; }
+        }
+
+        /// <summary>Widescreen turned off here: the mod stays installed, but the game starts at 16:9.</summary>
+        bool WideOff => Package.ReadIni(pkg.LauncherIni).TryGetValue("ultrawide", out string v) && v.Trim().Equals("off", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>A key of the mod's settings file: its value, or null.</summary>
+        string WideGet(string key)
+        {
+            try
+            {
+                if (!File.Exists(WideFile)) return null;
+                foreach (string line in File.ReadAllLines(WideFile))
+                {
+                    string t = Regex.Replace(line, "[;#].*$", "").Trim();
+                    int eq = t.IndexOf('=');
+                    if (eq > 0 && t.Substring(0, eq).Trim().Equals(key, StringComparison.OrdinalIgnoreCase)) return t.Substring(eq + 1).Trim();
+                }
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>Sets a key of the mod's settings file, keeping its comments and other lines.</summary>
+        void WideSet(string key, string value)
+        {
+            var lines = File.Exists(WideFile) ? File.ReadAllLines(WideFile).ToList() : new List<string>();
+            var rx = new Regex(@"^\s*" + Regex.Escape(key) + @"\s*=", RegexOptions.IgnoreCase);
+            int at = lines.FindIndex(l => rx.IsMatch(l));
+            if (at >= 0) lines[at] = key + " = " + value; else lines.Add(key + " = " + value);
+            Directory.CreateDirectory(Path.GetDirectoryName(WideFile));
+            File.WriteAllLines(WideFile, lines);
+        }
+
+        /// <summary>Shows the widescreen rows while the mod is installed, with the file's values.</summary>
+        void ShowWidescreen()
+        {
+            if (widescreenRows == null) return;
+            bool have = WideInstalled();
+            if (have) widescreenRead?.Invoke();
+            foreach (var c in widescreenRows) c.Visible = have;
+        }
+
+        void AddWidescreen(Action<Control> add)
+        {
+            var mode = new Segments(new[] { L.T("Off"), "21:9", "32:9" });
+            var size = new Picker(WideSizes.Select(v => v == "auto" ? L.T("Auto (from Resolution)") : v.Replace("x", " × ")).ToArray());
+            var fov = new Picker(WideFov.Select(v => v == "1.0" ? L.F("Default ({0})", v) : v).ToArray());
+            var hud = new Segments(WideHud);
+            bool reading = false;
+            int Find(string[] values, string v, int fallback) { int i = Array.FindIndex(values, x => x.Equals((v ?? "").Trim(), StringComparison.OrdinalIgnoreCase)); return i < 0 ? fallback : i; }
+            void Enable() { size.Enabled = fov.Enabled = hud.Enabled = mode.Index != 0; }
+            widescreenRead = () =>
+            {
+                reading = true;
+                try
+                {
+                    mode.Index = WideOff ? 0 : Find(WideModes, WideGet("aspect_ratio"), 1);
+                    size.Index = Find(WideSizes, WideGet("display"), 0);
+                    // 1,0 and 1.00 are the same as 1.0
+                    double.TryParse((WideGet("fov_scale") ?? "1.0").Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double f);
+                    int fi = Array.FindIndex(WideFov, v => Math.Abs(double.Parse(v, System.Globalization.CultureInfo.InvariantCulture) - f) < 0.001);
+                    fov.Index = fi < 0 ? Array.IndexOf(WideFov, "1.0") : fi; // a value set by hand that isn't listed shows as the default
+                    hud.Index = Find(WideHud, WideGet("hud_aspect"), 0);
+                    foreach (var c in new Control[] { mode, size, fov, hud }) c.Invalidate();
+                    Enable();
+                }
+                finally { reading = false; }
+            };
+            void Save(Action write)
+            {
+                if (reading) return;
+                try { write(); }
+                catch (Exception ex) { SetStatus("ultrawide settings.ini: " + ex.Message, Theme.Bad); return; }
+                Enable();
+                SetStatus(game != null ? L.T("Saved. The game uses it the next time it starts.") : L.T("Saved."), Theme.Good);
+                NoteGameRestart();
+            }
+            mode.Changed += (s, e) => Save(() =>
+            {
+                Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["ultrawide"] = mode.Index == 0 ? "off" : "on" });
+                if (mode.Index > 0) WideSet("aspect_ratio", WideModes[mode.Index]);
+            });
+            size.Changed += (s, e) => Save(() => WideSet("display", WideSizes[size.Index]));
+            fov.Changed += (s, e) => Save(() => WideSet("fov_scale", WideFov[fov.Index]));
+            hud.Changed += (s, e) => Save(() => WideSet("hud_aspect", WideHud[hud.Index]));
+            var rows = new List<Control>
+            {
+                OptionRow(L.T("Widescreen"), mode),
+                Hint(L.T("From the CNF Ultrawide mod. It stretches the picture to 21:9 or 32:9 for an ultrawide monitor. Off starts the game at 16:9 and keeps the mod installed.")),
+                OptionRow(L.T("Screen size"), size),
+                Hint(L.T("Auto widens Resolution, so 2560 × 1440 becomes 3440 × 1440 at 21:9. Pick your monitor's own size if it isn't one of those.")),
+                OptionRow(L.T("Field of view"), fov),
+                Hint(L.T("Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.85 or 0.9.")),
+                OptionRow(L.T("HUD width"), hud),
+                Hint(L.T("How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.")),
+            };
+            foreach (var c in rows) add(c);
+            widescreenRows = rows.ToArray();
+            ShowWidescreen();
+        }
+
         void AddGameGraphics(Action<Control> add)
         {
             string file = GameSettingsFile();
@@ -512,6 +631,7 @@ namespace Ignition
                             gameOptionRows.Add(row);
                             add(row);
                             if (LarpSettings.About.TryGetValue(o.Key, out string about)) add(Hint(L.T(about)));
+                            if (o.Key == "resolution") AddWidescreen(add);
                         }
                     }
                 }

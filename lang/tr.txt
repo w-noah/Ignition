@@ -4017,3 +4017,93 @@ Choose which version of {0} to install.
 
 Ignition puts the other version of {0} in place of this one, in the same place in the load order.
 Ignition, {0} modunun diğer sürümünü bunun yerine, yükleme sırasında aynı yere koyar.
+
+CHOOSE VERSION
+SÜRÜM SEÇ
+
+larp stays on {0}, so Ignition doesn't offer its updates. Choose the newest version here to get them again.
+larp {0} sürümünde kalıyor, bu yüzden Ignition güncellemelerini önermiyor. Onları yeniden almak için burada en yeni sürümü seç.
+
+Install any release of {0}, older ones included. Ignition backs up your saves first.
+{0} için eskiler dahil herhangi bir sürümü yükle. Ignition önce kayıtlarını yedekler.
+
+Stop the game first, then choose the version.
+Önce oyunu kapat, sonra sürümü seç.
+
+Ignition is installing an update. Choose the version when it's done.
+Ignition bir güncelleme yüklüyor. Bitince sürümü seç.
+
+Looking up the releases of {0}…
+{0} sürümleri aranıyor…
+
+{0} has no Windows {1} build to download.
+{0} için indirilecek bir Windows {1} sürümü yok.
+
+Couldn't list the versions.
+Ignition sürümleri listeleyemedi.
+
+newest
+en yeni
+
+test
+test
+
+larp is already on {0}.
+larp zaten {0} sürümünde.
+
+Install {0}?
+{0} yüklensin mi?
+
+Ignition downloads {0}{1} from {2} and installs it in place of your larp. It backs up your saves first and keeps your settings, options and game folder.
+Ignition {0}{1} dosyasını {2} üzerinden indirir ve larp'ının yerine yükler. Önce kayıtlarını yedekler ve ayarlarını, seçeneklerini ve oyun klasörünü korur.
+
+This isn't the newest version, so Ignition stops offering larp's updates. Choose the newest version here to get them again.
+Bu en yeni sürüm değil, bu yüzden Ignition larp güncellemelerini önermeyi bırakır. Onları yeniden almak için burada en yeni sürümü seç.
+
+This is a test version, and it can have bugs.
+Bu bir test sürümü ve hataları olabilir.
+
+larp stays on {0}, as you chose in Settings.
+larp, ayarlarda seçtiğin gibi {0} sürümünde kalıyor.
+
+LARP VERSION
+LARP SÜRÜMÜ
+
+{0} and ReShade both need bin\dxgi.dll, so only one of them can be installed. Uninstall ReShade on the ReShade page first.
+{0} ve ReShade ikisi de bin\dxgi.dll dosyasına ihtiyaç duyar, bu yüzden yalnızca biri yüklü olabilir. Önce ReShade sayfasında ReShade'i kaldır.
+
+{0} uses bin\dxgi.dll, the file ReShade needs, so ReShade can't go next to it. Uninstall {0} on the Mods page to use ReShade.
+{0}, ReShade'in ihtiyaç duyduğu bin\dxgi.dll dosyasını kullanır, bu yüzden ReShade yanına gelemez. ReShade'i kullanmak için Modlar sayfasında {0} modunu kaldır.
+
+ReShade can't go in
+ReShade yüklenemiyor
+
+Uninstall ReShade first
+Önce ReShade'i kaldır
+
+Widescreen
+Geniş ekran
+
+Screen size
+Ekran boyutu
+
+Field of view
+Görüş alanı
+
+HUD width
+HUD genişliği
+
+Auto (from Resolution)
+Otomatik (çözünürlükten)
+
+From the CNF Ultrawide mod. It stretches the picture to 21:9 or 32:9 for an ultrawide monitor. Off starts the game at 16:9 and keeps the mod installed.
+CNF Ultrawide modundan. Görüntüyü ultra geniş monitör için 21:9 veya 32:9'a genişletir. Kapalı, oyunu 16:9'da başlatır ve modu yüklü tutar.
+
+Auto widens Resolution, so 2560 × 1440 becomes 3440 × 1440 at 21:9. Pick your monitor's own size if it isn't one of those.
+Otomatik çözünürlüğü genişletir, yani 21:9'da 2560 × 1440, 3440 × 1440 olur. Monitörünün boyutu bunlardan biri değilse onu seç.
+
+Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.85 or 0.9.
+1'in altı kamerayı yaklaştırır, 1'in üstü uzaklaştırır. 32:9'da 0,85 veya 0,9'u dene.
+
+How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
+Mini harita, para ve ipuçlarının ne kadar yayıldığı. Menüler ve harita ortada 16:9 kalır.

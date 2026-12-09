@@ -4017,3 +4017,93 @@ Wybierz, którą wersję {0} zainstalować.
 
 Ignition puts the other version of {0} in place of this one, in the same place in the load order.
 Ignition wstawia inną wersję {0} w miejsce tej, w tym samym miejscu kolejności ładowania.
+
+CHOOSE VERSION
+WYBIERZ WERSJĘ
+
+larp stays on {0}, so Ignition doesn't offer its updates. Choose the newest version here to get them again.
+larp zostaje na {0}, więc Ignition nie proponuje jego aktualizacji. Wybierz tutaj najnowszą wersję, aby znów je dostawać.
+
+Install any release of {0}, older ones included. Ignition backs up your saves first.
+Zainstaluj dowolne wydanie {0}, także starsze. Ignition najpierw robi kopię twoich zapisów.
+
+Stop the game first, then choose the version.
+Najpierw zamknij grę, potem wybierz wersję.
+
+Ignition is installing an update. Choose the version when it's done.
+Ignition instaluje aktualizację. Wybierz wersję, gdy skończy.
+
+Looking up the releases of {0}…
+Szukam wydań {0}…
+
+{0} has no Windows {1} build to download.
+{0} nie ma wersji Windows {1} do pobrania.
+
+Couldn't list the versions.
+Ignition nie mógł wyświetlić wersji.
+
+newest
+najnowsza
+
+test
+testowa
+
+larp is already on {0}.
+larp jest już na {0}.
+
+Install {0}?
+Zainstalować {0}?
+
+Ignition downloads {0}{1} from {2} and installs it in place of your larp. It backs up your saves first and keeps your settings, options and game folder.
+Ignition pobiera {0}{1} z {2} i instaluje go w miejsce twojego larp. Najpierw robi kopię twoich zapisów i zachowuje twoje ustawienia, opcje i folder gry.
+
+This isn't the newest version, so Ignition stops offering larp's updates. Choose the newest version here to get them again.
+To nie jest najnowsza wersja, więc Ignition przestaje proponować aktualizacje larp. Wybierz tutaj najnowszą wersję, aby znów je dostawać.
+
+This is a test version, and it can have bugs.
+To wersja testowa i może mieć błędy.
+
+larp stays on {0}, as you chose in Settings.
+larp zostaje na {0}, tak jak wybrano w ustawieniach.
+
+LARP VERSION
+WERSJA LARP
+
+{0} and ReShade both need bin\dxgi.dll, so only one of them can be installed. Uninstall ReShade on the ReShade page first.
+{0} i ReShade potrzebują pliku bin\dxgi.dll, więc tylko jedno z nich może być zainstalowane. Najpierw odinstaluj ReShade na stronie ReShade.
+
+{0} uses bin\dxgi.dll, the file ReShade needs, so ReShade can't go next to it. Uninstall {0} on the Mods page to use ReShade.
+{0} używa pliku bin\dxgi.dll, którego potrzebuje ReShade, więc ReShade nie może stanąć obok. Odinstaluj {0} na stronie Mody, aby używać ReShade.
+
+ReShade can't go in
+Nie można zainstalować ReShade
+
+Uninstall ReShade first
+Najpierw odinstaluj ReShade
+
+Widescreen
+Szeroki ekran
+
+Screen size
+Rozmiar ekranu
+
+Field of view
+Pole widzenia
+
+HUD width
+Szerokość HUD
+
+Auto (from Resolution)
+Auto (z rozdzielczości)
+
+From the CNF Ultrawide mod. It stretches the picture to 21:9 or 32:9 for an ultrawide monitor. Off starts the game at 16:9 and keeps the mod installed.
+Z moda CNF Ultrawide. Rozciąga obraz do 21:9 lub 32:9 na monitor ultrawide. Wyłączone uruchamia grę w 16:9 i zostawia mod zainstalowany.
+
+Auto widens Resolution, so 2560 × 1440 becomes 3440 × 1440 at 21:9. Pick your monitor's own size if it isn't one of those.
+Auto poszerza rozdzielczość, więc 2560 × 1440 staje się 3440 × 1440 przy 21:9. Wybierz rozmiar swojego monitora, jeśli nie ma go na liście.
+
+Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.85 or 0.9.
+Poniżej 1 przybliża kamerę, powyżej 1 ją oddala. Przy 32:9 spróbuj 0,85 lub 0,9.
+
+How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
+Jak daleko rozsuwają się minimapa, pieniądze i podpowiedzi. Menu i mapa zostają w 16:9 na środku.

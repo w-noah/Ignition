@@ -281,6 +281,33 @@ namespace Ignition
             return null;
         }
 
+        /// <summary>Every release of a larp build that has a whole package for <paramref name="flavour"/>, newest first:
+        /// the versions Settings > Version offers. A repository with larp's own zip names takes only those zips (of this
+        /// flavour); a fork takes a zip as <see cref="AnyZip"/> picks it.</summary>
+        public static List<LarpOffer> LarpVersions(List<Release> releases, string flavour)
+        {
+            bool larpNamed = releases.Any(r => r.Assets.Any(a => IsLarpZip(a.Name)));
+            var list = new List<LarpOffer>();
+            foreach (var r in releases)
+            {
+                LarpOffer o;
+                if (larpNamed)
+                {
+                    var full = r.Assets.FirstOrDefault(a =>
+                    {
+                        var m = LarpAsset.Match(a.Name);
+                        return m.Success && AssetFlavour(m).Equals(flavour, StringComparison.OrdinalIgnoreCase)
+                               && m.Groups[3].Value.Equals("FULL", StringComparison.OrdinalIgnoreCase);
+                    });
+                    o = full != null && Version.TryParse(LarpAsset.Match(full.Name).Groups[1].Value, out var v)
+                        ? new LarpOffer { Release = r, Version = v, Asset = full, Flavour = flavour.ToLowerInvariant() } : null;
+                }
+                else o = AnyZip(new List<Release> { r }, flavour);
+                if (o != null) list.Add(o);
+            }
+            return list;
+        }
+
         /// <summary>A Ignition release newer than this one with a zip (or exe) to download, or null.</summary>
         public static Release FindIgnition(List<Release> releases, Version current, out Version version, out Asset asset)
         {

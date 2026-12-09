@@ -233,6 +233,36 @@
         }
       ],
       "darner": false
+    },
+    {
+      "id": "ultrawide",
+      "name": "CNF Ultrawide",
+      "author": "Max200012",
+      "category": "Graphics",
+      "summary": "Play in 21:9 or 32:9 on an ultrawide monitor, with the HUD spread out to the edges.",
+      "description": "CNF Ultrawide shows the game in 21:9 or 32:9 on an ultrawide monitor. The 3D picture fills the whole screen, and the HUD can spread out so the minimap, money and hints sit near the corners. Menus and the map stay 16:9 in the middle, with black bars beside them.\n\nPick a 16:9 resolution in Settings > Graphics, and the mod widens it. 2560\u00d71440 becomes 3440\u00d71440 at 21:9, or 5120\u00d71440 at 32:9. Once it's installed, Settings > Graphics shows Widescreen, Screen size, Field of view and HUD width under Resolution. Widescreen Off starts the game at 16:9 without uninstalling the mod.\n\nlarp's own 3440\u00d71440 and 5120\u00d71440 in Settings > Graphics work without this mod. Use the mod for other ultrawide sizes, like 2560\u00d71080 or 3840\u00d71600, or for the wider HUD. It needs a monitor wider than 16:9, so it doesn't help on a 16:10 screen.\n\nIt goes into bin\\ as dxgi.dll, the same file ReShade uses, so only one of them can be installed. It's made for the CNF and LarpCity builds of larp. On a build it doesn't recognize, it turns itself off and says so in the Log tab. Made by Max200012.",
+      "picture": "https://github.com/user-attachments/assets/25a898f0-8b6e-4246-8b13-d22a30a5374e",
+      "gallery": [
+        "https://github.com/user-attachments/assets/fb5e25fc-ee05-4640-8da9-0238f6446e2e",
+        "https://github.com/user-attachments/assets/50a15d51-8dbb-4bc1-b277-352503b85874",
+        "https://github.com/user-attachments/assets/27237f3b-84fc-42a9-8e55-dafbaa4e534d"
+      ],
+      "page": "https://github.com/Max200012/cnf-ultrawide",
+      "github": "Max200012/cnf-ultrawide",
+      "commit": "master",
+      "ignition": "1.11.3",
+      "steps": [
+        {
+          "copy": "bin/dxgi.dll",
+          "to": "bin"
+        },
+        {
+          "copy": "mods/ultrawide/settings.ini",
+          "to": "mods/ultrawide",
+          "keep": true
+        }
+      ],
+      "darner": false
     }
   ]
 }

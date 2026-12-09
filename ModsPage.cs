@@ -549,6 +549,12 @@ namespace Ignition
             // an update stays on its version; a new install of a mod with branches asks which version
             var target = have ? Current(m) : m.Branches.Count > 0 ? ChooseVersion(m, false) : m;
             if (target == null) return;
+            if (ModInstaller.PutsInBin(target, "dxgi.dll") && ReShade.Installed(pkg))
+            {
+                // the widescreen mod is a dxgi.dll, where ReShade is
+                Dialog.Show(FindForm(), L.T("Uninstall ReShade first"), ModInstaller.DxgiClash(m.Name), new[] { L.T("OK") });
+                return;
+            }
             Run(token =>
             {
                 if (!Vise.Installed(pkg)) InstallViseNow(token); // mods need the loader

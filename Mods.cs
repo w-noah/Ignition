@@ -25,6 +25,13 @@ namespace Ignition
         // releases are the normal version
         public List<ModBranch> Branches = new List<ModBranch>();
         public string Branch; // the branch this copy of the mod installs from, or null for its releases
+        // the list's "commit": a branch whose newest commit is the mod's own version, for a mod with no releases
+        // (cnf-ultrawide); its version is the commit ("209592c")
+        public string CommitBranch;
+
+        /// <summary>A download of a whole commit from GitHub (a branch's, or "commit"'s): its files sit in one folder
+        /// (repo-commit/), which the steps start inside.</summary>
+        public bool RepoZip => Download != null && Download.StartsWith("https://codeload.github.com/", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>The mod as it installs from <paramref name="branch"/> (null: its releases), or null when the list
         /// has no such branch.</summary>
@@ -142,6 +149,7 @@ namespace Ignition
                     }
                     else if (dv is bool db ? !db : !AllVise(m.Steps)) continue;
                 }
+                if (Str(o, "commit") is string cb && Regex.IsMatch(cb, @"^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$")) m.CommitBranch = cb;
                 if (o.TryGetValue("branches", out object br) && br is System.Collections.ArrayList bl)
                     foreach (var b in bl.OfType<Dictionary<string, object>>())
                         if (Str(b, "name") is string bn && Regex.IsMatch(bn, @"^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"))
@@ -157,7 +165,9 @@ namespace Ignition
             }
             foreach (var m in list.Where(x => x.Repo != null))
             {
-                try { FromReleases(m, fresh); } catch { } // keeps the list's own version and download, if it has them
+                if (m.CommitBranch != null)
+                    try { FromCommit(m, fresh); } catch { } // not offered while its commit can't be read
+                else try { FromReleases(m, fresh); } catch { } // keeps the list's own version and download, if it has them
                 foreach (var b in m.Branches)
                     try { FromBranch(m, b, fresh); } catch { } // not offered while its commit can't be read
             }
@@ -191,6 +201,17 @@ namespace Ignition
         }
 
         /// <summary>A branch's newest commit gives its version (branch@commit) and the download: GitHub's zip of that commit.</summary>
+        /// <summary>A mod with "commit" and no releases: the newest commit of that branch is its version and download.</summary>
+        static void FromCommit(ModInfo m, bool fresh)
+        {
+            string json = GitHub.Fetch("https://api.github.com/repos/" + m.Repo + "/commits/" + m.CommitBranch, m.Repo + "@" + m.CommitBranch.Replace('/', '_'), fresh);
+            var o = new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, object>>(json);
+            string sha = o != null ? Str(o, "sha") : null;
+            if (sha == null || sha.Length < 7) return;
+            m.Version = sha.Substring(0, 7);
+            m.Download = "https://codeload.github.com/" + m.Repo + "/zip/" + sha;
+        }
+
         static void FromBranch(ModInfo m, ModBranch b, bool fresh)
         {
             string json = GitHub.Fetch("https://api.github.com/repos/" + m.Repo + "/commits/" + b.Name, m.Repo + "@" + b.Name.Replace('/', '_'), fresh);
@@ -424,6 +445,41 @@ namespace Ignition
             return Inside(baseDir, rest);
         }
 
+        Dictionary<string, byte[]> keptNow; // during an install: the files of "keep" steps as they were before it
+
+        /// <summary>Where a mod's "keep" steps put their file (a copy of one file, not a pattern).</summary>
+        IEnumerable<string> KeptFiles(ModInfo mod)
+        {
+            foreach (var step in mod.Steps)
+            {
+                if (!(step.TryGetValue("keep", out object kp) && kp is bool kb && kb) || !step.TryGetValue("copy", out object c)) continue;
+                string copy = Convert.ToString(c);
+                if (copy.IndexOf('*') >= 0) continue;
+                string at;
+                try { at = Inside(Target(step.TryGetValue("to", out object to) ? Convert.ToString(to) : "mods"), Path.GetFileName(copy)); }
+                catch { continue; }
+                yield return at;
+            }
+        }
+
+        /// <summary>Whether a mod's steps put a file named <paramref name="name"/> into bin\ itself.</summary>
+        public static bool PutsInBin(ModInfo mod, string name) => mod.Steps.Any(st =>
+            st.TryGetValue("copy", out object c) && Path.GetFileName(Convert.ToString(c)).Equals(name, StringComparison.OrdinalIgnoreCase)
+            && st.TryGetValue("to", out object t) && Convert.ToString(t) is string to && to.Replace('\\', '/').Trim('/').Equals("bin", StringComparison.OrdinalIgnoreCase));
+
+        /// <summary>The name of the installed mod (on or off) that has bin\<paramref name="name"/>, or null.</summary>
+        public string OwnerOf(string name)
+        {
+            string at = Path.GetFullPath(Path.Combine(pkg.ModBin, name));
+            foreach (var r in ReadRecords())
+                if (r.Value.Files.Any(f => string.Equals(Path.GetFullPath(f[0]), at, StringComparison.OrdinalIgnoreCase))) return r.Value.Name ?? r.Key;
+            return null;
+        }
+
+        /// <summary>Why a mod with bin\dxgi.dll can't go in beside ReShade.</summary>
+        public static string DxgiClash(string mod) =>
+            L.F("{0} and ReShade both need bin\\dxgi.dll, so only one of them can be installed. Uninstall ReShade on the ReShade page first.", mod);
+
         static string Inside(string baseDir, string rel)
         {
             string full = Path.GetFullPath(Path.Combine(baseDir, rel.Replace('/', Path.DirectorySeparatorChar)));
@@ -448,6 +504,10 @@ namespace Ignition
         public void Install(ModInfo mod, Action<string> status, CancellationToken cancel)
         {
             if (string.IsNullOrWhiteSpace(mod.Download)) throw new InvalidOperationException(L.T("This mod has no download right now. Try again later."));
+            if (PutsInBin(mod, "dxgi.dll") && ReShade.Installed(pkg)) throw new InvalidOperationException(DxgiClash(mod.Name));
+            // what the player set in a file the mod keeps (its settings.ini) goes into the new copy
+            keptNow = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            foreach (string k in KeptFiles(mod)) try { if (File.Exists(k)) keptNow[k] = File.ReadAllBytes(k); } catch { }
             // an update keeps the mod's place in the load order, and stays off when it was off
             var before = ReadRecords();
             bool wasOff = before.TryGetValue(mod.Id, out var old) && old.Off, wasPaused = old != null && old.Paused;
@@ -459,7 +519,8 @@ namespace Ignition
             if (string.IsNullOrEmpty(name)) name = "download";
             string file = GitHub.Download(new GitHub.Asset { Name = mod.Id + "-" + name, Url = url }, p => status(L.F("Downloading… {0}%", (int)(p * 100))), cancel);
             status(L.T("Installing…"));
-            InstallFrom(mod, file, name, order, cancel);
+            try { InstallFrom(mod, file, name, order, cancel); }
+            finally { keptNow = null; }
             try { File.Delete(file); } catch { }
             ApplyOrder();
             if (wasOff)
@@ -507,7 +568,7 @@ namespace Ignition
                     // the files of the download: a zip's entries, or the one file
                     // GitHub's zip of a branch has it all in one folder (repo-commit/): the steps start inside it
                     var entries = zip ? archive.Entries.Where(e => e.Name.Length > 0).Select(e => (Path: e.FullName.Replace('\\', '/'), Entry: e))
-                                               .Select(e => mod.Branch != null && e.Path.IndexOf('/') > 0 ? (Path: e.Path.Substring(e.Path.IndexOf('/') + 1), e.Entry) : e).ToList()
+                                               .Select(e => mod.RepoZip && e.Path.IndexOf('/') > 0 ? (Path: e.Path.Substring(e.Path.IndexOf('/') + 1), e.Entry) : e).ToList()
                                       : new List<(string Path, ZipArchiveEntry Entry)> { (name, null) };
                     // with no steps: VISE's folders by kind, .luau scripts into scripts\, everything else into plugins\
                     var steps =mod.Steps.Count > 0 ? mod.Steps : new List<Dictionary<string, object>>
@@ -525,13 +586,16 @@ namespace Ignition
                             string dest = Target(step.TryGetValue("to", out object to) ? Convert.ToString(to) : "mods");
                             int n = 0;
                             string only = step.TryGetValue("only", out object on) ? Convert.ToString(on) : null, skip = step.TryGetValue("skip", out object sk) ? Convert.ToString(sk) : null;
+                            bool keep = step.TryGetValue("keep", out object kp) && kp is bool kb && kb; // the player's copy stays
                             bool optional = only != null || skip != null; // the kind-by-kind default: a kind may be missing
                             foreach (var e in entries.Where(x => rx.IsMatch(x.Path)
                                 && (only == null || x.Path.EndsWith(only, StringComparison.OrdinalIgnoreCase))
                                 && (skip == null || !x.Path.EndsWith(skip, StringComparison.OrdinalIgnoreCase))))
                             {
                                 string rel = e.Path.StartsWith(baseDir, StringComparison.OrdinalIgnoreCase) ? e.Path.Substring(baseDir.Length) : Path.GetFileName(e.Path);
-                                Put(Inside(dest, rel), t => { if (e.Entry != null) e.Entry.ExtractToFile(t, true); else File.Copy(file, t, true); });
+                                string target = Inside(dest, rel);
+                                if (keep && keptNow != null && keptNow.TryGetValue(target, out byte[] mine)) Put(target, t => File.WriteAllBytes(t, mine));
+                                else Put(target, t => { if (e.Entry != null) e.Entry.ExtractToFile(t, true); else File.Copy(file, t, true); });
                                 n++;
                             }
                             if (n == 0 && !optional) throw new InvalidOperationException(L.F("The download has nothing that matches {0}.", Convert.ToString(copy)));
@@ -670,6 +734,9 @@ namespace Ignition
         {
             var records = ReadRecords();
             if (!records.TryGetValue(id, out var rec) || rec.Off == !on) return;
+            string dxgi = Path.GetFullPath(Path.Combine(pkg.ModBin, "dxgi.dll"));
+            if (on && ReShade.Installed(pkg) && rec.Files.Any(f => string.Equals(Path.GetFullPath(f[0]), dxgi, StringComparison.OrdinalIgnoreCase)))
+                throw new InvalidOperationException(DxgiClash(rec.Name ?? id));
             if (!on)
             {
                 for (int i = rec.Files.Count - 1; i >= 0; i--)

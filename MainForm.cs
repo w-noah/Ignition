@@ -1098,7 +1098,7 @@ namespace Ignition
         {
             var card = DarkCard(L.T("Mods"), out var body, scroll: false);
             modsPage = new ModsPage(pkg, () => Package.IsGameDir(gameDirBox.Text.Trim()) ? gameDirBox.Text.Trim() : null, () => game != null, Log) { Dock = DockStyle.Fill };
-            modsPage.Changed += (s, e) => FillModList();
+            modsPage.Changed += (s, e) => { FillModList(); ShowWidescreen(); };
             modsPage.UpdatesFound += n =>
             {
                 // the Mods tab glows while an installed mod has a newer version; said once on the Play page when found
@@ -1499,6 +1499,134 @@ namespace Ignition
             Add(buildChoiceNote);
             UpdateBuildNote();
             // where larp comes from is set under Translation layer > Custom
+
+            Add(SectionLabel(L.T("LARP VERSION")));
+            versionButton = Pill(L.T("CHOOSE VERSION"));
+            versionButton.Click += (s, e) => ChooseLarpVersion();
+            Add(versionButton);
+            versionNote = Note("");
+            Add(versionNote);
+            UpdateVersionNote();
+        }
+
+        PillButton versionButton;
+        Label versionNote;
+        string installingTag; // the release tag of the larp being installed from GitHub, kept once it is in
+        string installingPin; // Settings > Version's choice for larp_pin ("" clears it), kept once the install is in
+
+        /// <summary>The release larp stays on, as launcher.ini's larp_pin keeps it ("owner/name@tag"), when it is of the
+        /// repository larp comes from now; else null (updates as usual).</summary>
+        string PinnedTag
+        {
+            get
+            {
+                string pin = Package.ReadIni(pkg.LauncherIni).TryGetValue("larp_pin", out string s) ? s : "";
+                int at = pin.IndexOf('@');
+                return at > 0 && pin.Substring(0, at).Equals(LarpRepo, StringComparison.OrdinalIgnoreCase) && at < pin.Length - 1
+                    ? pin.Substring(at + 1) : null;
+            }
+        }
+
+        void UpdateVersionNote()
+        {
+            if (versionNote == null) return;
+            string pinned = PinnedTag;
+            versionNote.ForeColor = Theme.DialogText;
+            versionNote.Text = pinned != null
+                ? L.F("larp stays on {0}, so Ignition doesn't offer its updates. Choose the newest version here to get them again.", pinned)
+                : L.F("Install any release of {0}, older ones included. Ignition backs up your saves first.", LarpRepo);
+        }
+
+        /// <summary>Whether larp here is the release <paramref name="o"/>: by the tag Ignition installed it from, else
+        /// by its version (larp's BUILD.txt, or the version in a fork's line).</summary>
+        bool IsInstalledRelease(GitHub.LarpOffer o, string build, Dictionary<string, string> ini)
+        {
+            string repoHere = ini.TryGetValue("larp_repo_installed", out string r) ? r : GitHub.DefaultLarpRepo;
+            if (!repoHere.Equals(LarpRepo, StringComparison.OrdinalIgnoreCase)) return false;
+            if (ini.TryGetValue("larp_tag_installed", out string tag) && tag.Length > 0) return tag == o.Release.Tag;
+            if (PackageUpdate.ForkName(build) != null)
+            {
+                Version fv = PackageUpdate.ForkVersion(build), tv = PackageUpdate.ParseVersion(o.Release.Tag);
+                return fv != null && tv != null && PackageUpdate.Compare(fv, tv) == 0;
+            }
+            return PackageUpdate.LarpVersion(build) is Version v && v == o.Version
+                   && (PackageUpdate.LarpFlavour(build) ?? "nvidia") == o.Flavour;
+        }
+
+        /// <summary>Settings > Version: the releases of the build larp comes from, in a list; the one picked is installed
+        /// as a whole. An older one keeps larp there (larp_pin) until the newest is picked again.</summary>
+        void ChooseLarpVersion()
+        {
+            if (game != null || updating || layerInstalling != null)
+            {
+                SetStatus(game != null ? L.T("Stop the game first, then choose the version.") : L.T("Ignition is installing an update. Choose the version when it's done."), Theme.PictureWarn);
+                return;
+            }
+            string repo = LarpRepo, flavour = GitHub.Flavour(LarpBuildChoice);
+            versionButton.Enabled = false;
+            versionNote.Text = L.F("Looking up the releases of {0}…", repo);
+            versionNote.ForeColor = Theme.DialogText;
+            System.Threading.Tasks.Task.Run(() => GitHub.LarpVersions(GitHub.Releases(repo, fresh: false), flavour)).ContinueWith(t =>
+            {
+                try
+                {
+                    BeginInvoke((Action)(() =>
+                    {
+                        versionButton.Enabled = true;
+                        UpdateVersionNote();
+                        if (t.IsFaulted || t.Result.Count == 0)
+                        {
+                            string why = t.IsFaulted ? t.Exception.GetBaseException().Message
+                                       : L.F("{0} has no Windows {1} build to download.", repo, flavour == "amd" ? "AMD" : "NVIDIA");
+                            Log("larp versions: " + why);
+                            versionNote.Text = L.T("Couldn't list the versions.") + " " + why;
+                            versionNote.ForeColor = Theme.Bad;
+                            return;
+                        }
+                        var all = t.Result;
+                        var ini = Package.ReadIni(pkg.LauncherIni);
+                        string build = pkg.BuildInfo();
+                        // the 12 newest, so the list fits a small screen, and the one installed if it is older
+                        int mine = all.FindIndex(o => IsInstalledRelease(o, build, ini));
+                        var list = all.Take(12).ToList();
+                        if (mine >= 12) list.Add(all[mine]);
+                        int here = mine < 0 ? -1 : Math.Min(mine, list.Count - 1);
+                        // the newest is the one updates bring: the newest stable release (AMD builds come only as tests)
+                        int newest = flavour == "amd" ? 0 : Math.Max(0, list.FindIndex(o => !o.Release.Prerelease));
+                        string[] labels = list.Select((o, i) =>
+                        {
+                            var marks = new List<string>();
+                            if (i == newest) marks.Add(L.T("newest"));
+                            if (o.Release.Prerelease) marks.Add(L.T("test"));
+                            if (i == here) marks.Add(L.T("installed"));
+                            return o.Release.Tag + "  ·  " + o.Release.Published.ToLocalTime().ToString("d MMM yyyy", L.Culture)
+                                   + (marks.Count > 0 ? "  (" + string.Join(", ", marks) + ")" : "");
+                        }).ToArray();
+                        HoverMenu.Show(versionButton, labels, here, false, i =>
+                        {
+                            if (i < 0) return;
+                            if (i == here) { SetStatus(L.F("larp is already on {0}.", list[i].Release.Tag), Theme.DialogText); return; }
+                            InstallLarpVersion(list[i], repo, newest: i <= newest); // a test above it keeps updates on
+                        });
+                    }));
+                }
+                catch { }
+            });
+        }
+
+        void InstallLarpVersion(GitHub.LarpOffer o, string repo, bool newest)
+        {
+            if (game != null || updating || layerInstalling != null) return;
+            string mb = o.Asset.Size > 0 ? " (" + Math.Max(1, (int)Math.Round(o.Asset.Size / 1048576.0)) + " MB)" : "";
+            int a = Dialog.Show(this, L.F("Install {0}?", o.Release.Tag),
+                L.F("Ignition downloads {0}{1} from {2} and installs it in place of your larp. It backs up your saves first and keeps your settings, options and game folder.", o.Asset.Name, mb, repo)
+                + (newest ? "" : "\n\n" + L.T("This isn't the newest version, so Ignition stops offering larp's updates. Choose the newest version here to get them again."))
+                + (o.Release.Prerelease ? "\n\n" + L.T("This is a test version, and it can have bugs.") : ""),
+                new[] { L.T("Cancel"), L.T("Install") }, primary: 1, cancel: 0);
+            if (a != 1) return;
+            o.Repo = repo;
+            installingPin = newest ? "" : repo + "@" + o.Release.Tag; // kept once the install is in
+            if (!UpdateLarp(o)) installingPin = null;
         }
 
         const string Disclaimer =
@@ -2113,6 +2241,7 @@ namespace Ignition
                 psi.EnvironmentVariables["LARP_SKIP_INTRO"] = introBox.Checked ? "0" : "1";
                 psi.EnvironmentVariables["LARP_SKIP_BINK"] = "0";
                 AddExtraEnvironment(psi);
+                if (!preload) UltrawideEnvironment(psi);
                 if (preload) psi.EnvironmentVariables["LARP_PRELOAD"] = "1"; // compiles the cache's pipelines, then ends
             }
             preloading = preload;
@@ -2223,6 +2352,52 @@ namespace Ignition
             if (Accounts.CurrentId(pkg) == Accounts.DefaultId) return;
             try { Directory.CreateDirectory(pkg.DataDir); } catch { }
             psi.EnvironmentVariables["DARNER_DATA_DIR"] = pkg.DataDir;
+        }
+
+        /// <summary>The widescreen mod (cnf-ultrawide, larp's bin\dxgi.dll) does nothing until CNF_ULTRAWIDE=1. Its own
+        /// launcher (mods\ultrawide\play.ps1) sets that and its settings from mods\ultrawide\settings.ini; Ignition starts
+        /// larp itself, so it does the same. Nothing is set while the mod is off or held back (no dxgi.dll then).</summary>
+        void UltrawideEnvironment(ProcessStartInfo psi)
+        {
+            if (darner || WideOff || !File.Exists(Path.Combine(pkg.ModBin, "dxgi.dll"))) return;
+            try { if (new ModInstaller(pkg, () => null).OwnerOf("dxgi.dll") == null) return; } // ReShade's, or another tool's
+            catch { return; }
+            var set = new Dictionary<string, string>
+            {
+                ["aspect_ratio"] = "21:9", ["display"] = "auto", ["fov_scale"] = "1.0", ["hud_aspect"] = "16:9",
+                ["hud_edge"] = "0.25", ["hud_gap_fill"] = "auto", ["hud_seams"] = "auto",
+            };
+            string file = Path.Combine(pkg.Root, "mods", "ultrawide", "settings.ini");
+            try
+            {
+                // key = value lines; ; or # starts a comment (as play.ps1 reads them). The DLL checks the values and
+                // logs one it doesn't take, then uses its default.
+                if (File.Exists(file))
+                    foreach (string line in File.ReadAllLines(file))
+                    {
+                        string t = Regex.Replace(line, "[;#].*$", "").Trim();
+                        int eq = t.IndexOf('=');
+                        if (eq <= 0) continue;
+                        string k = t.Substring(0, eq).Trim().ToLowerInvariant(), v = t.Substring(eq + 1).Trim();
+                        if (set.ContainsKey(k) && v.Length > 0) set[k] = v;
+                    }
+            }
+            catch (Exception ex) { Log("ultrawide settings.ini: " + ex.Message); }
+            // the base is larp's own 16:9 resolution; the mod widens it (2560x1440 gives 3440x1440 at 21:9)
+            string res = "";
+            try { if (GameSettingsFile() is string gs && File.Exists(gs)) Package.ReadIni(gs).TryGetValue("resolution", out res); } catch { }
+            string[] bases = { "3840x2160", "2560x1440", "1920x1080", "1664x936", "1280x720" };
+            string baseRes = bases.FirstOrDefault(b => b.Equals((res ?? "").Trim(), StringComparison.OrdinalIgnoreCase)) ?? "default";
+            psi.EnvironmentVariables["CNF_ULTRAWIDE"] = "1";
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_BASE_RESOLUTION"] = baseRes;
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_ASPECT_RATIO"] = set["aspect_ratio"];
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_DISPLAY"] = set["display"].ToLowerInvariant();
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_FOV_SCALE"] = set["fov_scale"];
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_HUD_ASPECT"] = set["hud_aspect"];
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_HUD_EDGE"] = set["hud_edge"];
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_HUD_GAP_FILL"] = set["hud_gap_fill"].ToLowerInvariant();
+            psi.EnvironmentVariables["CNF_ULTRAWIDE_HUD_SEAMS"] = set["hud_seams"].ToLowerInvariant();
+            Log("ultrawide: on, " + (set["display"] != "auto" ? set["display"] : set["aspect_ratio"] + " from " + baseRes));
         }
 
         /// <summary>The account's name, which the Account Name mod (account-name.asi) gives the game as the gamertag:
@@ -2679,7 +2854,7 @@ namespace Ignition
                 if (pick != 1 && pick != 2)
                 {
                     zipsAnswered.Add(ZipKey(u.ZipPath));
-                    installingFrom = null;
+                    installingFrom = installingTag = installingPin = null;
                     try { done?.Invoke(); } catch { }
                     LayerInstallEnded(false);
                     SetStatus(L.T("Not updated; nothing was changed."), Theme.DialogText);
@@ -2716,7 +2891,7 @@ namespace Ignition
                 playButton.Enabled = true;
                 consoleBox.Enabled = true;
                 try { done?.Invoke(); } catch { }
-                if (t.IsFaulted) installingFrom = null;
+                if (t.IsFaulted) installingFrom = installingTag = installingPin = null;
                 UpdateBackupNote();
                 if (t.IsFaulted)
                 {
@@ -2730,11 +2905,16 @@ namespace Ignition
                     return;
                 }
                 var r = t.Result;
-                if (installingFrom != null)
                 {
-                    try { Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["larp_repo_installed"] = installingFrom }); }
+                    // where this larp came from: its repository and release tag (none for a zip from elsewhere), and
+                    // the version Settings > Version keeps it on
+                    var keep = new Dictionary<string, string> { ["larp_tag_installed"] = installingTag ?? "" };
+                    if (installingFrom != null) keep["larp_repo_installed"] = installingFrom;
+                    keep["larp_pin"] = installingPin ?? ""; // any other install ends the stay on an older version
+                    try { Package.WriteIni(pkg.LauncherIni, keep); }
                     catch (Exception ex2) { Log("launcher.ini: " + ex2.Message); }
-                    installingFrom = null;
+                    installingFrom = installingTag = installingPin = null;
+                    UpdateVersionNote();
                 }
                 string info = pkg.BuildInfo();
                 if (buildNote != null && !darner) buildNote.Text = BuildText(info);
@@ -3058,6 +3238,8 @@ namespace Ignition
             string build = pkg.BuildInfo();
             string repo = LarpRepo;
             bool sourceChanged = LarpSourceChanged;
+            string pinned = sourceChanged ? null : PinnedTag; // larp stays on a version chosen in Settings > Version
+            string tagHere = Package.ReadIni(pkg.LauncherIni).TryGetValue("larp_tag_installed", out string th) ? th : "";
             bool withDarner = darner;
             Darner.Offer darnerFound = null;
             System.Threading.Tasks.Task.Run(() =>
@@ -3079,6 +3261,7 @@ namespace Ignition
                     }
                     return Tuple.Create(larp, ign, ignAsset, ignV, error);
                 }
+                if (pinned != null) return Tuple.Create(larp, ign, ignAsset, ignV, error);
                 try
                 {
                     // a fork of larp without a BUILD.txt is installed. From a zip: no larp update on its own, only when
@@ -3089,7 +3272,8 @@ namespace Ignition
                     if (fork && !forkRepo && !manual) return Tuple.Create(larp, ign, ignAsset, ignV, error);
                     Version mine = PackageUpdate.LarpVersion(build);
                     if (sourceChanged || fork) mine = null; // another build of larp: its newest release, as a FULL install
-                    larp = GitHub.FindLarp(GitHub.Releases(repo, manual), flavour, mine, sourceChanged || fork ? null : PackageUpdate.LarpFlavour(build));
+                    var releases = GitHub.Releases(repo, manual);
+                    larp = GitHub.FindLarp(releases, flavour, mine, sourceChanged || fork ? null : PackageUpdate.LarpFlavour(build));
                     if (larp != null) larp.Repo = repo;
                     if (larp != null && forkRepo)
                     {
@@ -3098,11 +3282,14 @@ namespace Ignition
                         string mineZip = PackageUpdate.ForkZip(build);
                         var same = larp.Release.Assets.FirstOrDefault(a => Shape(a.Name) == Shape(mineZip));
                         if (same != null) larp.Asset = same;
-                        // the release installed: by version where the fork's line and the release's tag both give one,
-                        // else by the zip's name
+                        // the release installed: by its tag where Ignition kept it (forks such as DelusionFix name every
+                        // zip the same), else by version where the fork's line and the release's tag both give one, else
+                        // by the zip's name
                         Version fv = PackageUpdate.ForkVersion(build), tv = PackageUpdate.ParseVersion(larp.Release.Tag);
-                        if (fv != null && tv != null ? PackageUpdate.Compare(tv, fv) <= 0
-                                                     : string.Equals(mineZip, larp.Asset?.Name, StringComparison.OrdinalIgnoreCase))
+                        var offered = larp.Release;
+                        if (tagHere.Length > 0 ? releases.Any(r => r.Tag == tagHere && r.Published >= offered.Published) // it, or a newer test
+                            : fv != null && tv != null ? PackageUpdate.Compare(tv, fv) <= 0
+                            : string.Equals(mineZip, larp.Asset?.Name, StringComparison.OrdinalIgnoreCase))
                             larp = null;
                     }
                     if (larp != null && !sourceChanged && !fork)
@@ -3153,7 +3340,8 @@ namespace Ignition
                             else if (!layerNew && ignitionOffer == null)
                             {
                                 githubNote.Text = "Up to date: Ignition " + GitHub.IgnitionVersionText + ", "
-                                                + (withDarner ? Darner.Describe(pkg) : "larp " + (PackageUpdate.Describe(build) ?? "(unknown build)")) + ".";
+                                                + (withDarner ? Darner.Describe(pkg) : "larp " + (PackageUpdate.Describe(build) ?? "(unknown build)")) + "."
+                                                + (!withDarner && pinned != null ? " " + L.F("larp stays on {0}, as you chose in Settings.", pinned) : "");
                                 githubNote.ForeColor = Theme.Good;
                             }
                             else { githubNote.Text = "Found " + (ignitionOffer != null ? "a new Ignition" + (layerNew ? " and " : "") : "") + (layerNew ? "a new " + layer : "") + "."; githubNote.ForeColor = Theme.Good; }
@@ -3253,6 +3441,7 @@ namespace Ignition
                         {
                             var ex = t.Exception.GetBaseException();
                             Log("download failed: " + ex);
+                            installingPin = null;
                             SetStatus(L.T("The download failed; nothing was changed."), Theme.Bad);
                             Dialog.Show(this, L.T("Download failed"), L.T("Nothing was changed.") + "\n\n" + ex.Message);
                             LayerInstallEnded(false);
@@ -3281,11 +3470,13 @@ namespace Ignition
                 if (u == null)
                 {
                     try { File.Delete(file); } catch { }
+                    installingPin = null;
                     SetStatus(L.T("The download isn't a larp package, so Ignition didn't change anything."), Theme.Bad);
                     return;
                 }
                 u.KeepZip = true; // it is in the downloads folder, deleted here instead of going to the Recycle Bin
                 installingFrom = o.Repo;
+                installingTag = o.Release.Tag;
                 ApplyUpdate(u, () => { try { File.Delete(file); } catch { } });
             });
             return true;

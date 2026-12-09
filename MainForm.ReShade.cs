@@ -188,7 +188,9 @@ namespace Ignition
             bool have = ReShade.Installed(pkg), on = have && ReShade.Enabled(pkg), foreign = ReShade.Foreign(pkg);
             var mine = have ? ReShade.InstalledVersion(pkg) : null;
             bool newer = rsLatest.HasValue && (!have || mine == null || rsLatest.Value.Version > mine);
-            rsState.Text = foreign ? L.F("{0} already has a dxgi.dll from another tool. Ignition leaves it alone, so ReShade can't go next to it.", ReShade.FolderName(pkg))
+            string dxgiMod = have ? null : DxgiMod();
+            rsState.Text = dxgiMod != null ? DxgiNote(dxgiMod)
+                : foreign ? L.F("{0} already has a dxgi.dll from another tool. Ignition leaves it alone, so ReShade can't go next to it.", ReShade.FolderName(pkg))
                 : !have ? L.F("ReShade isn't installed. It draws effects over the game's picture to make it sharper, more colorful or more like a film. Ignition downloads it from reshade.me and sets it up for {0}. Press Home in the game to open its menu.", ReShade.LayerName(pkg))
                 : (on ? L.F("ReShade {0} is installed and on. Press Home, or the key below, in the game to open its menu.", mine)
                       : ReShade.Paused(pkg) ? L.F("ReShade {0} is off because the other mods are off (Mods on (VISE) is unticked). It comes back when you turn them on.", mine)
@@ -196,7 +198,7 @@ namespace Ignition
                   + (newer ? " " + L.F("ReShade {0} is out.", rsLatest.Value.Version) : "");
             rsInstall.Text = Theme.Case(have ? (newer ? L.F("UPDATE TO {0}", rsLatest.Value.Version) : L.T("REINSTALL")) : L.T("INSTALL RESHADE"));
             rsInstall.Size = rsInstall.MinimumSize = new Size(rsInstall.TextWidth + S(52), S(44));
-            rsInstall.Enabled = !reshadeBusy && !foreign;
+            rsInstall.Enabled = !reshadeBusy && (!foreign || dxgiMod != null); // with the mod: a click says why
             rsToggle.Text = Theme.Case(on ? L.T("TURN OFF") : L.T("TURN ON"));
             rsToggle.Size = rsToggle.MinimumSize = new Size(rsToggle.TextWidth + S(52), S(44));
             foreach (var c in new Control[] { rsToggle, rsFolder, rsRemove }) c.Visible = have;
@@ -316,8 +318,23 @@ namespace Ignition
             Log("ReShade: " + p.Name + " installed");
         }
 
+        /// <summary>The mod that has bin\dxgi.dll, where ReShade goes (the widescreen mod), or null.</summary>
+        string DxgiMod()
+        {
+            try { return new ModInstaller(pkg, () => null).OwnerOf("dxgi.dll"); }
+            catch { return null; }
+        }
+
+        static string DxgiNote(string mod) =>
+            L.F("{0} uses bin\\dxgi.dll, the file ReShade needs, so ReShade can't go next to it. Uninstall {0} on the Mods page to use ReShade.", mod);
+
         void InstallReShade()
         {
+            if (!ReShade.Installed(pkg) && DxgiMod() is string mod)
+            {
+                Dialog.Show(this, L.T("ReShade can't go in"), DxgiNote(mod), new[] { L.T("OK") });
+                return;
+            }
             bool first = !ReShade.Installed(pkg) && !File.Exists(ReShade.Ini(pkg));
             RunReShade(token =>
             {
