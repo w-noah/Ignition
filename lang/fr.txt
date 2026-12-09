@@ -4161,3 +4161,6 @@ larp-dilih lit ce champ au lancement du jeu. Son README dit ce qu'il faut y mett
 
 Open larp-dilih's README
 Ouvrir le README de larp-dilih
+
+The disk has {0} free, and the backup needs about {1}.
+Le disque a {0} de libre, et la sauvegarde a besoin d'environ {1}.

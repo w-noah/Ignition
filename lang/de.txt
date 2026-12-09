@@ -4161,3 +4161,6 @@ larp-dilih liest dieses Feld beim Spielstart. Was hineingehört, steht in seiner
 
 Open larp-dilih's README
 README von larp-dilih öffnen
+
+The disk has {0} free, and the backup needs about {1}.
+Auf dem Laufwerk sind {0} frei, die Sicherung braucht etwa {1}.

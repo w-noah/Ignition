@@ -4161,3 +4161,6 @@ larp-dilih читает это поле при запуске игры. Что �
 
 Open larp-dilih's README
 Открыть README larp-dilih
+
+The disk has {0} free, and the backup needs about {1}.
+На диске свободно {0}, а резервной копии нужно около {1}.

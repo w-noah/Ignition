@@ -4161,3 +4161,6 @@ larp-dilih legge questo campo all'avvio del gioco. Il suo README spiega cosa scr
 
 Open larp-dilih's README
 Apri il README di larp-dilih
+
+The disk has {0} free, and the backup needs about {1}.
+Il disco ha {0} liberi e il backup richiede circa {1}.

@@ -253,18 +253,49 @@ namespace Ignition
         static string BackupPrefix(Package pkg) => pkg.IsDarner ? "darner-saves-" : "saves-";
         const int KeepBackups = 10;
 
-        /// <summary>Zips data\ (the game's saves and settings) into backups\saves-....zip and keeps the newest ten.
-        /// Returns the zip, or null when there is nothing to back up.</summary>
+        /// <summary>Files bigger than this are never saves or settings (a crash dump, a cache): left out of a backup.</summary>
+        const long BackupFileLimit = 256L << 20;
+
+        /// <summary>Whether a file under data\ goes into a backup: not in a temp\ folder (the console's scratch drive),
+        /// not a crash dump, and not over <see cref="BackupFileLimit"/>. Saves are a few MB, and Restore only puts back saves.</summary>
+        static bool InBackup(string dataDir, FileInfo f)
+        {
+            string rel = f.FullName.Substring(dataDir.Length).TrimStart('\\');
+            if (rel.Split('\\').Reverse().Skip(1).Any(d => d.Equals("temp", StringComparison.OrdinalIgnoreCase))) return false;
+            if (f.Extension.Equals(".dmp", StringComparison.OrdinalIgnoreCase)) return false;
+            return f.Length <= BackupFileLimit;
+        }
+
+        /// <summary>Zips the saves and settings in data\ into backups\saves-....zip and keeps the newest ten (temp\,
+        /// crash dumps and huge files are left out). Returns the zip, or null when there is nothing to back up.</summary>
         public static string BackupSaves(Package pkg)
         {
-            if (!Directory.Exists(pkg.DataDir) || !Directory.EnumerateFileSystemEntries(pkg.DataDir).Any()) return null;
+            string data = Path.GetFullPath(pkg.DataDir).TrimEnd('\\');
+            if (!Directory.Exists(data)) return null;
             string dir = BackupDir(pkg);
             Directory.CreateDirectory(dir);
+            // a backup that failed part-way (a full disk, Ignition closed) left its .part: never kept
+            foreach (string old in Directory.GetFiles(dir, "*.zip.part")) try { File.Delete(old); } catch { }
+
+            var files = new DirectoryInfo(data).EnumerateFiles("*", SearchOption.AllDirectories).Where(f => InBackup(data, f)).ToList();
+            if (files.Count == 0) return null;
+            long size = files.Sum(f => f.Length);
+            long free = long.MaxValue;
+            try { free = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(dir))).AvailableFreeSpace; } catch { } // a network folder: not known
+            if (free < size + (512L << 20))
+                throw new IOException(L.F("The disk has {0} free, and the backup needs about {1}.", Size(free), Size(size)));
+
             string zip = Path.Combine(dir, BackupPrefix(pkg) + DateTime.Now.ToString("yyyy-MM-dd-HHmmss", CultureInfo.InvariantCulture) + ".zip");
             string part = zip + ".part";
-            if (File.Exists(part)) File.Delete(part);
-            ZipFile.CreateFromDirectory(pkg.DataDir, part, CompressionLevel.Fastest, false);
-            File.Move(part, zip);
+            try
+            {
+                using (var archive = ZipFile.Open(part, ZipArchiveMode.Create))
+                    foreach (var f in files)
+                        try { archive.CreateEntryFromFile(f.FullName, f.FullName.Substring(data.Length + 1).Replace('\\', '/'), CompressionLevel.Fastest); }
+                        catch (IOException) when (!File.Exists(f.FullName)) { } // gone since it was listed
+                File.Move(part, zip);
+            }
+            catch { try { File.Delete(part); } catch { } throw; }
             foreach (var old in Backups(pkg).Skip(KeepBackups)) try { old.Delete(); } catch { }
             return zip;
         }
