@@ -4107,3 +4107,48 @@ Abaixo de 1 aproxima a câmera, acima de 1 afasta. Em 32:9, tente 0,85 ou 0,9.
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Quanto o minimapa, o dinheiro e as dicas se espalham. Os menus e o mapa ficam em 16:9 no meio.
+
+All save files
+Todos os saves
+
+No save files match.
+Nenhum save corresponde.
+
+No save files yet. Check again later.
+Ainda não há saves. Volte mais tarde.
+
+Save list checked.
+Lista de saves verificada.
+
+Add to my saves
+Adicionar aos meus saves
+
+Remove
+Remover
+
+Remove {0}?
+Remover {0}?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+O Ignition tira os saves dele e põe de volta os seus que ele substituiu.
+
+{0} is removed, and your own saves are back.
+{0} foi removido, e seus saves voltaram.
+
+Replace {0}?
+Substituir {0}?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} e {1} usam os mesmos espaços de save, então só um deles pode ficar nos seus saves. O Ignition tira {1} primeiro e põe seus saves de volta.
+
+{0} is in your saves. Load it from the game's menu.
+{0} está nos seus saves. Carregue pelo menu do jogo.
+
+Add a save
+Adicionar um save
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Cada save vai para os espaços de save do jogo que ele usa. O Ignition faz backup de todos os saves antes, e Remover põe os seus de volta.
+
+Add…
+Adicionar…

@@ -4107,3 +4107,48 @@ Por debajo de 1 acerca la cámara, por encima de 1 la aleja. En 32:9, prueba 0,8
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Cuánto se reparten el minimapa, el dinero y los avisos. Los menús y el mapa quedan en 16:9 en el centro.
+
+All save files
+Todas las partidas
+
+No save files match.
+Ninguna partida coincide.
+
+No save files yet. Check again later.
+Aún no hay partidas. Vuelve a mirar más tarde.
+
+Save list checked.
+Lista de partidas comprobada.
+
+Add to my saves
+Añadir a mis partidas
+
+Remove
+Quitar
+
+Remove {0}?
+¿Quitar {0}?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition saca sus partidas y vuelve a poner las tuyas que reemplazó.
+
+{0} is removed, and your own saves are back.
+{0} se ha quitado y tus partidas han vuelto.
+
+Replace {0}?
+¿Reemplazar {0}?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} y {1} usan las mismas ranuras de guardado, así que solo una de ellas puede estar en tus partidas. Ignition saca primero {1} y vuelve a poner tus partidas.
+
+{0} is in your saves. Load it from the game's menu.
+{0} está en tus partidas. Cárgala desde el menú del juego.
+
+Add a save
+Añadir una partida
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Cada partida va a las ranuras de guardado del juego que usa. Ignition hace una copia de todas las partidas antes, y Quitar vuelve a poner las tuyas.
+
+Add…
+Añadir…

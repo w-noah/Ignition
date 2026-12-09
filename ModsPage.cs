@@ -63,8 +63,12 @@ namespace Ignition
 
         int S(float v) => (int)Math.Round(v * DeviceDpi / 96f * Theme.Zoom);
 
-        public ModsPage(Package pkg, Func<string> gameDir, Func<bool> gameRunning, Action<string> log)
+        /// <summary>The save browser (the Saves tab's Add): only the save files, without VISE, the filters and the load order.</summary>
+        readonly bool savesOnly;
+
+        public ModsPage(Package pkg, Func<string> gameDir, Func<bool> gameRunning, Action<string> log, bool savesOnly = false)
         {
+            this.savesOnly = savesOnly;
             this.pkg = pkg;
             this.gameRunning = gameRunning;
             this.log = log;
@@ -134,7 +138,7 @@ namespace Ignition
             gridHost.HandleCreated += (s, e) => { try { SetWindowTheme(gridHost.Handle, Theme.Light ? "Explorer" : "DarkMode_Explorer", null); } catch { } };
             empty = new Label { AutoSize = true, ForeColor = Theme.DialogText, UseMnemonic = false, Text = L.T("Loading mods…") };
 
-            back = new LinkLabel { AutoSize = true, Text = "‹  " + L.T("All mods"), LinkColor = Theme.Accent, ActiveLinkColor = Theme.Accent, LinkBehavior = LinkBehavior.HoverUnderline, Visible = false, Font = Theme.Z(Theme.BodyBold) };
+            back = new LinkLabel { AutoSize = true, Text = "‹  " + (savesOnly ? L.T("All save files") : L.T("All mods")), LinkColor = Theme.Accent, ActiveLinkColor = Theme.Accent, LinkBehavior = LinkBehavior.HoverUnderline, Visible = false, Font = Theme.Z(Theme.BodyBold) };
             back.LinkClicked += (s, e) => CloseMod();
             gallery = new ModGallery(ImageOf) { Visible = false };
             gallery.Play += media => { if (media.Video.StartsWith("https://")) try { Process.Start(media.Video); } catch { } };
@@ -161,7 +165,7 @@ namespace Ignition
             pageHost.Controls.AddRange(new Control[] { back, gallery, name, byline, state, description, page, action, toggle, branchButton });
             Controls.AddRange(new Control[] { viseOn, viseState, viseButton, searchField, showAll, showInstalled, showUpdates, showSaves, showOrder, viewBar, count, refresh, gridHost, empty,
                                               pageHost, status });
-            Paint += (s, e) => { using (var pen = new Pen(Theme.DialogLine)) e.Graphics.DrawLine(pen, 0, StripH, Width, StripH); };
+            Paint += (s, e) => { if (!savesOnly) using (var pen = new Pen(Theme.DialogLine)) e.Graphics.DrawLine(pen, 0, StripH, Width, StripH); };
             ShowVise();
         }
 
@@ -173,8 +177,7 @@ namespace Ignition
         /// <summary>Loads the catalog and looks for a newer VISE, the first time the page is shown.</summary>
         public void Opened()
         {
-            ShowVise();
-            AutoUpdateVise();
+            if (!savesOnly) { ShowVise(); AutoUpdateVise(); }
             if (loaded) return;
             Scan(false);
         }
@@ -196,11 +199,12 @@ namespace Ignition
             bool fresh = manual || loaded; // the first load may take GitHub's answer from the last hour
             loaded = true;
             refresh.Enabled = false;
-            Task.Run(() => { try { return Vise.Latest(fresh); } catch { return null; } }).ContinueWith(t =>
-            {
-                if (IsDisposed || !IsHandleCreated) return;
-                BeginInvoke((Action)(() => { viseLatest = t.Result ?? viseLatest; ShowVise(); AutoUpdateVise(); }));
-            });
+            if (!savesOnly)
+                Task.Run(() => { try { return Vise.Latest(fresh); } catch { return null; } }).ContinueWith(t =>
+                {
+                    if (IsDisposed || !IsHandleCreated) return;
+                    BeginInvoke((Action)(() => { viseLatest = t.Result ?? viseLatest; ShowVise(); AutoUpdateVise(); }));
+                });
             Task.Run(() => ModCatalog.Load(fresh, pkg.IsDarner)).ContinueWith(t =>
             {
                 if (IsDisposed || !IsHandleCreated) return;
@@ -208,7 +212,7 @@ namespace Ignition
                 {
                     scanning = false;
                     refresh.Enabled = true;
-                    if (!t.IsFaulted && manual) Say(L.T("Mod list checked."), Theme.Good);
+                    if (!t.IsFaulted && manual) Say(savesOnly ? L.T("Save list checked.") : L.T("Mod list checked."), Theme.Good);
                     if (t.IsFaulted)
                     {
                         var error = t.Exception.GetBaseException();
@@ -379,13 +383,13 @@ namespace Ignition
                 shown = shown.Where(m => new[] { m.Name, m.Author, m.Summary, m.Category, m.Description }.Any(x => x != null && x.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0));
             if (showInstalled.Checked) shown = shown.Where(m => installer.Installed(m.Id) != null);
             if (showUpdates.Checked) shown = shown.Where(HasUpdate);
-            if (showSaves.Checked) shown = shown.Where(IsSaveFile);
+            if (showSaves.Checked || savesOnly) shown = shown.Where(IsSaveFile);
             var list = shown.ToList();
             grid.Items = list;
-            count.Text = list.Count == 1 ? L.T("1 mod") : L.F("{0} mods", list.Count);
+            count.Text = savesOnly ? (list.Count == 1 ? L.T("1 save") : L.F("{0} saves", list.Count)) : list.Count == 1 ? L.T("1 mod") : L.F("{0} mods", list.Count);
             if (showOrder.Checked)
             {
-                var rows = installer.List().Where(e => q.Length == 0 || (e.Name ?? e.Id).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+                var rows = installer.List().Where(e => !e.Save).Where(e => q.Length == 0 || (e.Name ?? e.Id).IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
                 orderList.Items = rows.Select(e =>
                 {
                     var m = mods.FirstOrDefault(x => x.Id == e.Id);
@@ -398,7 +402,8 @@ namespace Ignition
                 empty.Text = rows.Count == 0 ? (q.Length > 0 ? L.T("No mods match.") : L.T("No mods installed yet. Install one from All, then set its place here.")) : "";
             }
             else
-                empty.Text = !loaded ? L.T("Loading mods…")
+                empty.Text = !loaded ? (savesOnly ? L.T("Looking for saves…") : L.T("Loading mods…"))
+                    : savesOnly && list.Count == 0 ? (q.Length > 0 ? L.T("No save files match.") : L.T("No save files yet. Check again later."))
                     : mods.Count == 0 ? L.T("No mods yet. Mods show up in the list once they've been checked. Check again later.")
                     : list.Count == 0 ? L.T("No mods match.") : "";
             foreach (var m in list) PictureOf(m); // start fetching the pictures
@@ -489,6 +494,12 @@ namespace Ignition
         {
             if (busy) return;
             if (gameRunning()) { Say(L.T("Stop the game first. Mods can only change while it isn't running."), Theme.Bad); return; }
+            if (installer.IsSavePack(id))
+            {
+                if (Dialog.Show(FindForm(), L.F("Remove {0}?", title), L.T("Ignition takes its saves out and puts back the saves of yours that it replaced."), new[] { L.T("Cancel"), L.T("Remove") }) != 1) return;
+                Run(token => { installer.Uninstall(id); log?.Invoke("save " + id + " removed"); }, L.F("{0} is removed, and your own saves are back.", title));
+                return;
+            }
             if (Dialog.Show(FindForm(), L.F("Uninstall {0}?", title), L.T("Ignition removes its files and puts back any file it replaced."), new[] { L.T("Cancel"), L.T("Uninstall") }) != 1) return;
             Run(token => { installer.Uninstall(id); log?.Invoke("mod " + id + " uninstalled"); }, L.F("{0} is uninstalled.", title));
         }
@@ -526,7 +537,8 @@ namespace Ignition
             state.Text = have == null ? "" : update ? L.F("Installed: {0}. An update is there.", open.VersionText(have) ?? "")
                        : off && ViseOff ? L.T("Installed, off while VISE is off") + which : off ? L.T("Installed, turned off") + which : "✓  " + L.T("Installed") + which;
             state.ForeColor = update ? Theme.Accent : off ? Theme.Label : Theme.Good;
-            action.Text = have == null ? L.T("Install") : update ? L.T("Update") : L.T("Uninstall");
+            bool pack = IsSaveFile(open);
+            action.Text = have == null ? (pack ? L.T("Add to my saves") : L.T("Install")) : update ? L.T("Update") : pack ? L.T("Remove") : L.T("Uninstall");
             action.Enabled = !busy;
             action.Invalidate();
             toggle.Text = off ? L.T("Turn on") : L.T("Turn off");
@@ -549,6 +561,7 @@ namespace Ignition
             // an update stays on its version; a new install of a mod with branches asks which version
             var target = have ? Current(m) : m.Branches.Count > 0 ? ChooseVersion(m, false) : m;
             if (target == null) return;
+            if (IsSaveFile(m)) { AddSave(target, m); return; }
             if (ModInstaller.PutsInBin(target, "dxgi.dll") && ReShade.Installed(pkg))
             {
                 // the widescreen mod is a dxgi.dll, where ReShade is
@@ -562,6 +575,22 @@ namespace Ignition
                 if (ViseOff) installer.PauseAll(true); // VISE is off: so is the new mod, until VISE is on
                 log?.Invoke("mod " + m.Id + (target.Version != null ? " " + target.Version : "") + " installed");
             }, L.F("{0} is installed. The game uses it the next time it starts.", m.Name));
+        }
+
+        /// <summary>A save file into the game's saves. Save files use the same save slots, so one already added comes out
+        /// first (and the player's own saves come back), after a question.</summary>
+        void AddSave(ModInfo target, ModInfo m)
+        {
+            var other = installer.List().FirstOrDefault(e => e.Save && e.Id != m.Id);
+            if (other != null && Dialog.Show(FindForm(), L.F("Replace {0}?", other.Name),
+                    L.F("{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.", m.Name, other.Name),
+                    new[] { L.T("Cancel"), L.T("Replace") }, 1, 0) != 1) return;
+            Run(token =>
+            {
+                if (other != null) { installer.Uninstall(other.Id); log?.Invoke("save " + other.Id + " removed"); }
+                installer.Install(target, text => Say(text, Theme.DialogText), token);
+                log?.Invoke("save " + m.Id + (target.Version != null ? " " + target.Version : "") + " added");
+            }, L.F("{0} is in your saves. Load it from the game's menu.", m.Name));
         }
 
         /// <summary>Runs an install or uninstall on a worker thread, with the page's buttons off meanwhile.</summary>
@@ -622,7 +651,9 @@ namespace Ignition
             int W = Width, H = Height;
             bool browsing = open == null;
 
-            // VISE strip
+            // VISE strip (none in the save browser)
+            foreach (Control c in new Control[] { viseOn, viseState }) c.Visible = !savesOnly;
+            if (savesOnly) viseButton.Visible = false;
             int mid = StripH / 2;
             viseOn.Location = new Point(0, mid - viseOn.Height / 2);
             viseButton.Location = new Point(W - viseButton.Width, mid - viseButton.Height / 2);
@@ -630,21 +661,22 @@ namespace Ignition
             viseState.MaximumSize = new Size(Math.Max(S(100), (viseButton.Visible ? viseButton.Left : W) - sx - S(16)), 0);
             viseState.Location = new Point(sx, mid - viseState.Height / 2);
 
-            int top = StripH + S(16);
+            int top = savesOnly ? 0 : StripH + S(16);
             int statusH = status.Text.Length > 0 ? S(30) : 0;
             status.MaximumSize = new Size(W, 0);
 
             // browse: search and filters, then the grid
             foreach (Control c in new Control[] { searchField, showAll, showInstalled, showUpdates, showSaves, showOrder, gridHost, empty }) c.Visible = browsing;
+            if (savesOnly) foreach (var r in new[] { showAll, showInstalled, showUpdates, showSaves, showOrder }) r.Visible = false;
             viewBar.Visible = count.Visible = browsing && !showOrder.Checked && loaded && mods.Count > 0;
             refresh.Visible = browsing && !showOrder.Checked;
             if (browsing)
             {
                 int fh = S(38);
-                var pills = new[] { showOrder, showSaves, showUpdates, showInstalled, showAll };
+                var pills = savesOnly ? new PillRadio[0] : new[] { showOrder, showSaves, showUpdates, showInstalled, showAll };
                 int pillsW = pills.Sum(r => Math.Max(S(96), r.TextWidth + S(40))) + (pills.Length - 1) * S(8);
                 // a narrow page (the classic layout's card): the search box on its own row, the filters under it
-                bool twoRows = W - pillsW - S(20) < S(240);
+                bool twoRows = !savesOnly && W - pillsW - S(20) < S(240);
                 int py = twoRows ? top + fh + S(10) : top;
                 // too narrow even on a row of their own (a small window, longer words): tighter, then a second row
                 int pgap = S(8);
@@ -657,9 +689,9 @@ namespace Ignition
                     pills[i].Bounds = new Rectangle(right - pws[i], py, pws[i], fh);
                     right = pills[i].Left - pgap;
                 }
-                searchField.Bounds = new Rectangle(0, top, twoRows ? W : showAll.Left - S(20), fh);
+                searchField.Bounds = new Rectangle(0, top, twoRows || savesOnly ? W : showAll.Left - S(20), fh);
                 search.Bounds = new Rectangle(S(34), (fh - search.PreferredHeight) / 2, searchField.Width - S(44), search.PreferredHeight);
-                int gy = py + fh + S(14);
+                int gy = (savesOnly ? top : py) + fh + S(14);
                 if (refresh.Visible)
                 {
                     // how many are shown, then Refresh, grid or list and the cards' size
@@ -690,7 +722,7 @@ namespace Ignition
             // a mod's page: back, the picture beside the name and Install, then the description
             pageHost.Visible = !browsing;
             foreach (Control c in new Control[] { back, gallery, name, byline, state, description, action }) c.Visible = !browsing;
-            toggle.Visible = !browsing && installer.Installed(open.Id) != null;
+            toggle.Visible = !browsing && installer.Installed(open.Id) != null && !IsSaveFile(open);
             branchButton.Visible = toggle.Visible && open.Branches.Count > 0 && Versions(open).Count > 0;
             page.Visible = !browsing && open?.Page != null && open.Page.StartsWith("https://");
             if (!browsing)

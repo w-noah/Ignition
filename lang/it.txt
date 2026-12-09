@@ -4107,3 +4107,48 @@ Sotto 1 avvicina la telecamera, sopra 1 la allontana. A 32:9 prova 0,85 o 0,9.
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Quanto si allargano minimappa, soldi e suggerimenti. I menu e la mappa restano in 16:9 al centro.
+
+All save files
+Tutti i salvataggi
+
+No save files match.
+Nessun salvataggio corrisponde.
+
+No save files yet. Check again later.
+Ancora nessun salvataggio. Ricontrolla più tardi.
+
+Save list checked.
+Elenco dei salvataggi controllato.
+
+Add to my saves
+Aggiungi ai miei salvataggi
+
+Remove
+Rimuovi
+
+Remove {0}?
+Rimuovere {0}?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition toglie i suoi salvataggi e rimette i tuoi che ha sostituito.
+
+{0} is removed, and your own saves are back.
+{0} è stato rimosso, e i tuoi salvataggi sono tornati.
+
+Replace {0}?
+Sostituire {0}?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} e {1} usano gli stessi slot di salvataggio, quindi solo uno dei due può stare nei tuoi salvataggi. Ignition toglie prima {1} e rimette i tuoi salvataggi.
+
+{0} is in your saves. Load it from the game's menu.
+{0} è nei tuoi salvataggi. Caricalo dal menu del gioco.
+
+Add a save
+Aggiungi un salvataggio
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Ogni salvataggio va negli slot del gioco che usa. Ignition fa prima una copia di ogni salvataggio, e Rimuovi rimette i tuoi.
+
+Add…
+Aggiungi…

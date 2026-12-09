@@ -263,6 +263,89 @@
         }
       ],
       "darner": false
+    },
+    {
+      "id": "save-100",
+      "name": "100% Save",
+      "author": "somewherehigh#3635",
+      "version": "1",
+      "category": "Save file",
+      "summary": "A save at 100%, with its newest save at The End of the Road.",
+      "description": "A save at 100%, shared by somewherehigh#3635. It has three save slots. The newest one is an autosave at The End of the Road, and the others are at South Leonida Real Estate and Company Cars.\n\nAdd to my saves puts its slots in place of your slots with the same names, after Ignition backs up every save. Remove takes it out and puts your own saves back.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/end-of-the-road.jpg",
+      "gallery": [
+        "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/south-leonida-real-estate.jpg",
+        "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/company-cars.jpg"
+      ],
+      "page": "https://github.com/zro-zro-zro-zro/Ignition/tree/main/saves",
+      "download": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/saves/save-100.zip",
+      "ignition": "1.12.0",
+      "steps": [
+        {
+          "save": "**"
+        }
+      ],
+      "darner": false
+    },
+    {
+      "id": "save-70",
+      "name": "70% Save",
+      "author": "somewherehigh#3635",
+      "version": "1",
+      "category": "Save file",
+      "summary": "A save at 70%, at Company Cars.",
+      "description": "A save at 70%, shared by somewherehigh#3635. All three of its save slots are at Company Cars, the newest one an autosave.\n\nAdd to my saves puts its slots in place of your slots with the same names, after Ignition backs up every save. Remove takes it out and puts your own saves back.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/company-cars.jpg",
+      "page": "https://github.com/zro-zro-zro-zro/Ignition/tree/main/saves",
+      "download": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/saves/save-70.zip",
+      "ignition": "1.12.0",
+      "steps": [
+        {
+          "save": "**"
+        }
+      ],
+      "darner": false
+    },
+    {
+      "id": "save-jasons-house",
+      "name": "Jason's House",
+      "author": "somewherehigh#3635",
+      "version": "1",
+      "category": "Save file",
+      "summary": "A save at Jason's house, at Gone Fishing near the start of the story.",
+      "description": "A save at Jason's house, shared by somewherehigh#3635. It's at Gone Fishing, near the start of the story, in one save slot and its autosave.\n\nAdd to my saves puts its slots in place of your slots with the same names, after Ignition backs up every save. Remove takes it out and puts your own saves back.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/gone-fishing.jpg",
+      "page": "https://github.com/zro-zro-zro-zro/Ignition/tree/main/saves",
+      "download": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/saves/save-jasons-house.zip",
+      "ignition": "1.12.0",
+      "steps": [
+        {
+          "save": "**"
+        }
+      ],
+      "darner": false
+    },
+    {
+      "id": "save-mandy",
+      "name": "Mandy Save",
+      "author": "somewherehigh#3635",
+      "version": "1",
+      "category": "Save file",
+      "summary": "A save at Unwanted Attention, with two more at Gone Fishing.",
+      "description": "A save shared by somewherehigh#3635. Its newest slot is at Unwanted Attention, and two more are at Gone Fishing.\n\nAdd to my saves puts its slots in place of your slots with the same names, after Ignition backs up every save. Remove takes it out and puts your own saves back.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/unwanted-attention.jpg",
+      "gallery": [
+        "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/gone-fishing.jpg"
+      ],
+      "page": "https://github.com/zro-zro-zro-zro/Ignition/tree/main/saves",
+      "download": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/saves/save-mandy.zip",
+      "ignition": "1.12.0",
+      "steps": [
+        {
+          "save": "**"
+        }
+      ],
+      "darner": false
     }
   ]
 }

@@ -4107,3 +4107,48 @@ Unter 1 rückt die Kamera näher heran, über 1 weiter weg. Probier bei 32:9 0,8
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Wie weit sich Minikarte, Geld und Hinweise verteilen. Menüs und die Karte bleiben in 16:9 in der Mitte.
+
+All save files
+Alle Spielstände
+
+No save files match.
+Keine Spielstände passen.
+
+No save files yet. Check again later.
+Noch keine Spielstände. Schau später wieder vorbei.
+
+Save list checked.
+Spielstandliste geprüft.
+
+Add to my saves
+Zu meinen Spielständen
+
+Remove
+Entfernen
+
+Remove {0}?
+{0} entfernen?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition nimmt seine Spielstände heraus und legt deine Spielstände zurück, die er ersetzt hat.
+
+{0} is removed, and your own saves are back.
+{0} ist entfernt, und deine eigenen Spielstände sind zurück.
+
+Replace {0}?
+{0} ersetzen?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} und {1} nutzen dieselben Speicherplätze, deshalb kann nur einer von beiden in deinen Spielständen sein. Ignition nimmt zuerst {1} heraus und legt deine eigenen Spielstände zurück.
+
+{0} is in your saves. Load it from the game's menu.
+{0} ist in deinen Spielständen. Lade ihn im Menü des Spiels.
+
+Add a save
+Spielstand hinzufügen
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Jeder Spielstand kommt in die Speicherplätze des Spiels, die er nutzt. Ignition sichert vorher jeden Spielstand, und Entfernen legt deine eigenen zurück.
+
+Add…
+Hinzufügen…

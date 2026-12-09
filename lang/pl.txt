@@ -4107,3 +4107,48 @@ Poniżej 1 przybliża kamerę, powyżej 1 ją oddala. Przy 32:9 spróbuj 0,85 lu
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Jak daleko rozsuwają się minimapa, pieniądze i podpowiedzi. Menu i mapa zostają w 16:9 na środku.
+
+All save files
+Wszystkie zapisy
+
+No save files match.
+Żaden zapis nie pasuje.
+
+No save files yet. Check again later.
+Nie ma jeszcze zapisów. Sprawdź później.
+
+Save list checked.
+Lista zapisów sprawdzona.
+
+Add to my saves
+Dodaj do moich zapisów
+
+Remove
+Usuń
+
+Remove {0}?
+Usunąć {0}?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition wyjmuje swoje zapisy i przywraca twoje, które zastąpił.
+
+{0} is removed, and your own saves are back.
+{0} usunięty, a twoje zapisy wróciły.
+
+Replace {0}?
+Zastąpić {0}?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} i {1} używają tych samych miejsc zapisu, więc tylko jeden z nich może być w twoich zapisach. Ignition najpierw wyjmuje {1} i przywraca twoje zapisy.
+
+{0} is in your saves. Load it from the game's menu.
+{0} jest w twoich zapisach. Wczytaj go z menu gry.
+
+Add a save
+Dodaj zapis
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Każdy zapis trafia do miejsc zapisu gry, których używa. Ignition najpierw robi kopię każdego zapisu, a Usuń przywraca twoje.
+
+Add…
+Dodaj…

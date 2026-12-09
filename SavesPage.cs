@@ -1,6 +1,6 @@
 // The Saves tab, the save manager: the game's saves as cards (the picture a save keeps, when it has one; its name, when
 // it was saved and its size), with Back up now, Restore (the saves from a backup), Import (an exported save), Open folder
-// Transfer saves (copies them in from another launcher) and Refresh. A card opens the save's own window (SaveWindow): rename, play from it, export, delete. Nothing changes a
+// Transfer saves (copies them in from another launcher), Add (the save browser: other people's saves) and Refresh. A card opens the save's own window (SaveWindow): rename, play from it, export, delete. Nothing changes a
 // save while the game runs, and every change that replaces or removes one backs every save up first.
 using System;
 using System.Collections.Generic;
@@ -18,7 +18,7 @@ namespace Ignition
         readonly Package pkg;
         readonly Action<string> log;
         readonly Label summary, empty;
-        readonly PillButton backup, restore, import, transfer, openFolder, refresh;
+        readonly PillButton backup, restore, import, transfer, openFolder, refresh, add;
         readonly Func<bool> gameRunning;
         readonly Action play;
         readonly StayPanel host;
@@ -42,6 +42,8 @@ namespace Ignition
             restore = new PillButton(L.T("Restore…"), false, 9.75f);
             import = new PillButton(L.T("Import…"), false, 9.75f);
             transfer = new PillButton(L.T("Transfer saves…"), false, 9.75f);
+            add = new PillButton(L.T("Add…"), false, 9.75f);
+            add.Click += (s, e) => Add();
             backup.Click += (s, e) => BackUp();
             restore.Click += (s, e) => Restore();
             import.Click += (s, e) => Import();
@@ -53,7 +55,7 @@ namespace Ignition
             host = new StayPanel { AutoScroll = true, BackColor = Theme.Dialog };
             host.HandleCreated += (s, e) => { try { SetWindowTheme(host.Handle, Theme.Light ? "Explorer" : "DarkMode_Explorer", null); } catch { } };
             host.Controls.Add(cards);
-            Controls.AddRange(new Control[] { summary, backup, restore, import, transfer, openFolder, refresh, host, empty });
+            Controls.AddRange(new Control[] { summary, backup, restore, import, add, transfer, openFolder, refresh, host, empty });
             // the summary sizes itself to its text: the row is placed again then
             summary.SizeChanged += (s, e) => Arrange();
         }
@@ -137,6 +139,16 @@ namespace Ignition
                 log?.Invoke("saves: " + (w.Result == SaveWindow.Outcome.Play ? "play from " : "changed ") + s.FolderName);
                 Reload();
                 if (w.Result == SaveWindow.Outcome.Play) play?.Invoke();
+            }
+        }
+
+        /// <summary>The save browser: other people's saves from Ignition's list, each added on its own.</summary>
+        void Add()
+        {
+            using (var w = new SaveBrowserWindow(pkg, () => null, gameRunning, log))
+            {
+                w.ShowDialog(FindForm());
+                if (w.Changed) Reload();
             }
         }
 
@@ -339,7 +351,7 @@ namespace Ignition
         {
             int W = Width, H = Height;
             if (W <= 0) return;
-            var row = new[] { refresh, openFolder, transfer, import, restore, backup };
+            var row = new[] { refresh, openFolder, transfer, add, import, restore, backup };
             foreach (var b in row) b.Size = new Size(b.TextWidth + S(48), S(38)); // as the Mods tab's buttons
             // the buttons in a row at the right (a second row above when they don't fit in one); the summary beside the
             // top row when it fits, else on its own line under the buttons
@@ -348,7 +360,7 @@ namespace Ignition
             int x = W, y = two ? bh + gap : 0;
             for (int i = 0; i < row.Length; i++)
             {
-                if (two && i == 3) { x = W; y = 0; } // Import, Restore and Back up on the top row
+                if (two && i == 3) { x = W; y = 0; } // Add, Import, Restore and Back up on the top row
                 x -= row[i].Width; row[i].Location = new Point(x, y); x -= gap;
             }
             int buttonsBottom = two ? 2 * bh + gap : bh;

@@ -336,6 +336,7 @@ namespace Ignition
             public bool Off;   // turned off: its files wait in its backup folder, what they replaced is back
             public bool Paused; // off because VISE was turned off: back on when VISE is
             public int Order;  // its place in the load order, from 1
+            public bool Save;  // a save pack ("save" step): in the saves, not loaded by VISE, so never paused with it
             // [the file written, the copy of the file it replaced or null, where it waits while the mod is off or null,
             //  its own name when it is a plugin that takes its place in the load order (bin\plugins\NNN-<name>) or null]
             public List<string[]> Files = new List<string[]>();
@@ -345,10 +346,10 @@ namespace Ignition
         static string[] Wide(string[] a, int n) => a.Length >= n ? a : a.Concat(new string[n - a.Length]).ToArray();
 
         /// <summary>An installed mod, as the load order lists it.</summary>
-        public sealed class Entry { public string Id, Name, Version; public bool Off; public int Order; }
+        public sealed class Entry { public string Id, Name, Version; public bool Off, Save; public int Order; }
 
         /// <summary>The installed mods in load order (first loaded first).</summary>
-        public List<Entry> List() => ReadRecords().Select(kv => new Entry { Id = kv.Key, Name = kv.Value.Name ?? kv.Key, Version = kv.Value.Version, Off = kv.Value.Off, Order = kv.Value.Order })
+        public List<Entry> List() => ReadRecords().Select(kv => new Entry { Id = kv.Key, Name = kv.Value.Name ?? kv.Key, Version = kv.Value.Version, Off = kv.Value.Off, Save = kv.Value.Save, Order = kv.Value.Order })
                                                   .OrderBy(e => e.Order).ThenBy(e => e.Id, StringComparer.OrdinalIgnoreCase).ToList();
 
         /// <summary>Every file the installed mods wrote (where it is when the mod is on).</summary>
@@ -444,6 +445,19 @@ namespace Ignition
             }
             return Inside(baseDir, rest);
         }
+
+        /// <summary>Where a save of a pack goes when the game hasn't saved here yet: the same place under data\ as in
+        /// the zip (from the title's folder on: &lt;title&gt;\saves\&lt;user&gt;\&lt;configuration&gt;), or null.</summary>
+        string SaveHomeOf(string zipPath)
+        {
+            var parts = zipPath.Split('/');
+            int at = Array.FindLastIndex(parts, x => x.Equals("saves", StringComparison.OrdinalIgnoreCase));
+            if (at < 1 || parts.Length - at < 4) return null; // <title>/saves/<user>/<configuration>/<save>
+            return Inside(pkg.DataDir, string.Join("/", parts.Skip(at - 1).Take(parts.Length - at)));
+        }
+
+        /// <summary>Whether the installed mod <paramref name="id"/> is a save pack.</summary>
+        public bool IsSavePack(string id) => ReadRecords().TryGetValue(id, out var r) && r.Save;
 
         Dictionary<string, byte[]> keptNow; // during an install: the files of "keep" steps as they were before it
 
@@ -616,6 +630,39 @@ namespace Ignition
                             Put(Inside(Target(step.TryGetValue("to", out object lto) ? Convert.ToString(lto) : "bin"), Path.GetFileName(src)),
                                 t => File.Copy(src, t, true));
                         }
+                        else if (step.TryGetValue("save", out object _))
+                        {
+                            // a save pack: each save in the zip takes the place of the save of the same name (larp reads a
+                            // save's highest version, so the one there now goes aside whole and comes back on uninstall)
+                            if (archive == null) throw new InvalidOperationException(L.T("That zip holds no save."));
+                            var packed = Saves.SavesIn(archive).Where(x => !x.FolderName.StartsWith("SettingsProfile", StringComparison.OrdinalIgnoreCase)).ToList();
+                            if (packed.Count == 0) throw new InvalidOperationException(L.T("That zip holds no save."));
+                            rec.Save = true;
+                            if (!savesBackedUp) { Tools.BackupSaves(pkg); savesBackedUp = true; }
+                            foreach (var p in packed)
+                            {
+                                string home = Saves.Home(pkg) ?? SaveHomeOf(p.Path)
+                                              ?? throw new InvalidOperationException(L.T("Start the game and save once first, because this mod goes next to your saves."));
+                                string folder = Inside(home, p.FolderName);
+                                if (Directory.Exists(folder))
+                                {
+                                    foreach (string old in Directory.GetFiles(folder, "*", SearchOption.AllDirectories))
+                                    {
+                                        string bak = Path.Combine(BackupRoot, mod.Id, Guid.NewGuid().ToString("N") + "-" + Path.GetFileName(old));
+                                        Directory.CreateDirectory(Path.GetDirectoryName(bak));
+                                        File.Copy(old, bak, true);
+                                        rec.Files.Add(new[] { old, bak, null, null });
+                                        File.Delete(old);
+                                    }
+                                    foreach (string d in Directory.GetDirectories(folder)) try { Directory.Delete(d, true); } catch { }
+                                }
+                                foreach (var e in p.Entries.Where(x => x.Name.IndexOfAny(new[] { '/', '\\' }) < 0 && !x.Name.Contains("..")))
+                                {
+                                    var entry = e;
+                                    Put(Path.Combine(folder, "v1", entry.Name), t => entry.ExtractToFile(t, true));
+                                }
+                            }
+                        }
                         else if (step.TryGetValue("ini", out object ini))
                         {
                             string path = Target(Convert.ToString(ini));
@@ -701,7 +748,11 @@ namespace Ignition
             foreach (var f in Enumerable.Reverse(rec.Files))
             {
                 try { if (File.Exists(f[0])) File.Delete(f[0]); } catch { }
-                if (f.Length > 1 && f[1] != null && File.Exists(f[1])) { File.Copy(f[1], f[0], true); try { File.Delete(f[1]); } catch { } }
+                if (f.Length > 1 && f[1] != null && File.Exists(f[1]))
+                {
+                    try { Directory.CreateDirectory(Path.GetDirectoryName(f[0])); } catch { } // a save pack's slot folder may be gone
+                    File.Copy(f[1], f[0], true); try { File.Delete(f[1]); } catch { }
+                }
                 DropEmptyFolders(f[0]);
             }
             foreach (var i in Enumerable.Reverse(rec.Ini))
@@ -779,7 +830,7 @@ namespace Ignition
         /// itself included (a ViceHook mod in larp's mods\ folder), and is remembered. VISE back on: those come back.</summary>
         public void PauseAll(bool pause)
         {
-            foreach (var e in List())
+            foreach (var e in List().Where(x => !x.Save)) // a save pack isn't a mod VISE loads
             {
                 if (pause && !e.Off)
                 {

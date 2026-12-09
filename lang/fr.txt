@@ -4107,3 +4107,48 @@ En dessous de 1, la caméra se rapproche, au-dessus de 1, elle s'éloigne. En 32
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 À quel point la mini-carte, l'argent et les indications s'écartent. Les menus et la carte restent en 16:9 au milieu.
+
+All save files
+Toutes les sauvegardes
+
+No save files match.
+Aucune sauvegarde ne correspond.
+
+No save files yet. Check again later.
+Pas encore de sauvegardes. Reviens plus tard.
+
+Save list checked.
+Liste des sauvegardes vérifiée.
+
+Add to my saves
+Ajouter à mes sauvegardes
+
+Remove
+Retirer
+
+Remove {0}?
+Retirer {0} ?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition retire ses sauvegardes et remet celles qu'il a remplacées.
+
+{0} is removed, and your own saves are back.
+{0} est retirée, et tes sauvegardes sont revenues.
+
+Replace {0}?
+Remplacer {0} ?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} et {1} utilisent les mêmes emplacements de sauvegarde, donc une seule des deux peut être dans tes sauvegardes. Ignition retire d'abord {1} et remet tes sauvegardes.
+
+{0} is in your saves. Load it from the game's menu.
+{0} est dans tes sauvegardes. Charge-la depuis le menu du jeu.
+
+Add a save
+Ajouter une sauvegarde
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Chaque sauvegarde va dans les emplacements du jeu qu'elle utilise. Ignition sauvegarde d'abord toutes tes sauvegardes, et Retirer remet les tiennes.
+
+Add…
+Ajouter…

@@ -4107,3 +4107,48 @@ Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.8
 
 How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
 Mini harita, para ve ipuçlarının ne kadar yayıldığı. Menüler ve harita ortada 16:9 kalır.
+
+All save files
+Tüm kayıtlar
+
+No save files match.
+Eşleşen kayıt yok.
+
+No save files yet. Check again later.
+Henüz kayıt yok. Daha sonra tekrar bak.
+
+Save list checked.
+Kayıt listesi kontrol edildi.
+
+Add to my saves
+Kayıtlarıma ekle
+
+Remove
+Kaldır
+
+Remove {0}?
+{0} kaldırılsın mı?
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition kendi kayıtlarını çıkarır ve değiştirdiği kayıtlarını geri koyar.
+
+{0} is removed, and your own saves are back.
+{0} kaldırıldı, kendi kayıtların geri geldi.
+
+Replace {0}?
+{0} değiştirilsin mi?
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} ve {1} aynı kayıt yuvalarını kullanır, bu yüzden kayıtlarında yalnızca biri olabilir. Ignition önce {1} kaydını çıkarır ve kendi kayıtlarını geri koyar.
+
+{0} is in your saves. Load it from the game's menu.
+{0} artık kayıtlarında. Oyunun menüsünden yükle.
+
+Add a save
+Kayıt ekle
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+Her kayıt, kullandığı oyun kayıt yuvalarına gider. Ignition önce tüm kayıtları yedekler, Kaldır ise kendi kayıtlarını geri koyar.
+
+Add…
+Ekle…
