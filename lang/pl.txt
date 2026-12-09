@@ -4152,3 +4152,6 @@ Każdy zapis trafia do miejsc zapisu gry, których używa. Ignition najpierw rob
 
 Add…
 Dodaj…
+
+Esc keeps the old key.
+Esc zostawia poprzedni klawisz.

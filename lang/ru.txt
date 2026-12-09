@@ -4152,3 +4152,6 @@ Each save goes into the game's save slots it uses. Ignition backs up every save 
 
 Add…
 Добавить…
+
+Esc keeps the old key.
+Esc оставляет прежнюю клавишу.

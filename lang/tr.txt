@@ -4152,3 +4152,6 @@ Her kayıt, kullandığı oyun kayıt yuvalarına gider. Ignition önce tüm kay
 
 Add…
 Ekle…
+
+Esc keeps the old key.
+Esc eski tuşu korur.

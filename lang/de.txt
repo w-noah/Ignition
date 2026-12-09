@@ -4152,3 +4152,6 @@ Jeder Spielstand kommt in die Speicherplätze des Spiels, die er nutzt. Ignition
 
 Add…
 Hinzufügen…
+
+Esc keeps the old key.
+Esc behält die alte Taste.

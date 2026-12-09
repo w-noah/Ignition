@@ -4152,3 +4152,6 @@ Ogni salvataggio va negli slot del gioco che usa. Ignition fa prima una copia di
 
 Add…
 Aggiungi…
+
+Esc keeps the old key.
+Esc mantiene il tasto precedente.

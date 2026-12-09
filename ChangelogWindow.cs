@@ -90,7 +90,7 @@ namespace Ignition
                         if (IsDisposed) return;
                         if (releases == null) view.Say(L.T("Couldn't load the changelog from GitHub:") + " " + error);
                         else if (releases.Count == 0) view.Say(L.T("GitHub lists no releases of Ignition yet."));
-                        else view.Show(releases.Where(r => !r.Prerelease).ToList());
+                        else view.Show(releases.Where(r => !r.Prerelease).Take(10).ToList()); // the last 10; Open on GitHub has the rest
                         FitView();
                     }));
                 }

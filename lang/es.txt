@@ -4152,3 +4152,6 @@ Cada partida va a las ranuras de guardado del juego que usa. Ignition hace una c
 
 Add…
 Añadir…
+
+Esc keeps the old key.
+Esc mantiene la tecla anterior.

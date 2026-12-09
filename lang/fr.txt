@@ -4152,3 +4152,6 @@ Chaque sauvegarde va dans les emplacements du jeu qu'elle utilise. Ignition sauv
 
 Add…
 Ajouter…
+
+Esc keeps the old key.
+Échap garde l'ancienne touche.

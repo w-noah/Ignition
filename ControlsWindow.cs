@@ -426,7 +426,7 @@ namespace Ignition
             var scheme = Note(L.T("larp-dilih's keys only do what their names say with the game's Classic control scheme. In the game, open Settings > Controls and set Control scheme to Classic. With the Default scheme, Shift jumps, Space hits and V crouches."));
             scheme.ForeColor = Theme.Accent;
             Add(t, scheme);
-            Add(t, Note(L.T("Click a key, then press the new key or mouse button. Right-click a key to clear it. Ignition saves them to dilih's controls.ini, by situation, and dilih reads it when the game starts.")));
+            Add(t, Note(L.T("Click a key, then press the new key or mouse button. Right-click a key to clear it. Ignition saves them to dilih's controls.ini, by situation, and dilih reads it when the game starts.") + " " + L.T("Esc keeps the old key.")));
             var row = new FlowLayoutPanel { AutoSize = true, WrapContents = true, Margin = new Padding(0, S(6), 0, 0), Dock = DockStyle.Top };
             var open = new PillButton(L.T("Open controls.ini"), false, 9.75f);
             var putBack = new PillButton(L.T("Put back dilih's keys"), false, 9.75f);
@@ -616,7 +616,7 @@ namespace Ignition
             layoutPc.Click += (s, e) => ApplyLayout(Layout.Pc);
             layoutModern.Click += (s, e) => ApplyLayout(Layout.Modern);
             Add(t, Note(L.T("PC is larp's own Classic PC layout and matches the game's Default control scheme. Space jumps, Shift runs, Ctrl crouches, B is melee, and F and E interact. larp adds the keys of newer builds to it automatically. Modern is larp's older layout, which puts jump on Shift. Only pick it if the game's control scheme is set to Classic. If you change a key, the layout becomes Custom.")));
-            Add(t, Note(L.T("Click a key, then press the new key or mouse button. Right-click a key to put the PC layout's key back.")));
+            Add(t, Note(L.T("Click a key, then press the new key or mouse button. Right-click a key to put the PC layout's key back.") + " " + L.T("Esc keeps the old key.")));
             var grid = new TableLayoutPanel { ColumnCount = 2, AutoSize = true, Dock = DockStyle.Top, Margin = new Padding(0) };
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, S(190)));
@@ -704,6 +704,8 @@ namespace Ignition
         {
             if (capturing != null)
             {
+                // Esc cancels: the old key stays (it opens the game's own menu, so it can't be an action's key)
+                if ((keyData & Keys.KeyCode) == Keys.Escape) { EndCapture(); return true; }
                 string name = KeyName(keyData & Keys.KeyCode);
                 if (name != null && ownKeymap) name = DilihKeymap.KeyName(name);
                 if (name != null)

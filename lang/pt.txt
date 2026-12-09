@@ -4152,3 +4152,6 @@ Cada save vai para os espaços de save do jogo que ele usa. O Ignition faz backu
 
 Add…
 Adicionar…
+
+Esc keeps the old key.
+Esc mantém a tecla anterior.
