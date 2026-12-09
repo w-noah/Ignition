@@ -4156,14 +4156,8 @@ Añadir…
 Esc keeps the old key.
 Esc mantiene la tecla anterior.
 
-ADD-ONS YOU OWN
-TUS COMPLEMENTOS
+larp-dilih reads this box when the game starts. Its README says what goes in it.
+larp-dilih lee este campo al iniciar el juego. Su README explica qué va en él.
 
-Ultimate Edition Upgrade
-Ultimate Edition Upgrade
-
-Vice City Pack
-Vice City Pack
-
-Tick the add-ons you bought on your Xbox account, and larp-dilih turns them on when the game starts.
-Marca los complementos que compraste en tu cuenta de Xbox y larp-dilih los activa al iniciar el juego.
+Open larp-dilih's README
+Abrir el README de larp-dilih

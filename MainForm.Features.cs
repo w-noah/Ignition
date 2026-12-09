@@ -680,9 +680,9 @@ namespace Ignition
             // a frame waits a few milliseconds for a pipeline being compiled instead of going on without it, then
             // drawing it with a hitch later
             if (ini.TryGetValue("smooth_shaders", out string sm) && sm == "1") psi.EnvironmentVariables["LARP_PIPELINE_WAIT_MS"] = "8";
-            // the add-ons ticked in Settings (larp-dilih reads them; none ticked leaves dilih's own settings.ini to say)
-            var owned = OwnedAddons();
-            if (owned.Count > 0) psi.EnvironmentVariables["LARP_OWNED"] = string.Join(",", owned);
+            // the larp-dilih box in Settings (empty leaves it to larp-dilih's own settings)
+            string dilihText = DilihBoxText();
+            if (dilihText.Length > 0) psi.EnvironmentVariables["LARP_OWNED"] = dilihText;
             // VISE's own mouse and keyboard fights larp's (Vise.SetMnk): off unless turned on in Controls
             try { Vise.SetMnk(pkg, ini.TryGetValue("vise_mnk", out string vm) && vm == "1"); }
             catch (Exception ex) { Log("could not write VISE's vise-mnk.ini: " + ex.Message); }
@@ -722,57 +722,56 @@ namespace Ignition
                             : L.T("Press it in the game to close the game the same way Stop does. larp then keeps the shaders it compiled, so the next start is quicker. Click the button, then press the keys. Backspace turns it off. You lose any progress since your last save.")));
         }
 
-        /// <summary>Whether the frame rate larp writes after the game window's title stays there (launcher.ini's
-        /// title_stats; off unless turned on).</summary>
-        /// <summary>The add-ons larp-dilih can turn on: the store ID the game asks about, and its name.</summary>
-        static readonly (string Id, string Name)[] Addons =
-        {
-            ("9PN4LLBR8RCH", "Ultimate Edition Upgrade"),
-            ("9PLVSSH8849X", "Vice City Pack"),
-        };
-        Control[] addonRows;
+        Control[] dilihRows;
 
-        /// <summary>The store IDs in launcher.ini's owned_addons, in capitals, in their order.</summary>
-        List<string> OwnedAddons()
+        /// <summary>The larp-dilih box's text (launcher.ini's owned_addons), passed to the game as LARP_OWNED.</summary>
+        string DilihBoxText()
         {
             Package.ReadIni(pkg.LauncherIni).TryGetValue("owned_addons", out string v);
-            return (v ?? "").Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries)
-                            .Select(x => x.Trim().ToUpperInvariant()).Distinct().ToList();
+            return (v ?? "").Trim();
         }
 
-        void AddAddonsSection(Action<Control> add)
+        /// <summary>A text box larp-dilih reads at the start; its README says what goes in it.</summary>
+        void AddDilihSection(Action<Control> add)
         {
-            var rows = new List<Control> { SectionLabel(L.T("ADD-ONS YOU OWN")) };
-            var owned = OwnedAddons();
-            foreach (var (id, name) in Addons)
+            var box = new TextBox
             {
-                var box = new BoxCheck(L.T(name)) { Margin = new Padding(0, S(6), 0, S(4)), Checked = owned.Contains(id) };
-                box.CheckedChanged += (s, e) =>
-                {
-                    // keeps any other ID written into launcher.ini by hand
-                    var now = OwnedAddons();
-                    now.Remove(id);
-                    if (box.Checked) now.Add(id);
-                    try { Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["owned_addons"] = string.Join(",", now) }); }
-                    catch (Exception ex) { Log("launcher.ini: " + ex.Message); }
-                    NoteGameRestart();
-                };
-                rows.Add(box);
-            }
-            rows.Add(Note(L.T("Tick the add-ons you bought on your Xbox account, and larp-dilih turns them on when the game starts.")));
+                Dock = DockStyle.Fill, BackColor = Theme.Field, ForeColor = Theme.Text, BorderStyle = BorderStyle.None, Margin = new Padding(0),
+                Text = DilihBoxText(), MaxLength = 2000,
+            };
+            bool changed = false;
+            box.TextChanged += (s, e) =>
+            {
+                changed = true;
+                try { Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["owned_addons"] = box.Text.Trim() }); }
+                catch (Exception ex) { Log("launcher.ini: " + ex.Message); }
+            };
+            box.Leave += (s, e) => { if (changed) { changed = false; NoteGameRestart(); } };
+            var field = Field(box, Pill("X").Height); // as tall as the fork box beside its Use button
+            field.Dock = DockStyle.Top;
+            field.Margin = new Padding(0, S(4), 0, S(4));
+            var rows = new List<Control>
+            {
+                SectionLabel("LARP-DILIH"),
+                field,
+                Note(L.T("larp-dilih reads this box when the game starts. Its README says what goes in it.")),
+                Link(L.T("Open larp-dilih's README"), () => OpenUrl("https://github.com/" + GitHub.DilihRepo + "#readme")),
+            };
             foreach (var c in rows) add(c);
-            addonRows = rows.ToArray();
-            ShowAddons();
+            dilihRows = rows.ToArray();
+            ShowDilihRows();
         }
 
-        /// <summary>Shows the add-on rows while larp-dilih is the installed larp (the only build that reads them).</summary>
-        void ShowAddons()
+        /// <summary>Shows the larp-dilih box while larp-dilih is the installed larp.</summary>
+        void ShowDilihRows()
         {
-            if (addonRows == null) return;
+            if (dilihRows == null) return;
             bool dilih = !darner && ControlsWindow.OwnKeymap(pkg);
-            foreach (var c in addonRows) c.Visible = dilih;
+            foreach (var c in dilihRows) c.Visible = dilih;
         }
 
+        /// <summary>Whether the frame rate larp writes after the game window's title stays there (launcher.ini's
+        /// title_stats; off unless turned on).</summary>
         void AddTitleStatsSection(Action<Control> add)
         {
             add(SectionLabel(L.T("GAME WINDOW TITLE")));

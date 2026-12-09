@@ -4156,14 +4156,8 @@ Ekle…
 Esc keeps the old key.
 Esc eski tuşu korur.
 
-ADD-ONS YOU OWN
-SAHİP OLDUĞUN EKLER
+larp-dilih reads this box when the game starts. Its README says what goes in it.
+larp-dilih oyun başlarken bu kutuyu okur. Ne yazılacağını README dosyası anlatır.
 
-Ultimate Edition Upgrade
-Ultimate Edition Upgrade
-
-Vice City Pack
-Vice City Pack
-
-Tick the add-ons you bought on your Xbox account, and larp-dilih turns them on when the game starts.
-Xbox hesabında satın aldığın ekleri işaretle, larp-dilih oyun başlarken onları açar.
+Open larp-dilih's README
+larp-dilih README dosyasını aç
