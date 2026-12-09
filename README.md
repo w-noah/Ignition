@@ -30,12 +30,13 @@ copy of the game.
 - **Controls.** Change your keys and mouse in the launcher. For dilih, the list shows dilih's own
   actions, sorted by situation (on foot, driving, aiming and more).
 - **Mods.** Browse and install mods in one click, like Kerosene, Protagonist Swap, Window Title,
-  Meritline, x3GPS, x3Vice and NVIDIA Streamline. They load through [VISE][vise], which Ignition installs and updates for you.
+  Meritline, x3GPS, x3Vice, NVIDIA Streamline and CNF Ultrawide. They load through [VISE][vise], which Ignition installs and updates for you.
   One switch turns them all off. Some mods, like Modmee, also have a Testing version from their GitHub branch.
 - **ReShade.** Installed and set up in one click, with a few ready-made looks.
 - **Saves.** Back up, restore, export, import and rename saves, or bring them over from another
   launcher. Each save shows its mission, progress and a picture of the mission (by
-  [ZeroNuxi](https://github.com/ZeroNuxi)).
+  [ZeroNuxi](https://github.com/ZeroNuxi)). **Add** opens a browser of saves other people shared, and you
+  add just the one you want.
 - **Accounts.** Make an account for each player, with a name and a picture. Each account has its own saves
   and game settings, and the Account Name mod shows its name in the game. Switch accounts with the picture
   in the top right corner.
@@ -129,6 +130,7 @@ powershell -ExecutionPolicy Bypass -File launcher\build.ps1
 - [VISE][vise], the mod loader, by [Letilav](https://github.com/letilav0).
 - [ReShade][reshade] by crosire, and the effect packages it lists, by their authors.
 - The mods in the mod browser, by their authors: each one links to its own repository.
+- The shared saves in the save browser, by somewherehigh#3635 (see [saves](saves/README.md)).
 - The save manager's mission names, progress and mission pictures, by [ZeroNuxi](https://github.com/ZeroNuxi).
 - Ignition is made by zro.
 
