@@ -680,6 +680,9 @@ namespace Ignition
             // a frame waits a few milliseconds for a pipeline being compiled instead of going on without it, then
             // drawing it with a hitch later
             if (ini.TryGetValue("smooth_shaders", out string sm) && sm == "1") psi.EnvironmentVariables["LARP_PIPELINE_WAIT_MS"] = "8";
+            // the add-ons ticked in Settings (larp-dilih reads them; none ticked leaves dilih's own settings.ini to say)
+            var owned = OwnedAddons();
+            if (owned.Count > 0) psi.EnvironmentVariables["LARP_OWNED"] = string.Join(",", owned);
             // VISE's own mouse and keyboard fights larp's (Vise.SetMnk): off unless turned on in Controls
             try { Vise.SetMnk(pkg, ini.TryGetValue("vise_mnk", out string vm) && vm == "1"); }
             catch (Exception ex) { Log("could not write VISE's vise-mnk.ini: " + ex.Message); }
@@ -721,6 +724,55 @@ namespace Ignition
 
         /// <summary>Whether the frame rate larp writes after the game window's title stays there (launcher.ini's
         /// title_stats; off unless turned on).</summary>
+        /// <summary>The add-ons larp-dilih can turn on: the store ID the game asks about, and its name.</summary>
+        static readonly (string Id, string Name)[] Addons =
+        {
+            ("9PN4LLBR8RCH", "Ultimate Edition Upgrade"),
+            ("9PLVSSH8849X", "Vice City Pack"),
+        };
+        Control[] addonRows;
+
+        /// <summary>The store IDs in launcher.ini's owned_addons, in capitals, in their order.</summary>
+        List<string> OwnedAddons()
+        {
+            Package.ReadIni(pkg.LauncherIni).TryGetValue("owned_addons", out string v);
+            return (v ?? "").Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries)
+                            .Select(x => x.Trim().ToUpperInvariant()).Distinct().ToList();
+        }
+
+        void AddAddonsSection(Action<Control> add)
+        {
+            var rows = new List<Control> { SectionLabel(L.T("ADD-ONS YOU OWN")) };
+            var owned = OwnedAddons();
+            foreach (var (id, name) in Addons)
+            {
+                var box = new BoxCheck(L.T(name)) { Margin = new Padding(0, S(6), 0, S(4)), Checked = owned.Contains(id) };
+                box.CheckedChanged += (s, e) =>
+                {
+                    // keeps any other ID written into launcher.ini by hand
+                    var now = OwnedAddons();
+                    now.Remove(id);
+                    if (box.Checked) now.Add(id);
+                    try { Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["owned_addons"] = string.Join(",", now) }); }
+                    catch (Exception ex) { Log("launcher.ini: " + ex.Message); }
+                    NoteGameRestart();
+                };
+                rows.Add(box);
+            }
+            rows.Add(Note(L.T("Tick the add-ons you bought on your Xbox account, and larp-dilih turns them on when the game starts.")));
+            foreach (var c in rows) add(c);
+            addonRows = rows.ToArray();
+            ShowAddons();
+        }
+
+        /// <summary>Shows the add-on rows while larp-dilih is the installed larp (the only build that reads them).</summary>
+        void ShowAddons()
+        {
+            if (addonRows == null) return;
+            bool dilih = !darner && ControlsWindow.OwnKeymap(pkg);
+            foreach (var c in addonRows) c.Visible = dilih;
+        }
+
         void AddTitleStatsSection(Action<Control> add)
         {
             add(SectionLabel(L.T("GAME WINDOW TITLE")));

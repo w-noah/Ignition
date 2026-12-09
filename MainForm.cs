@@ -1232,6 +1232,7 @@ namespace Ignition
             AddMouseLockSection(Add);
 
             AddModsSection(Add);
+            AddAddonsSection(Add);
 
             AddAccountsSection(Add);
             Add(SectionLabel(L.T("SAVES")));
@@ -1924,6 +1925,7 @@ namespace Ignition
 
         void LoadSettings()
         {
+            ShowAddons(); // larp-dilih may have come or gone
             string dir = pkg.ReadGameDir();
             gameDirBox.Text = dir;
             ShowGameDirStatus(dir);

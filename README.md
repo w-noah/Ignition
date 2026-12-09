@@ -29,6 +29,8 @@ copy of the game.
   group, and every section folds away.
 - **Controls.** Change your keys and mouse in the launcher. For dilih, the list shows dilih's own
   actions, sorted by situation (on foot, driving, aiming and more).
+- **Add-ons you own.** With dilih, tick the Ultimate Edition Upgrade and the Vice City Pack if you bought
+  them, and dilih turns them on in the game.
 - **Mods.** Browse and install mods in one click, like Kerosene, Protagonist Swap, Window Title,
   Meritline, x3GPS, x3Vice, NVIDIA Streamline and CNF Ultrawide. They load through [VISE][vise], which Ignition installs and updates for you.
   One switch turns them all off. Some mods, like Modmee, also have a Testing version from their GitHub branch.
