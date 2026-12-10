@@ -75,10 +75,11 @@ Sets `key = value` in that ini file, in `[section]`. Leave out `section` for key
 
 **Bundled:** `{ "bundled": "<file>", "to": "<place>" }`
 
-Copies a file that comes with Ignition. There are two, both in [`bridge/`](bridge/):
+Copies a file that comes with Ignition. There are three, all in [`bridge/`](bridge/):
 
 - `vicehook-bridge.asi`, a VISE plugin that starts ViceHook, for mods made for ViceHook (see below).
 - `dll-bridge.asi`, a VISE plugin that loads every DLL in `plugins\dlls\`, for plain DLL mods (see below).
+- `shvi-bridge.asi`, a VISE plugin that starts every plugin in `plugins\shvi\`, for ScriptHook VI plugins (see below).
 
 **Local:** `{ "local": "<place>/<file>", "to": "<place>" }`
 
@@ -131,6 +132,18 @@ VISE only loads plugins that have its `vise_plugin_init`. A mod that is a plain 
 "steps": [
   { "copy": "Achievements.dll", "to": "plugins/dlls" },
   { "bundled": "dll-bridge.asi", "to": "plugins" }
+]
+```
+
+## ScriptHook VI plugins (Native Settings)
+
+A plugin made for hosted ScriptHook VI exports `shvi_plugin_load` and has no `vise_plugin_init`, so VISE can't load it. It goes into `plugins\shvi\` with the files it needs beside it, and the ScriptHook VI bridge goes into `plugins\`. VISE loads the bridge, which gives each plugin the table ScriptHook VI would. `vise.log` says which plugins started and which refused.
+
+```json
+"steps": [
+  { "copy": "NativeSettings.asi", "to": "plugins/shvi" },
+  { "copy": "NativeSettings.xml", "to": "plugins/shvi" },
+  { "bundled": "shvi-bridge.asi", "to": "plugins" }
 ]
 ```
 

@@ -288,6 +288,53 @@
       "darner": false
     },
     {
+      "id": "open-all-interiors",
+      "name": "Open All Interiors",
+      "author": "AvixWinner",
+      "category": "Gameplay",
+      "summary": "Unlocks doors as you walk up to them and takes you into interiors the story keeps closed.",
+      "description": "Open All Interiors unlocks doors as you walk up to them and opens 733 places the story marks as unavailable. You can keep your weapons out indoors, and you can teleport straight into interiors by name.\n\nOpen the VISE menu with F4 and choose Extensions & Custom Menus > Open Access. Ctrl + Shift + O turns everything on or off, Ctrl + Shift + N teleports you into the next interior and Ctrl + Shift + B takes you back.\n\nUse a separate save for it, because it changes what the story lets you do. It leaves the prison, the corrections department and two safehouses alone, since opening those let players use Lucia while the story has her in jail. Made by AvixWinner.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/art/thumbs/just-moved-in.jpg",
+      "page": "https://github.com/AvixWinner/open-all-interiors",
+      "version": "1",
+      "download": "https://github.com/AvixWinner/open-all-interiors/releases/download/v1/open-all-interiors-v1.zip",
+      "steps": [
+        {
+          "copy": "open-all-interiors-v1/scripts/**",
+          "to": "scripts"
+        }
+      ],
+      "darner": false
+    },
+    {
+      "id": "native-settings",
+      "name": "Native Settings",
+      "author": "rdtg",
+      "version": "0.1.1",
+      "category": "Interface",
+      "summary": "Puts larp's own options into the game's Settings screen, with new Graphics and Visual Extras pages.",
+      "description": "Native Settings adds larp's options to the game's own Settings screen. You get new rows under Display, Controller and UI, and two new pages called Graphics and Visual Extras. Your changes apply the next time you start the game.\n\nIt's an experimental first release for game build 1.0.2.1. Some larp forks already have a menu like this, and Native Settings doesn't start while that menu is on. Ignition sets the frame rate when it starts the game, so change that one in Ignition.\n\nIt's a ScriptHook VI plugin, so Ignition gives it a small bridge and VISE loads it like its other mods. Made by rdtg.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Ignition/main/docs/mods/native-settings.png",
+      "page": "https://git.gtahub.st/rdtg/native-settings",
+      "download": "https://git.gtahub.st/rdtg/native-settings/releases/download/release/NativeSettings-hosted-v0.1.1.zip",
+      "ignition": "1.10.1",
+      "steps": [
+        {
+          "copy": "NativeSettings.asi",
+          "to": "plugins/shvi"
+        },
+        {
+          "copy": "NativeSettings.xml",
+          "to": "plugins/shvi"
+        },
+        {
+          "bundled": "shvi-bridge.asi",
+          "to": "plugins"
+        }
+      ],
+      "darner": false
+    },
+    {
       "id": "save-100",
       "name": "100% Save",
       "author": "somewherehigh#3635",

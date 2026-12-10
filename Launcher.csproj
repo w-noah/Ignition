@@ -76,7 +76,7 @@
   <ItemGroup>
     <LangText Include="lang\*.txt" />
     <EmbeddedResource Include="@(LangText->'$(IntermediateOutputPath)lang\%(Filename)%(Extension).gz')" LogicalName="lang/%(Filename)%(Extension)" />
-    <BridgeFile Include="bridge\vicehook-bridge.asi;bridge\dll-bridge.asi" />
+    <BridgeFile Include="bridge\vicehook-bridge.asi;bridge\dll-bridge.asi;bridge\shvi-bridge.asi" />
     <EmbeddedResource Include="@(BridgeFile->'$(IntermediateOutputPath)mods\%(Filename)%(Extension).gz')" LogicalName="mods/%(Filename)%(Extension)" />
   </ItemGroup>
 
