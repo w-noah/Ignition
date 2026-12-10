@@ -664,8 +664,8 @@ Chercher sur GitHub de nouvelles versions de larp et d'Ignition au démarrage
 CHECK NOW
 VÉRIFIER
 
-Ignition checks the release pages of larp and Ignition on GitHub. It asks you before it installs anything.
-Consulte les pages de versions de larp et d'Ignition sur GitHub. On te demande avant toute installation.
+Ignition checks the release pages of larp and Ignition. It asks you before it installs anything.
+Consulte les pages de versions de larp et d'Ignition. On te demande avant toute installation.
 
 LARP BUILD
 VERSION DE LARP
@@ -676,8 +676,8 @@ About
 BUILD
 VERSION
 
-Ignition {0}. Ignition finds new versions of larp and Ignition on GitHub (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.
-Ignition {0}. Les nouvelles versions de larp et d'Ignition sont trouvées sur GitHub (voir Mises à jour plus haut). Un zip de larp posé à côté de Ignition.exe est trouvé aussi, et le launcher demande avant de l'installer.
+Ignition {0}. Ignition finds new versions of larp and Ignition on their release pages (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.
+Ignition {0}. Les nouvelles versions de larp et d'Ignition sont trouvées sur leurs pages de versions (voir Mises à jour plus haut). Un zip de larp posé à côté de Ignition.exe est trouvé aussi, et le launcher demande avant de l'installer.
 
 GRAPHICS
 CARTE GRAPHIQUE
@@ -1054,8 +1054,8 @@ C'est la version AMD de larp (choisie dans les Paramètres), que larp publie à 
 Your PC has an AMD graphics card, so this is larp's AMD build, which larp publishes as a test version.
 Ton PC a une carte graphique AMD, c'est donc la version AMD de larp, que larp publie à titre de test.
 
-Ignition downloads {0}{1} from larp's GitHub releases and installs it. It backs up your saves first and keeps your settings, options and game folder.
-{0}{1} est téléchargé depuis les versions de larp sur GitHub puis installé. Tes sauvegardes sont d'abord copiées ; tes paramètres, options et dossier du jeu sont conservés.
+Ignition downloads {0}{1} from larp's releases and installs it. It backs up your saves first and keeps your settings, options and game folder.
+{0}{1} est téléchargé depuis les versions de larp puis installé. Tes sauvegardes sont d'abord copiées ; tes paramètres, options et dossier du jeu sont conservés.
 
 the build of {0}
 la version du {0}
@@ -1594,8 +1594,8 @@ Impossible de lire ce ZIP :
 {0} only updates an installed larp. Choose the FULL zip.
 {0} ne fait que mettre à jour un larp installé. Choisissez le ZIP FULL.
 
-Looking up larp's releases on GitHub…
-Recherche des versions de larp sur GitHub…
+Looking up larp's releases…
+Recherche des versions de larp…
 
 larp's GitHub page has no Windows {0} build to download.
 La page GitHub de larp n'a pas de version Windows {0} à télécharger.
@@ -1882,8 +1882,8 @@ Une mise à jour est en cours d'installation. Choisis la couche de traduction qu
 Download larp?
 Télécharger larp ?
 
-larp isn't in this folder yet. Ignition downloads it from larp's GitHub releases, installs it here and restarts with it. Darner stays as it is.
-larp n'est pas encore dans ce dossier. Ignition le télécharge depuis les versions GitHub de larp, l'installe ici, puis redémarre avec lui. Darner reste tel quel.
+larp isn't in this folder yet. Ignition downloads it from larp's releases, installs it here and restarts with it. Darner stays as it is.
+larp n'est pas encore dans ce dossier. Ignition le télécharge depuis les versions de larp, l'installe ici, puis redémarre avec lui. Darner reste tel quel.
 
 Ignition stays with {0}.
 Ignition reste avec {0}.
@@ -3304,8 +3304,8 @@ Personnalisé : un fork de larp, depuis son dépôt GitHub ou un zip.
 If you put a larp zip in this folder, next to {0}, Ignition installs it as soon as it appears.
 Un zip de larp mis dans ce dossier, à côté de {0}, est installé dès qu'il apparaît.
 
-Looking up the releases of {0} on GitHub…
-Recherche des versions de {0} sur GitHub…
+Looking up the releases of {0}…
+Recherche des versions de {0}…
 
 {0} has no release with a zip to download. Download the fork's zip yourself and choose it with "Is your fork not on GitHub?".
 {0} n'a aucune version avec un zip à télécharger. Télécharge toi-même le zip du fork et choisis-le avec « Ton fork n'est pas sur GitHub ? ».
@@ -3406,8 +3406,8 @@ Ignition installed {0} from a zip or folder. Install a newer one the same way, b
 The larp builds below are community versions. None of them is the official build.
 Les builds de larp ci-dessous sont des versions communautaires, pas la build officielle.
 
-larp: a build of larp from its GitHub releases, the one for your {0} graphics card. Pick which: CNF ({1}), LarpCity ({2}), DelusionFix ({3}) or dilih ({4}).
-larp : une build de larp depuis ses releases GitHub, celle pour ta carte graphique {0}. Choisis laquelle : CNF ({1}), LarpCity ({2}), DelusionFix ({3}) ou dilih ({4}).
+larp: a build of larp from its releases, the one for your {0} graphics card. Pick which one from the list.
+larp : une build de larp depuis ses releases, celle pour ta carte graphique {0}. Choisis laquelle dans la liste.
 
 Custom: a fork of larp, from its GitHub repository, a zip or a folder.
 Personnalisé : un fork de larp, depuis son dépôt GitHub, un zip ou un dossier.

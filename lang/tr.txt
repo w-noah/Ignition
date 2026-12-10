@@ -664,8 +664,8 @@ Açılışta GitHub'da larp ve Ignition'ın yeni sürümlerini denetle
 CHECK NOW
 ŞİMDİ DENETLE
 
-Ignition checks the release pages of larp and Ignition on GitHub. It asks you before it installs anything.
-GitHub'da larp ve Ignition'ın sürüm sayfalarına bakar. Herhangi bir şey kurulmadan önce sana sorulur.
+Ignition checks the release pages of larp and Ignition. It asks you before it installs anything.
+larp ve Ignition'ın sürüm sayfalarına bakar. Herhangi bir şey kurulmadan önce sana sorulur.
 
 LARP BUILD
 LARP SÜRÜMÜ
@@ -676,8 +676,8 @@ Hakkında
 BUILD
 SÜRÜM
 
-Ignition {0}. Ignition finds new versions of larp and Ignition on GitHub (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.
-Ignition {0}. larp ve Ignition'ın yeni sürümleri GitHub'da bulunur (yukarıdaki Güncellemeler'e bak). Ignition.exe'nin yanına konan bir larp zip'i de bulunur ve başlatıcı kurmadan önce sorar.
+Ignition {0}. Ignition finds new versions of larp and Ignition on their release pages (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.
+Ignition {0}. larp ve Ignition'ın yeni sürümleri sürüm sayfalarında bulunur (yukarıdaki Güncellemeler'e bak). Ignition.exe'nin yanına konan bir larp zip'i de bulunur ve başlatıcı kurmadan önce sorar.
 
 GRAPHICS
 GRAFİK
@@ -1054,8 +1054,8 @@ Bu, larp'ın AMD sürümü (Ayarlar'da seçildi); larp bunu test olarak yayınla
 Your PC has an AMD graphics card, so this is larp's AMD build, which larp publishes as a test version.
 PC'nde AMD ekran kartı var, bu yüzden bu larp'ın AMD sürümü; larp bunu test olarak yayınlar.
 
-Ignition downloads {0}{1} from larp's GitHub releases and installs it. It backs up your saves first and keeps your settings, options and game folder.
-{0}{1} larp'ın GitHub sürümlerinden indirilip kurulur. Önce kayıtların yedeklenir; ayarların, seçeneklerin ve oyun klasörün korunur.
+Ignition downloads {0}{1} from larp's releases and installs it. It backs up your saves first and keeps your settings, options and game folder.
+{0}{1} larp'ın sürümlerinden indirilip kurulur. Önce kayıtların yedeklenir; ayarların, seçeneklerin ve oyun klasörün korunur.
 
 the build of {0}
 {0} tarihli sürüm
@@ -1594,8 +1594,8 @@ Bu ZIP okunamadı:
 {0} only updates an installed larp. Choose the FULL zip.
 {0} yalnızca kurulu bir larp'ı günceller. FULL ZIP'i seç.
 
-Looking up larp's releases on GitHub…
-larp'ın GitHub sürümleri aranıyor…
+Looking up larp's releases…
+larp'ın sürümleri aranıyor…
 
 larp's GitHub page has no Windows {0} build to download.
 larp'ın GitHub sayfasında indirilecek Windows {0} derlemesi yok.
@@ -1882,8 +1882,8 @@ Bir güncelleme kuruluyor. Bitince çeviri katmanını seç.
 Download larp?
 larp indirilsin mi?
 
-larp isn't in this folder yet. Ignition downloads it from larp's GitHub releases, installs it here and restarts with it. Darner stays as it is.
-larp henüz bu klasörde değil. Ignition onu larp'ın GitHub sürümlerinden indirir, buraya kurar ve onunla yeniden başlar. Darner olduğu gibi kalır.
+larp isn't in this folder yet. Ignition downloads it from larp's releases, installs it here and restarts with it. Darner stays as it is.
+larp henüz bu klasörde değil. Ignition onu larp'ın sürümlerinden indirir, buraya kurar ve onunla yeniden başlar. Darner olduğu gibi kalır.
 
 Ignition stays with {0}.
 Ignition {0} ile kalıyor.
@@ -3304,8 +3304,8 @@ Custom: a fork of larp, from its GitHub repository or a zip.
 If you put a larp zip in this folder, next to {0}, Ignition installs it as soon as it appears.
 Bu klasöre, {0} dosyasının yanına konan bir larp zip'i görünür görünmez yüklenir.
 
-Looking up the releases of {0} on GitHub…
-{0} için GitHub'daki sürümler aranıyor…
+Looking up the releases of {0}…
+{0} için sürümler aranıyor…
 
 {0} has no release with a zip to download. Download the fork's zip yourself and choose it with "Is your fork not on GitHub?".
 {0} için indirilecek zip'li bir sürüm yok. Çatalın zip'ini kendin indir ve "Çatalın GitHub'da değil mi?" ile seç.
@@ -3406,8 +3406,8 @@ Ignition installed {0} from a zip or folder. Install a newer one the same way, b
 The larp builds below are community versions. None of them is the official build.
 Aşağıdaki larp derlemeleri topluluk sürümleridir, resmi derleme değil.
 
-larp: a build of larp from its GitHub releases, the one for your {0} graphics card. Pick which: CNF ({1}), LarpCity ({2}), DelusionFix ({3}) or dilih ({4}).
-larp: GitHub sürümlerinden bir larp derlemesi, {0} ekran kartın için olanı. Hangisi olduğunu seç: CNF ({1}), LarpCity ({2}), DelusionFix ({3}) ya da dilih ({4}).
+larp: a build of larp from its releases, the one for your {0} graphics card. Pick which one from the list.
+larp: sürümlerinden bir larp derlemesi, {0} ekran kartın için olanı. Hangisi olduğunu listeden seç.
 
 Custom: a fork of larp, from its GitHub repository, a zip or a folder.
 Özel: larp'ın bir çatalı, GitHub deposundan, bir zip'ten ya da bir klasörden.

@@ -32,7 +32,7 @@ namespace Ignition
             chosenLayer = pkg.Layer;
             customChosen = chosenLayer != "darner" && CustomLarpInstalled;
             add(SectionLabel(L.T("TRANSLATION LAYER")));
-            // larp is a dropdown of its builds (CNF, LarpCity, DelusionFix, dilih); then Darner, then Custom
+            // larp is a dropdown of its builds (CNF, LarpCity, DelusionFix, dilih, Gimzzy); then Darner, then Custom
             layerLarp = new PillRadio(LarpPillText());
             layerDarner = new PillRadio("Darner");
             layerCustom = new PillRadio(L.T("Custom"));
@@ -42,7 +42,7 @@ namespace Ignition
                 if (!layerLarp.Enabled) return;
                 int now = GitHub.BuildIndex(LarpRepo);
                 ChoiceList.ShowUnder(layerLarp, GitHub.Builds.Select(b => b.Label).ToArray(), customChosen || darner ? -1 : now,
-                                     i => { if (i < 0) RevertLayerPills(); else PickBuild(i); });
+                                     i => { if (i < 0) RevertLayerPills(); else PickBuild(i); }, maxRows: 3);
             };
             layerDarner.CheckedChanged += (s, e) => { if (layerDarner.Checked && !layerPillsSetting) { ShowCustomPanel(false); PickLayer("darner"); } };
             layerCustom.CheckedChanged += (s, e) => { if (layerCustom.Checked && !layerPillsSetting) PickLarpOrCustom(custom: true); };
@@ -245,7 +245,7 @@ namespace Ignition
             if (target == "larp" && !File.Exists(pkg.LarpExe))
             {
                 if (Dialog.Show(this, L.T("Download larp?"),
-                        L.T("larp isn't in this folder yet. Ignition downloads it from larp's GitHub releases, installs it here and restarts with it. Darner stays as it is."),
+                        L.T("larp isn't in this folder yet. Ignition downloads it from larp's releases, installs it here and restarts with it. Darner stays as it is."),
                         new[] { L.T("Cancel"), L.T("Download larp") }) != 1) { RevertLayerPills(); return; }
                 layerInstalling = "larp";
                 DownloadLarpForLayer();
@@ -292,7 +292,7 @@ namespace Ignition
         void DownloadLarpForLayer()
         {
             string flavour = GitHub.Flavour(LarpBuildChoice), repo = LarpRepo;
-            SetStatus(L.T("Looking up larp's releases on GitHub…"), Color.FromArgb(220, 220, 220));
+            SetStatus(L.T("Looking up larp's releases…"), Color.FromArgb(220, 220, 220));
             Task.Run(() => GitHub.FindLarp(GitHub.Releases(repo), flavour, null)).ContinueWith(t =>
             {
                 try

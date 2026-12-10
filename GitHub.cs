@@ -1,5 +1,6 @@
-// Finding updates on GitHub: new releases of larp (gamingwithhomie/larp) and of Ignition itself
-// (zro-zro-zro-zro/Ignition). Read from GitHub's public releases API; no account or token is used.
+// Finding updates on GitHub: new releases of larp (git.gtahub.st/gamingwithhomie69/larpcity) and of Ignition itself
+// (zro-zro-zro-zro/Ignition). Read from GitHub's public releases API, or gtahub's (a Gitea server) for the builds
+// there; no account or token is used.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,25 +15,78 @@ namespace Ignition
 {
     static class GitHub
     {
-        /// <summary>The larp Ignition installs, a community version of larp; Settings > Launcher > larp source can name another repository (a fork).</summary>
-        public const string DefaultLarpRepo = "gamingwithhomie/larp";
+        /// <summary>The Gitea server some builds of larp moved to from GitHub. A repository there is written with the host in
+        /// front (git.gtahub.st/owner/name); one without a host is on GitHub.</summary>
+        public const string GtaHub = "git.gtahub.st";
 
         /// <summary>LarpCity's larp (its CNF build): its releases are named as larp's (larp-v1.2.4-windows-FULL.zip).</summary>
-        public const string LarpCityRepo = "larpcity/larp";
+        public const string LarpCityRepo = GtaHub + "/gamingwithhomie69/larpcity";
+
+        /// <summary>The larp Ignition installs, a community version of larp; Settings > Launcher > larp source can name
+        /// another repository (a fork). CNF and LarpCity are one repository since the move to gtahub.</summary>
+        public const string DefaultLarpRepo = LarpCityRepo;
+
+        /// <summary>The GitHub repositories CNF and LarpCity came from before the move to gtahub (gamingwithhomie/larp
+        /// was renamed larpcity/larp, and neither has releases now); launcher.ini may still name them.</summary>
+        static readonly string[] OldLarpCityRepos = { "larpcity/larp", "gamingwithhomie/larp" };
+
+        /// <summary>GIMZZY larp, a fork: its releases are told by their tag (v4.5.1).</summary>
+        public const string GimzzyRepo = GtaHub + "/gimzzy/GimzzyLarp";
 
         /// <summary>larp-dilih: its controls.ini is its own keymap (sections of actions), not larp's pad buttons.</summary>
         public const string DilihRepo = "RicerBoy/DropItLikeItsHot";
 
         /// <summary>The builds of larp offered by name (Settings > Translation layer > larp, and the first start), each
-        /// from its GitHub releases, installed and updated the same way. DelusionFix and dilih are forks (their
-        /// BUILD.txt isn't larp's): their updates are told by the version in their release's tag.</summary>
+        /// from its releases (on GitHub or gtahub), installed and updated the same way. DelusionFix, dilih and Gimzzy are
+        /// forks (their BUILD.txt isn't larp's): their updates are told by the version in their release's tag.</summary>
         public static readonly (string Label, string Repo)[] Builds =
         {
             ("larp [CNF]", DefaultLarpRepo),
             ("larp [LarpCity]", LarpCityRepo),
             ("larp [DelusionFix]", "DelusionalWizard/DelusionFix"),
             ("larp [dilih]", DilihRepo),
+            ("larp [Gimzzy]", GimzzyRepo),
+            // from the list of builds on larp's Fluxer server (2026-12-10), the ones with a zip Ignition can install
+            ("larp [larpcity fork]", "Yahiake/larp"),
+            ("larp [No RTX]", "gleb4456/LARP-no-rtx-fix"),
+            ("larp [bandaid]", "dasidk/bandaid"),
+            ("larp [vespera]", "JonathanMXO/vespera"),
+            ("larp [larp-winner]", "AvixWinner/larp-winner"),
+            ("larp [yotikz]", "Kosko4578/yotikz"),
+            ("larp [Jaxe]", GtaHub + "/MrEikka/jaxe"),
+            ("larp [LARPSLOP]", "wizard369op/wizardslop"),
+            ("larp [larp-amd]", "iceboerg00/larp-amd"),
+            ("larp [Thanos]", "LovelyCrybaby/thanos-larp"),
+            ("larp [sousa]", "SousaTrashBin/larp"),
+            ("larp [larp-refined]", "notpyrodonkey/larp-refined"),
+            ("larp [VODKA]", "skuza-oss/vodka"),
         };
+
+        static bool OnGtaHub(string repo) => repo.StartsWith(GtaHub + "/", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>owner/name (on GitHub) or git.gtahub.st/owner/name.</summary>
+        public static bool ValidRepo(string s) =>
+            Regex.IsMatch(s ?? "", @"^(?:" + Regex.Escape(GtaHub) + @"/)?[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", RegexOptions.IgnoreCase);
+
+        /// <summary>launcher.ini written before LarpCity moved to gtahub names its GitHub repository; this names the new one
+        /// there instead, so its updates keep coming (and a version kept with larp_pin stays kept).</summary>
+        public static void MoveLarpCity(string launcherIni)
+        {
+            try
+            {
+                var ini = Package.ReadIni(launcherIni);
+                var moved = new Dictionary<string, string>();
+                foreach (string old in OldLarpCityRepos)
+                {
+                    foreach (string key in new[] { "larp_repo", "larp_repo_installed" })
+                        if (ini.TryGetValue(key, out string v) && v.Trim().Equals(old, StringComparison.OrdinalIgnoreCase)) moved[key] = LarpCityRepo;
+                    if (ini.TryGetValue("larp_pin", out string pin) && pin.StartsWith(old + "@", StringComparison.OrdinalIgnoreCase))
+                        moved["larp_pin"] = LarpCityRepo + pin.Substring(old.Length);
+                }
+                if (moved.Count > 0) Package.WriteIni(launcherIni, moved);
+            }
+            catch { }
+        }
 
         /// <summary>Which of <see cref="Builds"/> a repository is, or -1 (a Custom fork).</summary>
         public static int BuildIndex(string repo) =>
@@ -80,7 +134,9 @@ namespace Ignition
             public string Flavour; // "nvidia" or "amd"
             public string Repo;    // the GitHub repository it is from
             public bool IsPatch => Asset.Name.IndexOf("-UPDATE", StringComparison.OrdinalIgnoreCase) >= 0;
-            public string Describe => "v" + Version + " (" + (Flavour == "amd" ? "AMD" : "NVIDIA") + ")";
+            // a fork whose tags name no version (perf-stack/21052c57) is shown by its tag
+            public string Describe => (Version.Major == 0 && Version.Minor == 0 && Release != null ? Release.Tag : "v" + Version)
+                                      + " (" + (Flavour == "amd" ? "AMD" : "NVIDIA") + ")";
         }
 
         static GitHub()
@@ -151,7 +207,11 @@ namespace Ignition
         /// <summary>The repository's releases, newest first (drafts aren't listed by GitHub).</summary>
         public static List<Release> Releases(string repo, bool fresh = true)
         {
-            string json = Fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", repo, fresh);
+            // gtahub is a Gitea server: the same releases JSON as GitHub's, at its own address
+            string url = OnGtaHub(repo)
+                ? "https://" + GtaHub + "/api/v1/repos/" + repo.Substring(GtaHub.Length + 1) + "/releases?limit=30"
+                : "https://api.github.com/repos/" + repo + "/releases?per_page=30";
+            string json = Fetch(url, repo, fresh);
             var ser = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var list = new List<Release>();
             foreach (var o in ser.Deserialize<object[]>(json).OfType<Dictionary<string, object>>())
@@ -214,14 +274,22 @@ namespace Ignition
                 ? choice.ToLowerInvariant() : GpuFlavour();
 
         // larp's zips: larp-v1.1.12.2-windows-amd-FULL.zip, and larpcity's larp-v1.2.4-windows-FULL.zip (NVIDIA, no flavour
-        // named), larp-v1.2.4-amd-windows-amd-UPDATE.zip, larp-v1.2.5-rc.1-windows-FULL.zip
-        static readonly Regex LarpAsset = new Regex(@"^larp-v(\d+(?:\.\d+){1,3})(?:-[a-z]+(?:\.\d+)?)?-windows(?:-(\w+?))?-(FULL|UPDATE)\.zip$", RegexOptions.IgnoreCase);
+        // named), larp-v1.2.4-amd-windows-amd-UPDATE.zip, larp-v1.2.5-rc.1-windows-FULL.zip, larp-v1.3.1-amd-rc.3-windows-amd-FULL.zip,
+        // larp-v1.3.1-rc.3-test1-windows-nvidia-UPDATE.zip, larp-v1.2.4-amd-full-4-windows-FULL.zip
+        // (tags is named, so it is numbered after the others: Groups[2] stays the flavour, Groups[3] FULL or UPDATE)
+        static readonly Regex LarpAsset = new Regex(@"^larp-v(\d+(?:\.\d+){1,3})(?<tags>(?:-[a-z0-9]+(?:\.\d+)?)*)-windows(?:-(\w+?))?-(FULL|UPDATE)\.zip$", RegexOptions.IgnoreCase);
 
         /// <summary>True for the name of one of larp's own release zips (larp-v1.2.4-windows-FULL.zip).</summary>
         public static bool IsLarpZip(string name) => LarpAsset.IsMatch(name ?? "");
 
-        /// <summary>The flavour a larp zip's name gives ("nvidia" when it names none, as larpcity's NVIDIA builds).</summary>
-        static string AssetFlavour(Match m) => m.Groups[2].Success && m.Groups[2].Value.Length > 0 ? m.Groups[2].Value : "nvidia";
+        /// <summary>The flavour a larp zip's name gives ("nvidia" when it names none, as larpcity's NVIDIA builds). It can
+        /// also sit among the tags before -windows (larp-v1.2.4-amd-full-windows-FULL.zip).</summary>
+        static string AssetFlavour(Match m)
+        {
+            if (m.Groups[2].Success && m.Groups[2].Value.Length > 0) return m.Groups[2].Value;
+            var tag = Regex.Match(m.Groups["tags"].Value, @"-(amd|arc)(?=-|$)", RegexOptions.IgnoreCase);
+            return tag.Success ? tag.Groups[1].Value.ToLowerInvariant() : "nvidia";
+        }
 
         /// <summary>The newest larp release for <paramref name="flavour"/>, as the zip to download: the small UPDATE zip
         /// when <paramref name="installed"/> is the same minor version (its DLLs and upscalers are then current), the
@@ -273,9 +341,12 @@ namespace Ignition
                                                    && a.Name.IndexOf("source", StringComparison.OrdinalIgnoreCase) < 0
                                                    && a.Name.IndexOf("linux", StringComparison.OrdinalIgnoreCase) < 0).ToList();
                     if (zips.Count == 0) continue;
-                    var a0 = zips.FirstOrDefault(a => a.Name.IndexOf(flavour, StringComparison.OrdinalIgnoreCase) >= 0)
-                          ?? zips.FirstOrDefault(a => a.Name.IndexOf("FULL", StringComparison.OrdinalIgnoreCase) >= 0) ?? zips[0];
                     Version v = PackageUpdate.ParseVersion(r.Tag) ?? new Version(0, 0);
+                    // the zip naming the release's version (LARP-no-rtx-v1.3.4-stable.zip, not a test zip beside it)
+                    string ver = v.ToString();
+                    var a0 = zips.FirstOrDefault(a => a.Name.IndexOf(flavour, StringComparison.OrdinalIgnoreCase) >= 0)
+                          ?? zips.FirstOrDefault(a => a.Name.IndexOf("FULL", StringComparison.OrdinalIgnoreCase) >= 0)
+                          ?? zips.FirstOrDefault(a => a.Name.IndexOf(ver, StringComparison.OrdinalIgnoreCase) >= 0) ?? zips[0];
                     return new LarpOffer { Release = r, Version = v, Asset = a0, Flavour = flavour.ToLowerInvariant() };
                 }
             return null;

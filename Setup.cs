@@ -45,7 +45,7 @@ namespace Ignition
 
             int S(float v) => (int)Math.Round(v * DeviceDpi / 96f * Theme.Zoom);
             // the buttons first: with long words (some languages) the window grows to fit all four in a row
-            download = new PillButton("larp  \u25BE", true, 11f); // a dropdown of larp's builds (CNF, LarpCity, DelusionFix, dilih)
+            download = new PillButton("larp  \u25BE", true, 11f); // a dropdown of larp's builds (CNF, LarpCity, DelusionFix, dilih, Gimzzy)
             darner = new PillButton("Darner", false, 11f);
             custom = new PillButton(L.T("Custom…"), false, 11f);
             close = new PillButton(L.T("Close"), false, 11f);
@@ -100,7 +100,7 @@ namespace Ignition
             download.Click += (s, e) =>
             {
                 if (installing || downloading != null) return;
-                ChoiceList.ShowUnder(download, GitHub.Builds.Select(b => b.Label).ToArray(), -1, i => { if (i >= 0) Download(GitHub.Builds[i].Repo); });
+                ChoiceList.ShowUnder(download, GitHub.Builds.Select(b => b.Label).ToArray(), -1, i => { if (i >= 0) Download(GitHub.Builds[i].Repo); }, maxRows: 3);
             };
             darner.Click += (s, e) => DownloadDarner();
             custom.Click += (s, e) => Custom();
@@ -119,8 +119,8 @@ namespace Ignition
 
         string WaitingText() =>
             L.T("Ignition is the launcher only. Choose what it starts the game with:") + "\n\n"
-            + L.F("larp: a build of larp from its GitHub releases, the one for your {0} graphics card. Pick which: CNF ({1}), LarpCity ({2}), DelusionFix ({3}) or dilih ({4}).",
-                  GitHub.GpuFlavour() == "amd" ? "AMD" : "NVIDIA", GitHub.Builds[0].Repo, GitHub.Builds[1].Repo, GitHub.Builds[2].Repo, GitHub.Builds[3].Repo)
+            + L.F("larp: a build of larp from its releases, the one for your {0} graphics card. Pick which one from the list.",
+                  GitHub.GpuFlavour() == "amd" ? "AMD" : "NVIDIA")
             + "\n" + L.F("Darner: another translation layer, from its GitHub releases ({0}). It needs an NVIDIA RTX graphics card.", Darner.Repo)
             + "\n" + L.T("Custom: a fork of larp, from its GitHub repository, a zip or a folder.")
             + "\n\n" + L.F("If you put a larp zip in this folder, next to {0}, Ignition installs it as soon as it appears.", Path.GetFileName(Application.ExecutablePath))
@@ -357,7 +357,7 @@ namespace Ignition
             if (!fork && !GitHub.ConfirmCommunityLarp(this, update: false, repo: repo)) return;
             download.Enabled = custom.Enabled = darner.Enabled = false;
             status.ForeColor = Theme.DialogText;
-            status.Text = fork ? L.F("Looking up the releases of {0} on GitHub…", repo) : L.T("Looking up larp's releases on GitHub…");
+            status.Text = fork ? L.F("Looking up the releases of {0}…", repo) : L.T("Looking up larp's releases…");
             var cts = downloading = new System.Threading.CancellationTokenSource();
             string flavour = GitHub.GpuFlavour();
             GitHub.LarpOffer offer = null;

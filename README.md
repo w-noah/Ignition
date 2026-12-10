@@ -22,7 +22,7 @@ copy of the game.
 
 ## What it does
 
-- **Installs and updates larp.** Pick a build (CNF, LarpCity, DelusionFix or dilih), use a zip you
+- **Installs and updates larp.** Pick one of 18 builds (CNF, LarpCity, DelusionFix, dilih, Gimzzy and more), use a zip you
   already have, or point it at any larp fork. Darner works too.
 - **Settings in one place.** Resolution, upscaler, frame generation, frame rate, controls, sound
   output and which graphics card to use, with a line on what each one does. Tabs jump to each
@@ -147,7 +147,7 @@ Ignition's own code is under the [MIT License](LICENSE). That doesn't cover the 
 `art\` and `docs\` (Rockstar Games / Take-Two Interactive), the game, fonts, or the software Ignition
 installs or starts, which have their own licenses.
 
-[larp]: https://github.com/gamingwithhomie/larp
+[larp]: https://git.gtahub.st/gamingwithhomie69/larpcity
 [darner]: https://github.com/tyr0nsur/Darner
 [victory]: https://github.com/Marvisak/VIctory
 [vise]: https://github.com/letilav0/VISE

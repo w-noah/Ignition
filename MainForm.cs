@@ -484,10 +484,37 @@ namespace Ignition
             return c == hero && p.Y < DragHeight ? HTCAPTION : 0;
         }
 
+        // A borderless window has no sizing frame, so Windows ignores the sizing hit codes
+        // (WM_NCLBUTTONDOWN with HTLEFT, HTBOTTOMRIGHT, ...). The edges are dragged by hand
+        // instead, from the bounds taken at the mouse down. Fix by la-bagu3tte (issue #8).
+        int resizeHit;
+        Point resizeStart;
+        Rectangle resizeRect;
+
+        static bool IsEdge(int hit) => hit >= HTLEFT && hit <= HTBOTTOMRIGHT;
+
         void MakeWindowHandle(Control c)
         {
             c.MouseMove += (s, e) =>
             {
+                if (resizeHit != 0)
+                {
+                    var p = Cursor.Position;
+                    int dx = p.X - resizeStart.X, dy = p.Y - resizeStart.Y;
+                    var r = resizeRect;
+                    bool left = resizeHit == HTLEFT || resizeHit == HTTOPLEFT || resizeHit == HTBOTTOMLEFT;
+                    bool right = resizeHit == HTRIGHT || resizeHit == HTTOPRIGHT || resizeHit == HTBOTTOMRIGHT;
+                    bool top = resizeHit == HTTOP || resizeHit == HTTOPLEFT || resizeHit == HTTOPRIGHT;
+                    bool bottom = resizeHit == HTBOTTOM || resizeHit == HTBOTTOMLEFT || resizeHit == HTBOTTOMRIGHT;
+                    int w = r.Width + (right ? dx : 0) - (left ? dx : 0);
+                    int h = r.Height + (bottom ? dy : 0) - (top ? dy : 0);
+                    w = Math.Max(w, MinimumSize.Width);
+                    h = Math.Max(h, MinimumSize.Height);
+                    int x = left ? r.Right - w : r.X;
+                    int y = top ? r.Bottom - h : r.Y;
+                    SetBounds(x, y, w, h);
+                    return;
+                }
                 switch (HitTest(c, e.Location))
                 {
                     case HTLEFT: case HTRIGHT: c.Cursor = Cursors.SizeWE; break;
@@ -503,9 +530,23 @@ namespace Ignition
                 int hit = HitTest(c, e.Location);
                 if (hit == 0) return;
                 if (hit == HTCAPTION && e.Clicks == 2) { ToggleMaximize(); return; }
+                if (IsEdge(hit))
+                {
+                    resizeHit = hit;
+                    resizeStart = Cursor.Position;
+                    resizeRect = Bounds;
+                    c.Capture = true;
+                    return;
+                }
                 ReleaseCapture();
                 SendMessage(Handle, WM_NCLBUTTONDOWN, (IntPtr)hit, IntPtr.Zero);
             };
+            c.MouseUp += (s, e) =>
+            {
+                if (resizeHit != 0) { resizeHit = 0; c.Capture = false; c.Cursor = Cursors.Default; }
+            };
+            // Alt+Tab or a popup mid-drag takes the capture away without a MouseUp.
+            c.MouseCaptureChanged += (s, e) => { if (!c.Capture) resizeHit = 0; };
         }
 
         protected override CreateParams CreateParams
@@ -1363,7 +1404,7 @@ namespace Ignition
             checkNow.Click += (s, e) => StartGitHubCheck(manual: true);
             Add(checkNow);
             githubNote = Note(darner ? L.T("Ignition checks the release pages of Darner and Ignition on GitHub. It asks you before it installs anything.")
-                                     : L.T("Ignition checks the release pages of larp and Ignition on GitHub. It asks you before it installs anything."));
+                                     : L.T("Ignition checks the release pages of larp and Ignition. It asks you before it installs anything."));
             Add(githubNote);
 
             if (!darner) AddLarpBuildSection(Add);
@@ -1375,7 +1416,7 @@ namespace Ignition
             buildNote = Note(darner ? Darner.Describe(pkg) : BuildText(pkg.BuildInfo()));
             Add(buildNote);
             Add(Note(darner ? L.F("Ignition {0}. Ignition finds new versions of Darner and Ignition on GitHub (see Updates above).", GitHub.IgnitionVersionText)
-                            : L.F("Ignition {0}. Ignition finds new versions of larp and Ignition on GitHub (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.", GitHub.IgnitionVersionText)));
+                            : L.F("Ignition {0}. Ignition finds new versions of larp and Ignition on their release pages (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.", GitHub.IgnitionVersionText)));
             Add(SectionLabel(L.T("FONT")));
             Add(Note(Theme.FontSource + ". Put .ttf files in assets\\fonts to change it."));
             Add(SectionLabel(L.T("DISCLAIMER")));
@@ -3398,7 +3439,7 @@ namespace Ignition
                     + (o.Flavour == "amd" ? "\n\n" + (chosen ? L.T("This is larp's AMD build (chosen in Settings), which larp publishes as a test version.")
                                                              : L.T("Your PC has an AMD graphics card, so this is larp's AMD build, which larp publishes as a test version.")) : "")
                     + (notes != null ? "\n\n" + L.T("What's new:") + "\n" + notes : "")
-                    + "\n\n" + L.F("Ignition downloads {0}{1} from larp's GitHub releases and installs it. It backs up your saves first and keeps your settings, options and game folder.",
+                    + "\n\n" + L.F("Ignition downloads {0}{1} from larp's releases and installs it. It backs up your saves first and keeps your settings, options and game folder.",
                         o.Asset.Name, mb(o.Asset.Size))
                     + (GitHub.CommunityNote(LarpRepo) is string community ? "\n\n" + community : ""),
                     new[] { L.T("Skip this version"), L.T("Not now"), L.T("Download and update") }, primary: 2, cancel: 1);

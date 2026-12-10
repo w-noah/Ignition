@@ -1146,7 +1146,44 @@ namespace Ignition
         int RowH => (int)(RowDip * K);
         int Pad => (int)(5 * K);
 
-        public int HeightFor(float k) => choices.Length * (int)(RowDip * k) + 2 * (int)(5 * k);
+        public int HeightFor(float k) => Shown * (int)(RowDip * k) + 2 * (int)(5 * k);
+
+        /// <summary>The most rows shown at once (0: all of them); the others are scrolled to with the mouse wheel or the
+        /// bar at the right.</summary>
+        public int MaxRows { get; set; }
+        int top;            // the first row shown
+        int dragFrom = -1;  // where the bar's thumb was grabbed (its offset in it), or -1
+        int Shown => MaxRows > 0 ? Math.Min(MaxRows, choices.Length) : choices.Length;
+        bool Scrolls => Shown < choices.Length;
+        int BarW => (int)(4 * K);
+        Rectangle Track => new Rectangle(Width - Pad - BarW, Pad, BarW, Shown * RowH);
+        Rectangle Thumb
+        {
+            get
+            {
+                var t = Track;
+                int h = Math.Max(BarW * 3, t.Height * Shown / choices.Length);
+                return new Rectangle(t.X, t.Y + (t.Height - h) * top / (choices.Length - Shown), t.Width, h);
+            }
+        }
+
+        void ScrollTo(int first)
+        {
+            first = Math.Max(0, Math.Min(choices.Length - Shown, first));
+            if (first == top) return;
+            top = first;
+            Hover(At(PointToClient(Cursor.Position)));
+            Invalidate();
+        }
+
+        /// <summary>Scrolls so that row <paramref name="i"/> is shown.</summary>
+        public void Reveal(int i)
+        {
+            if (i < 0) return;
+            if (i < top) ScrollTo(i); else if (i >= top + Shown) ScrollTo(i - Shown + 1);
+        }
+
+        void Hover(int h) { if (h != hot) { if (hot >= 0) rowF[hot].To(false); hot = h; if (hot >= 0) rowF[hot].To(true); } }
 
         /// <summary>Draws a row's picture (an account's) in the square given, before its text; null for none.</summary>
         public Action<Graphics, int, Rectangle> Icon { get; set; }
@@ -1154,12 +1191,14 @@ namespace Ignition
         public const int IconDip = 26, IconGapDip = 10;
 
         /// <summary>The choices in a list dropped down under <paramref name="under"/> (as wide as it), as the dropdowns
-        /// show them; <paramref name="picked"/> gets the one picked, or -1 when the list closed without one.</summary>
-        public static void ShowUnder(Control under, string[] choices, int chosen, Action<int> picked)
+        /// show them; <paramref name="picked"/> gets the one picked, or -1 when the list closed without one. With
+        /// <paramref name="maxRows"/>, that many rows show and the list scrolls to the rest (the chosen one in view).</summary>
+        public static void ShowUnder(Control under, string[] choices, int chosen, Action<int> picked, int maxRows = 0)
         {
             float k = under.DeviceDpi / 96f * Theme.Zoom;
-            var list = new ChoiceList(choices, chosen, (int)(16 * k)) { Font = Theme.Z(Theme.Body) };
+            var list = new ChoiceList(choices, chosen, (int)(16 * k)) { Font = Theme.Z(Theme.Body), MaxRows = maxRows };
             list.Size = new Size(under.Width, list.HeightFor(k));
+            list.Reveal(chosen);
             int result = -1;
             var host = new ToolStripControlHost(list) { Margin = Padding.Empty, Padding = Padding.Empty, AutoSize = false, Size = list.Size };
             var popup = new ToolStripDropDown { Padding = Padding.Empty, Margin = Padding.Empty, DropShadowEnabled = false, AutoSize = false, Size = list.Size };
@@ -1172,24 +1211,46 @@ namespace Ignition
                 under.BeginInvoke((Action)(() => { popup.Dispose(); picked(result); }));
             };
             popup.Show(under, new Point(0, under.Height + (int)(6 * k)));
+            if (list.Scrolls) list.Focus(); // the mouse wheel goes to the control with the focus
         }
 
-        Rectangle Row(int i) => new Rectangle(Pad, Pad + i * RowH, Width - 2 * Pad, RowH);
+        Rectangle Row(int i) => new Rectangle(Pad, Pad + (i - top) * RowH, Width - 2 * Pad - (Scrolls ? BarW + Pad : 0), RowH);
 
-        int At(Point p) { for (int i = 0; i < choices.Length; i++) if (Row(i).Contains(p)) return i; return -1; }
+        int At(Point p) { for (int i = top; i < top + Shown; i++) if (Row(i).Contains(p)) return i; return -1; }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            if (Scrolls) ScrollTo(top - Math.Sign(e.Delta) * Math.Max(1, Math.Abs(e.Delta) / 120));
+            base.OnMouseWheel(e);
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (!Scrolls || e.Button != MouseButtons.Left || e.X < Track.X - BarW) return;
+            var th = Thumb;
+            // on the thumb: drag it; above or below it: a page that way
+            if (e.Y >= th.Top && e.Y < th.Bottom) { dragFrom = e.Y - th.Top; Capture = true; }
+            else ScrollTo(top + (e.Y < th.Top ? -Shown : Shown));
+        }
 
         protected override void OnMouseMove(MouseEventArgs e)
         {
-            int h = At(e.Location);
-            if (h != hot) { if (hot >= 0) rowF[hot].To(false); hot = h; if (hot >= 0) rowF[hot].To(true); }
+            if (dragFrom >= 0)
+            {
+                var t = Track; int room = t.Height - Thumb.Height;
+                if (room > 0) ScrollTo((int)Math.Round((double)(e.Y - dragFrom - t.Top) * (choices.Length - Shown) / room));
+            }
+            else Hover(At(e.Location));
             base.OnMouseMove(e);
         }
 
-        protected override void OnMouseLeave(EventArgs e) { if (hot >= 0) rowF[hot].To(false); hot = -1; base.OnMouseLeave(e); }
+        protected override void OnMouseLeave(EventArgs e) { Hover(-1); base.OnMouseLeave(e); }
 
         protected override void OnMouseUp(MouseEventArgs e)
         {
             base.OnMouseUp(e);
+            if (dragFrom >= 0 || Scrolls && e.X >= Track.X - BarW) { dragFrom = -1; Capture = false; return; } // the bar, not a row
             int i = At(e.Location);
             if (i >= 0 && e.Button == MouseButtons.Left) Picked?.Invoke(i);
         }
@@ -1200,7 +1261,7 @@ namespace Ignition
             float k = K;
             g.Clear(Theme.Field);
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            for (int i = 0; i < choices.Length; i++)
+            for (int i = top; i < top + Shown; i++)
             {
                 var r = Row(i);
                 float v = rowF[i].Value;
@@ -1221,10 +1282,21 @@ namespace Ignition
                 if (i == chosen)
                 {
                     // a tick at the right, where the box has its chevron
-                    float cx = Width - 22 * k, cy = r.Y + r.Height / 2f, a = 4.5f * k;
+                    float cx = r.Right - 17 * k, cy = r.Y + r.Height / 2f, a = 4.5f * k;
                     using (var pen = new Pen(Theme.Accent, 1.8f * k) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
                         g.DrawLines(pen, new[] { new PointF(cx - a, cy), new PointF(cx - a / 3, cy + a * 0.7f), new PointF(cx + a, cy - a * 0.7f) });
                 }
+            }
+            if (Scrolls)
+            {
+                // the scroll bar: a faint track and its thumb
+                var t = Track; var th = Thumb;
+                using (var path = Theme.Rounded(t, t.Width / 2f))
+                using (var b = new SolidBrush(Theme.FieldHover))
+                    g.FillPath(b, path);
+                using (var path = Theme.Rounded(th, th.Width / 2f))
+                using (var b = new SolidBrush(dragFrom >= 0 ? Theme.Heading : Theme.Text))
+                    g.FillPath(b, path);
             }
             using (var path = Theme.Rounded(new RectangleF(0.5f, 0.5f, Width - 1.5f, Height - 1.5f), 4 * k))
             using (var pen = new Pen(Theme.DialogLine, 1f))
