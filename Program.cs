@@ -79,12 +79,14 @@ namespace Ignition
             {
                 // no larp here yet: install it from a larp.zip next to the launcher, then carry on as usual
                 string here = Path.GetDirectoryName(typeof(Package).Assembly.Location);
+                using (var g = System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) Theme.Zoom = Theme.ScreenZoom(Screen.FromPoint(Cursor.Position), (int)g.DpiX);
                 using (var setup = new SetupWindow(here) { InstallFrom = Arg(SetupWindow.InstallArg), DownloadRepo = Arg(SetupWindow.DownloadArg) })
                 {
                     Application.Run(setup);
                     if (!setup.Installed) return;
                     fresh = true;
                 }
+                Theme.Zoom = 1f; // the main window is built at 1 and grows to its own
                 root = Package.FindRoot();
                 if (root == null) return;
             }

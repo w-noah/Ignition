@@ -191,9 +191,17 @@ namespace Ignition
             }
         }
 
-        /// <summary>How much bigger than the design size the window is (1 = 1240 x 800); everything on the
-        /// main window grows by this.</summary>
+        /// <summary>How much bigger than its design size everything is drawn: for the screen (<see cref="ScreenZoom"/>),
+        /// or with the window (launcher.ini's zoom_with_window).</summary>
         public static float Zoom = 1f;
+
+        /// <summary>The zoom that suits a screen: 1 up to 2560 x 1440, 1.5 on a 4K screen. A screen Windows already
+        /// scales needs less: 4K at 150 % is 1.</summary>
+        public static float ScreenZoom(System.Windows.Forms.Screen screen, int dpi)
+        {
+            float k = 96f / Math.Max(96, dpi), z = Math.Min(screen.Bounds.Width * k / 2560f, screen.Bounds.Height * k / 1440f);
+            return (float)Math.Round(Math.Max(1f, Math.Min(2.5f, z)) * 20) / 20f; // steps of 5%
+        }
         static readonly System.Collections.Generic.Dictionary<(Font, int), Font> zoomed = new System.Collections.Generic.Dictionary<(Font, int), Font>();
 
         /// <summary>The font at the current zoom.</summary>

@@ -83,14 +83,21 @@ namespace Ignition
                     if (ini.TryGetValue("larp_pin", out string pin) && pin.StartsWith(old + "@", StringComparison.OrdinalIgnoreCase))
                         moved["larp_pin"] = LarpCityRepo + pin.Substring(old.Length);
                 }
+                if (ini.TryGetValue("larp_repo", out string from) && from.Trim().Equals("larpcity/larp", StringComparison.OrdinalIgnoreCase))
+                    moved["larp_build_name"] = "larp [LarpCity]";
                 if (moved.Count > 0) Package.WriteIni(launcherIni, moved);
             }
             catch { }
         }
 
-        /// <summary>Which of <see cref="Builds"/> a repository is, or -1 (a Custom fork).</summary>
-        public static int BuildIndex(string repo) =>
-            Array.FindIndex(Builds, b => string.Equals(b.Repo, repo, StringComparison.OrdinalIgnoreCase));
+        /// <summary>Which of <see cref="Builds"/> a repository is, or -1 (a Custom fork). CNF and LarpCity share one
+        /// repository, so the name picked (launcher.ini's larp_build_name) tells them apart; without it, the first one.</summary>
+        public static int BuildIndex(string repo, string name = null)
+        {
+            bool From((string Label, string Repo) b) => string.Equals(b.Repo, repo, StringComparison.OrdinalIgnoreCase);
+            int named = Array.FindIndex(Builds, b => From(b) && string.Equals(b.Label, name, StringComparison.OrdinalIgnoreCase));
+            return named >= 0 ? named : Array.FindIndex(Builds, From);
+        }
 
         /// <summary>Whether a repository is one of the builds of larp Ignition offers by name (not a Custom fork).</summary>
         public static bool KnownLarp(string repo) => BuildIndex(repo) >= 0;
@@ -420,38 +427,69 @@ namespace Ignition
         }
 
         /// <summary>Downloads an asset into the downloads folder and returns the file. <paramref name="progress"/> gets
-        /// 0 to 1. The file is written as .part and renamed when it is complete, and its size is checked.</summary>
+        /// 0 to 1. The file is written as .part and renamed when it is complete, and its size is checked. A connection
+        /// that drops on the way (gtahub's file server does) goes on from where it stopped; five drops in a row with
+        /// nothing new give up.</summary>
         public static string Download(Asset a, Action<double> progress, CancellationToken cancel)
         {
             string dest = Path.Combine(DownloadDir, Path.GetFileName(a.Name));
             if (File.Exists(dest) && a.Size > 0 && new FileInfo(dest).Length == a.Size) { progress?.Invoke(1); return dest; } // got it before
             string part = dest + ".part";
-            var req = Request(a.Url);
-            req.Accept = "application/octet-stream";
-            using (var resp = req.GetResponse())
-            using (var src = resp.GetResponseStream())
+            long total = a.Size, got = 0;
             using (var f = File.Create(part))
             {
-                long total = a.Size > 0 ? a.Size : resp.ContentLength, got = 0;
                 var buf = new byte[1 << 16];
-                int n, lastPct = -1;
-                while ((n = src.Read(buf, 0, buf.Length)) > 0)
+                int lastPct = -1;
+                for (int failed = 0; ;)
                 {
                     cancel.ThrowIfCancellationRequested();
-                    f.Write(buf, 0, n);
-                    got += n;
-                    if (total > 0)
+                    long before = got;
+                    try
                     {
-                        int pct = (int)(got * 100 / total);
-                        if (pct != lastPct) { lastPct = pct; progress?.Invoke(got / (double)total); }
+                        var req = Request(a.Url);
+                        req.Accept = "application/octet-stream";
+                        req.AutomaticDecompression = DecompressionMethods.None; // the file's own bytes, so a range fits them
+                        if (got > 0) req.AddRange(got);
+                        using (var resp = (HttpWebResponse)req.GetResponse())
+                        using (var src = resp.GetResponseStream())
+                        {
+                            // a server that can't go on from the middle sends the whole file again
+                            if (got > 0 && resp.StatusCode != HttpStatusCode.PartialContent) { got = before = 0; f.SetLength(0); f.Position = 0; }
+                            if (total <= 0 && resp.ContentLength > 0) total = got + resp.ContentLength;
+                            int n;
+                            while ((n = src.Read(buf, 0, buf.Length)) > 0)
+                            {
+                                cancel.ThrowIfCancellationRequested();
+                                f.Write(buf, 0, n);
+                                got += n;
+                                if (total > 0)
+                                {
+                                    int pct = (int)(got * 100 / total);
+                                    if (pct != lastPct) { lastPct = pct; progress?.Invoke(Math.Min(1, got / (double)total)); }
+                                }
+                            }
+                        }
+                        if (total <= 0 || got >= total) break;
+                        throw new IOException("The download was cut short (" + got + " of " + total + " bytes).");
+                    }
+                    catch (Exception ex) when ((ex is IOException || ex is WebException) && !Refused(ex))
+                    {
+                        if (total > 0 && got == total) break; // dropped after the last byte
+                        failed = got > before ? 0 : failed + 1;
+                        if (failed >= 5) throw;
+                        if (cancel.WaitHandle.WaitOne(TimeSpan.FromSeconds(1 + failed))) cancel.ThrowIfCancellationRequested();
                     }
                 }
-                if (a.Size > 0 && got != a.Size) throw new IOException("The download was cut short (" + got + " of " + a.Size + " bytes).");
             }
+            if (a.Size > 0 && got != a.Size) throw new IOException("The download has the wrong size (" + got + " of " + a.Size + " bytes).");
             if (File.Exists(dest)) File.Delete(dest);
             File.Move(part, dest);
             return dest;
         }
+
+        /// <summary>The server said no (404, 403), so asking again doesn't help.</summary>
+        static bool Refused(Exception ex) =>
+            ex is WebException w && w.Response is HttpWebResponse r && (int)r.StatusCode >= 400 && (int)r.StatusCode < 500 && (int)r.StatusCode != 408 && (int)r.StatusCode != 429;
 
         /// <summary>Removes downloads that are done with (anything in the downloads folder).</summary>
         public static void ClearDownloads()

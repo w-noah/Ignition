@@ -40,7 +40,7 @@ namespace Ignition
             layerLarp.Click += (s, e) =>
             {
                 if (!layerLarp.Enabled) return;
-                int now = GitHub.BuildIndex(LarpRepo);
+                int now = LarpBuild;
                 ChoiceList.ShowUnder(layerLarp, GitHub.Builds.Select(b => b.Label).ToArray(), customChosen || darner ? -1 : now,
                                      i => { if (i < 0) RevertLayerPills(); else PickBuild(i); }, maxRows: 3);
             };
@@ -54,7 +54,10 @@ namespace Ignition
         }
 
         /// <summary>The larp pill's words: the build larp comes from ("larp [CNF]"), with the dropdown's arrow.</summary>
-        string LarpPillText() => GitHub.Builds[Math.Max(0, GitHub.BuildIndex(LarpRepo))].Label + "  \u25BE";
+        string LarpPillText() => GitHub.Builds[Math.Max(0, LarpBuild)].Label + "  \u25BE";
+
+        /// <summary>Which of GitHub.Builds larp comes from, or -1 (a Custom fork).</summary>
+        int LarpBuild => GitHub.BuildIndex(LarpRepo, Package.ReadIni(pkg.LauncherIni).TryGetValue("larp_build_name", out string name) ? name.Trim() : null);
 
         /// <summary>Whether the larp here is a fork chosen in Custom: from a repository that isn't one of the builds
         /// offered by name, or installed from a fork's zip or folder.</summary>
@@ -88,13 +91,20 @@ namespace Ignition
         {
             string repo = GitHub.Builds[i].Repo;
             bool here = !CustomLarpInstalled && LarpRepo.Equals(repo, StringComparison.OrdinalIgnoreCase) && File.Exists(pkg.LarpExe);
-            if (here && !darner && chosenLayer != "darner") { ShowCustomPanel(false); customChosen = false; RevertLayerPills(); return; }
+            // CNF and LarpCity are the same downloads: picking the other one only changes the name
+            void Remember()
+            {
+                try { Package.WriteIni(pkg.LauncherIni, new Dictionary<string, string> { ["larp_build_name"] = GitHub.Builds[i].Label }); }
+                catch (Exception ex) { Log("launcher.ini: " + ex.Message); }
+            }
+            if (here && !darner && chosenLayer != "darner") { Remember(); ShowCustomPanel(false); customChosen = false; RevertLayerPills(); return; }
             if (game != null || updating || layerInstalling != null)
             {
                 RevertLayerPills();
                 SetStatus(game != null ? L.T("Stop the game first, then pick the translation layer.") : L.T("Ignition is installing an update. Pick the translation layer when it's done."), Theme.PictureWarn);
                 return;
             }
+            Remember();
             ShowCustomPanel(false);
             customChosen = false;
             if (here) { RevertLayerPills(); PickLayer("larp"); return; } // from Darner, back to the larp that is here

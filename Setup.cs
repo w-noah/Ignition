@@ -100,7 +100,7 @@ namespace Ignition
             download.Click += (s, e) =>
             {
                 if (installing || downloading != null) return;
-                ChoiceList.ShowUnder(download, GitHub.Builds.Select(b => b.Label).ToArray(), -1, i => { if (i >= 0) Download(GitHub.Builds[i].Repo); }, maxRows: 3);
+                ChoiceList.ShowUnder(download, GitHub.Builds.Select(b => b.Label).ToArray(), -1, i => { if (i >= 0) Download(GitHub.Builds[i].Repo + BuildMark + GitHub.Builds[i].Label); }, maxRows: 3);
             };
             darner.Click += (s, e) => DownloadDarner();
             custom.Click += (s, e) => Custom();
@@ -213,6 +213,7 @@ namespace Ignition
 
         /// <summary>Ignition's start in a folder it was moved to: the copy it was moved from (deleted once it closes), what
         /// to install there (a zip or larp's folder from elsewhere) and a build to download there.</summary>
+        const char BuildMark = '#';
         public const string MovedArg = "--moved-from", InstallArg = "--install-from", DownloadArg = "--download";
         public string InstallFrom, DownloadRepo;
 
@@ -348,12 +349,15 @@ namespace Ignition
         }
 
         /// <summary>Downloads larp's newest FULL zip for this PC's graphics card from GitHub, then installs it.</summary>
-        void Download(string repo)
+        /// <paramref name="from"/> is the repository, with the build's name after a # when it was picked by name.
+        void Download(string from)
         {
             if (installing || downloading != null) return;
+            string[] parts = from.Split(new[] { BuildMark }, 2);
+            string repo = parts[0], build = parts.Length > 1 ? parts[1] : null;
             bool fork = !GitHub.KnownLarp(repo);
             // where first: a move to a folder of its own starts Ignition again there, which asks the rest
-            if (!FolderIsFree() && Place(null, DownloadArg + "=" + repo) != true) return;
+            if (!FolderIsFree() && Place(null, DownloadArg + "=" + from) != true) return;
             if (!fork && !GitHub.ConfirmCommunityLarp(this, update: false, repo: repo)) return;
             download.Enabled = custom.Enabled = darner.Enabled = false;
             status.ForeColor = Theme.DialogText;
@@ -391,8 +395,13 @@ namespace Ignition
                             return;
                         }
                         // a fork, or a build of larp other than CNF: its updates come from its repository from now on
-                        Action chosen = repo.Equals(GitHub.DefaultLarpRepo, StringComparison.OrdinalIgnoreCase) ? (Action)null : () => Package.WriteIni(new Package(folder).LauncherIni,
-                            new System.Collections.Generic.Dictionary<string, string> { ["larp_repo"] = repo, ["larp_repo_installed"] = repo });
+                        Action chosen = () =>
+                        {
+                            var picked = new System.Collections.Generic.Dictionary<string, string>();
+                            if (build != null) picked["larp_build_name"] = build;
+                            if (!repo.Equals(GitHub.DefaultLarpRepo, StringComparison.OrdinalIgnoreCase)) picked["larp_repo"] = picked["larp_repo_installed"] = repo;
+                            if (picked.Count > 0) Package.WriteIni(new Package(folder).LauncherIni, picked);
+                        };
                         Install(u, keepZip: true, done: () => { try { File.Delete(file); } catch { } }, installed: chosen);
                     }));
                 }

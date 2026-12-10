@@ -110,6 +110,8 @@ namespace Ignition
             sidebar = new Sidebar { Dock = DockStyle.Left, Width = S(278) };
             sidebar.ShowVersion = Package.ReadIni(pkg.LauncherIni).TryGetValue("show_version", out string sv) && sv == "1";
             zoomWithWindow = Package.ReadIni(pkg.LauncherIni).TryGetValue("zoom_with_window", out string zw) && zw == "1";
+            if (Package.ReadIni(pkg.LauncherIni).TryGetValue("zoom", out string fz) && float.TryParse(fz, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float f))
+                fixedZoom = Math.Max(0.5f, Math.Min(2.5f, f));
             string logo = Package.Asset(pkg.Root, "logos", "symbol_logo.png");
             if (File.Exists(logo)) sidebar.Logo = Theme.LoadImage(logo);
             sidebar.ToggleClicked += (s, e) => ToggleSidebar();
@@ -213,6 +215,7 @@ namespace Ignition
 
             hero.Resize += (s, e) => LayoutHero();
             ResumeLayout(true);
+            OpenAtScreenZoom();
             LayoutHero();
         }
 
@@ -221,18 +224,29 @@ namespace Ignition
 
         readonly Dictionary<Control, Font> designFonts = new Dictionary<Control, Font>();
         bool zooming, zoomWithWindow;
+        float fixedZoom; // launcher.ini's zoom (1.25), in place of the screen's own
+
+        /// <summary>The first size, once everything is built: 1240 x 800 at the zoom of the screen it opens on.</summary>
+        void OpenAtScreenZoom()
+        {
+            var screen = Screen.FromPoint(Cursor.Position); // where a centred window opens
+            float z = fixedZoom > 0 ? fixedZoom : Theme.ScreenZoom(screen, DeviceDpi);
+            if (Math.Abs(z - 1f) < 0.001f) return;
+            ClientSize = new Size(Math.Min(S(1240 * z), screen.WorkingArea.Width), Math.Min(S(800 * z), screen.WorkingArea.Height));
+            UpdateZoom();
+        }
 
         /// <summary>Grows everything with the window: the hero, tiles, tabs and sidebar, and the Settings and
         /// Log cards (their fonts and spacing).</summary>
         void UpdateZoom()
         {
-            if (zooming || WindowState == FormWindowState.Minimized) return;
+            if (zooming || savesCard == null || WindowState == FormWindowState.Minimized) return; // null: still being built
             var c = ClientSize;
             if (c.Width <= 0 || c.Height <= 0) return;
             // a bigger window gives more room, not bigger text: growing everything with the window zoomed the page in
-            // when maximized and made every resize slow (each card and font scaled again). Only launcher.ini's
-            // zoom_with_window = 1 brings the growing back.
-            float z = 1f;
+            // when maximized and made every resize slow (each card and font scaled again). The size follows the screen
+            // instead (4K at 100 % left everything tiny). Only launcher.ini's zoom_with_window = 1 brings the growing back.
+            float z = fixedZoom > 0 ? fixedZoom : Theme.ScreenZoom(Screen.FromHandle(Handle), DeviceDpi);
             if (zoomWithWindow)
             {
                 z = Math.Min(c.Width / (float)S(1240), c.Height / (float)S(800));
@@ -254,6 +268,7 @@ namespace Ignition
                     ZoomFonts(card);
                     card.ResumeLayout(true);
                 }
+                MinimumSize = new Size(Z(1040), Z(620));
                 ResumeLayout(true);
                 InvalidateAll(this);
             }
@@ -1496,7 +1511,7 @@ namespace Ignition
         sealed class SectionHead : Label
         {
             bool collapsible, collapsed, hover;
-            public bool Collapsible { get => collapsible; set { collapsible = value; Cursor = value ? Cursors.Hand : Cursors.Default; Padding = new Padding(0, 0, value ? (int)(20 * DeviceDpi / 96f) : 0, 0); Invalidate(); } }
+            public bool Collapsible { get => collapsible; set { collapsible = value; Cursor = value ? Cursors.Hand : Cursors.Default; Padding = new Padding(0, 0, value ? (int)(20 * DeviceDpi / 96f * Theme.Zoom) : 0, 0); Invalidate(); } }
             public bool Collapsed { get => collapsed; set { collapsed = value; Invalidate(); } }
             protected override void OnMouseEnter(EventArgs e) { hover = true; Invalidate(); base.OnMouseEnter(e); }
             protected override void OnMouseLeave(EventArgs e) { hover = false; Invalidate(); base.OnMouseLeave(e); }
@@ -1507,7 +1522,7 @@ namespace Ignition
                 base.OnPaint(e);
                 ForeColor = keep;
                 if (!collapsible) return;
-                float k = DeviceDpi / 96f;
+                float k = DeviceDpi / 96f * Theme.Zoom;
                 var g = e.Graphics;
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 int tw = TextRenderer.MeasureText(g, Text, Font, Size.Empty, TextFormatFlags.NoPadding).Width;
@@ -1693,7 +1708,7 @@ namespace Ignition
                 nav.Dock = DockStyle.Left; nav.Width = S(196);
                 body.Padding = new Padding(S(36), body.Padding.Top + S(8), body.Padding.Right, body.Padding.Bottom);
             }
-            else { nav.Dock = DockStyle.Top; nav.Height = S(ShellKind == "classic" ? 62 : 54); nav.Inset = body.Padding.Left - S(ShellKind == "classic" ? 0 : 10); }
+            else { nav.Dock = DockStyle.Top; nav.Height = S(ShellKind == "classic" ? 62 : 54); void Inset() => nav.Inset = body.Padding.Left - Z(ShellKind == "classic" ? 0 : 10); Inset(); body.PaddingChanged += (s, e) => Inset(); }
             card.Controls.Add(nav);
             card.Controls.SetChildIndex(nav, 1); // docked after the header, before the body
             int Y(Control h)
@@ -1704,7 +1719,7 @@ namespace Ignition
             }
             nav.Picked += i =>
             {
-                body.AutoScrollPosition = new Point(0, Math.Max(0, Y(heads[i]) - (i == 0 ? S(20) : 0)));
+                body.AutoScrollPosition = new Point(0, Math.Max(0, Y(heads[i]) - (i == 0 ? Z(20) : 0)));
                 nav.Current = i;
             };
             var watch = new Timer { Interval = 150 };
@@ -1712,7 +1727,7 @@ namespace Ignition
             {
                 if (!card.Visible) return;
                 int top = -body.AutoScrollPosition.Y, at = 0;
-                for (int i = 0; i < heads.Count; i++) if (Y(heads[i]) <= top + S(80)) at = i;
+                for (int i = 0; i < heads.Count; i++) if (Y(heads[i]) <= top + Z(80)) at = i;
                 if (body.DisplayRectangle.Height - body.ClientSize.Height - top <= S(4) && top > 0) at = heads.Count - 1;
                 nav.Current = at;
             };
@@ -1794,7 +1809,7 @@ namespace Ignition
 
             protected override void OnPaint(PaintEventArgs e)
             {
-                float k = DeviceDpi / 96f;
+                float k = DeviceDpi / 96f * Theme.Zoom;
                 var g = e.Graphics;
                 string look = Design.Current.Shell;
                 if (look == "classic")
@@ -1802,8 +1817,8 @@ namespace Ignition
                     if (!first)
                         using (var pen = new Pen(Theme.DialogLine, Math.Max(1f, k)))
                             g.DrawLine(pen, 0, k * 14, Width, k * 14);
-                    var size = TextRenderer.MeasureText(g, Text, TitleFont, Size, TextFormatFlags.NoPadding);
-                    TextRenderer.DrawText(g, Text, TitleFont, new Point(0, Height - size.Height - (int)(k * 2)), Theme.Heading, TextFormatFlags.NoPadding);
+                    var size = TextRenderer.MeasureText(g, Text, Theme.Z(TitleFont), Size, TextFormatFlags.NoPadding);
+                    TextRenderer.DrawText(g, Text, Theme.Z(TitleFont), new Point(0, Height - size.Height - (int)(k * 2)), Theme.Heading, TextFormatFlags.NoPadding);
                     return;
                 }
                 var f = Theme.Z(LookFont);

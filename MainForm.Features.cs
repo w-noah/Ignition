@@ -669,6 +669,13 @@ namespace Ignition
             catch (Exception ex) { Log("controls.ini: " + ex.Message); }
             var ini = Package.ReadIni(pkg.LauncherIni);
             foreach (var kv in ControlsWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
+            // larp-dilih has the DualSense's haptics off unless told otherwise, so the ticked box in Controls has to say it
+            // (not when dilih's own F10 menu or launcher set them: settings.ini has the line then)
+            if (!psi.EnvironmentVariables.ContainsKey("LARP_DS_HAPTICS") && ControlsWindow.OwnKeymap(pkg) && !HapticsChosenInGame())
+                psi.EnvironmentVariables["LARP_DS_HAPTICS"] = "1";
+            // dilih reads the trigger strength as a percentage and takes larp's words for 100 %
+            if (psi.EnvironmentVariables.ContainsKey("LARP_DS_TRIGGER_STRENGTH") && ControlsWindow.OwnKeymap(pkg))
+                psi.EnvironmentVariables["LARP_DS_TRIGGER_STRENGTH"] = psi.EnvironmentVariables["LARP_DS_TRIGGER_STRENGTH"] == "weak" ? "25%" : "50%";
             if (ini.TryGetValue("no_mods", out string nm) && nm == "1") psi.EnvironmentVariables["LARP_NO_MODS"] = "1";
             // the upscaler's own options from Settings > Graphics: DLSS's model (J to M; larp asks M when unset) and
             // FSR's automatic exposure switched off
@@ -690,6 +697,13 @@ namespace Ignition
             // a fork of larp: what its own launch script passes (options.ini's extra keys, bin\extra-env.txt, ...)
             try { if (ForkLaunch.Apply(pkg, psi) is string fork) Log(fork); }
             catch (Exception ex) { Log("the fork's switches: " + ex.Message); }
+        }
+
+        /// <summary>Whether larp's settings.ini sets ds_haptics itself.</summary>
+        bool HapticsChosenInGame()
+        {
+            try { return GameSettingsFile() is string f && File.Exists(f) && File.ReadLines(f).Any(l => System.Text.RegularExpressions.Regex.IsMatch(l, @"^\s*ds_haptics\s*=\s*(on|off|1|0|true|false|yes|no)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)); }
+            catch { return false; }
         }
 
         // ---------------------------------------------------------------- the quit hotkey
