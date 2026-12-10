@@ -65,6 +65,16 @@ namespace Ignition
             var skipped = new List<string>();
             void put(string name, string value) { psi.EnvironmentVariables[name] = value; set.Add(name + "=" + value); }
 
+            // a fork that renamed larp's switches (JAXE_...): its script's and extra-env.txt's are read as larp's
+            var renamed = OwnNames(pkg);
+            string AsLarp(string name)
+            {
+                name = name.ToUpperInvariant();
+                foreach (string n in renamed)
+                    if (name.StartsWith(n + "_", StringComparison.Ordinal)) return "LARP" + name.Substring(n.Length);
+                return name;
+            }
+
             string script = Script(pkg);
             if (script.Length > 0)
             {
@@ -72,14 +82,14 @@ namespace Ignition
                 r.Run();
                 foreach (var kv in r.Env)
                 {
-                    string name = kv.Key.ToUpperInvariant();
+                    string name = AsLarp(kv.Key);
                     if (!name.StartsWith("LARP_", StringComparison.Ordinal) || IgnitionsOwn.Contains(name)) continue; // Ignition's settings for these
                     if (psi.EnvironmentVariables.ContainsKey(name)) continue; // Ignition's own value stays
                     put(name, kv.Value);
                 }
                 // MFG Unlocker's own overlay menu sits on Backspace (the game's Back): a script that sets MFG Unlocker up
                 // with RTX40MFG-UI.ini moves it to F24, which keyboards lack, and marks its first-start menu as shown
-                if (r.Env.ContainsKey("LARP_MFG_UNLOCKER_DLL") && script.IndexOf("RTX40MFG-UI.ini", StringComparison.OrdinalIgnoreCase) >= 0)
+                if (r.Env.Keys.Any(k => AsLarp(k) == "LARP_MFG_UNLOCKER_DLL") &&script.IndexOf("RTX40MFG-UI.ini", StringComparison.OrdinalIgnoreCase) >= 0)
                     try { QuietMfgMenu(Path.Combine(pkg.Bin, "RTX40MFG-UI.ini")); } catch (Exception ex) { set.Add("(RTX40MFG-UI.ini: " + ex.Message + ")"); }
             }
 
@@ -91,9 +101,10 @@ namespace Ignition
                 try { lines = File.ReadAllLines(extra); } catch { lines = new string[0]; }
                 foreach (string ln in lines)
                 {
-                    var m = Regex.Match(ln, @"^\s*(LARP_\w+)\s*=\s*(.*?)\s*$");
+                    var m = Regex.Match(ln, @"^\s*([A-Za-z][A-Za-z0-9]*_\w+)\s*=\s*(.*?)\s*$");
                     if (!m.Success) continue;
-                    string name = m.Groups[1].Value.ToUpperInvariant();
+                    string name = AsLarp(m.Groups[1].Value);
+                    if (!name.StartsWith("LARP_", StringComparison.Ordinal)) continue;
                     if (Kept.Contains(name)) { skipped.Add(name); continue; }
                     put(name, m.Groups[2].Value);
                 }
@@ -102,6 +113,32 @@ namespace Ignition
             if (set.Count == 0 && skipped.Count == 0) return null;
             return "the fork's switches: " + (set.Count > 0 ? string.Join(", ", set) : "none")
                  + (skipped.Count > 0 ? "; left out of bin\\extra-env.txt (Ignition keeps its own folders): " + string.Join(", ", skipped) : "");
+        }
+
+        /// <summary>The names a fork reads larp's switches under instead of LARP (JAXE for Jaxe, THANOS and FOOLERY for
+        /// Thanos, YOTIKZ for yotikz), from its larp.exe; empty for larp and the forks that kept LARP_.</summary>
+        static List<string> OwnNames(Package pkg) => PackageUpdate.EnvPrefixes(pkg.LarpExe).Where(n => n != "LARP").ToList();
+
+        /// <summary>The bridge for a fork that renamed larp's switches: every LARP_ switch of <paramref name="psi"/>
+        /// (the data and cache folders, the frame rate, the account, Settings' choices, the fork's own script's) is
+        /// set under the fork's name too, so it keeps the saves and settings.ini where Ignition's Saves, Settings and
+        /// backups read them. Any of the fork's switches from the environment Ignition runs in go first, as LARP_
+        /// ones do. Returns a line for the log, or null for larp and the forks that kept LARP_.</summary>
+        public static string Mirror(Package pkg, ProcessStartInfo psi)
+        {
+            var renamed = OwnNames(pkg);
+            if (renamed.Count == 0) return null;
+            var env = psi.EnvironmentVariables;
+            var keys = env.Keys.Cast<string>().ToList();
+            foreach (string k in keys)
+                if (renamed.Any(n => k.StartsWith(n + "_", StringComparison.OrdinalIgnoreCase))) env.Remove(k);
+            int count = 0;
+            foreach (string k in keys.Where(k => k.StartsWith("LARP_", StringComparison.OrdinalIgnoreCase)))
+            {
+                foreach (string n in renamed) env[n + k.Substring(4).ToUpperInvariant()] = env[k];
+                count++;
+            }
+            return "this build reads larp's switches as " + string.Join(", ", renamed.Select(n => n + "_")) + ": " + count + " of them set under that name too";
         }
 
         static void QuietMfgMenu(string ui)

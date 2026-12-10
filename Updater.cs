@@ -111,33 +111,55 @@ namespace Ignition
             }
         }
 
-        /// <summary>Whether a program holds larp's own words (it reads LARP_DATA_DIR): larp under another name.</summary>
+        /// <summary>Whether a program holds larp's own words (its data and cache folder switches, LARP_DATA_DIR and
+        /// LARP_CACHE_DIR, or the same under a fork's own name, as JAXE_DATA_DIR): larp under another name.</summary>
         static bool LooksLikeLarp(Entry e)
         {
-            if (e.Size < 1 << 20 || e.Size > 400L << 20) return false;
-            byte[] want = Encoding.ASCII.GetBytes("LARP_DATA_DIR");
+            if (e.Size < 1 << 20 || e.Size > 200L << 20) return false;
             try
             {
                 using (var st = e.Open())
+                using (var ms = new MemoryStream((int)e.Size))
                 {
-                    var buf = new byte[1 << 20];
-                    int keep = 0, n;
-                    while ((n = st.Read(buf, keep, buf.Length - keep)) > 0)
-                    {
-                        int len = keep + n;
-                        for (int i = 0; i + want.Length <= len; i++)
-                        {
-                            int k = 0;
-                            while (k < want.Length && buf[i + k] == want[k]) k++;
-                            if (k == want.Length) return true;
-                        }
-                        keep = Math.Min(want.Length - 1, len);
-                        Array.Copy(buf, len - keep, buf, 0, keep);
-                    }
+                    st.CopyTo(ms);
+                    return EnvPrefixes(ms.ToArray()).Count > 0;
                 }
             }
-            catch { }
-            return false;
+            catch { return false; }
+        }
+
+        static readonly Regex DataDirSwitch = new Regex(@"([A-Z][A-Z0-9]{1,15})_DATA_DIR", RegexOptions.CultureInvariant);
+
+        /// <summary>The names a larp program reads its switches under: "LARP", or a fork's own (Jaxe's JAXE, Thanos's
+        /// THANOS and FOOLERY, yotikz's YOTIKZ). A name counts when the program holds both NAME_DATA_DIR and
+        /// NAME_CACHE_DIR. The program's strings run together ("...LARP_CACHE_DIRLARP_DATA_DIR"), so a name that
+        /// only ends with another one ("DIRLARP") is that one.</summary>
+        public static List<string> EnvPrefixes(byte[] program)
+        {
+            string text = Encoding.ASCII.GetString(program); // one char per byte, so the indexes match
+            var found = DataDirSwitch.Matches(text).Cast<Match>().Select(m => m.Groups[1].Value).Distinct()
+                                     .Where(p => text.Contains(p + "_CACHE_DIR")).ToList();
+            return found.Where(p => !found.Any(q => q.Length < p.Length && p.EndsWith(q, StringComparison.Ordinal)))
+                        .OrderBy(p => p == "LARP" ? 0 : 1).ThenBy(p => p, StringComparer.Ordinal).ToList();
+        }
+
+        static readonly Dictionary<string, (long Size, DateTime Time, List<string> Names)> prefixCache = new Dictionary<string, (long, DateTime, List<string>)>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>The switch names of the installed larp.exe (see <see cref="EnvPrefixes(byte[])"/>), read once per
+        /// version of the file. Empty when it can't be read.</summary>
+        public static List<string> EnvPrefixes(string exe)
+        {
+            try
+            {
+                var fi = new FileInfo(exe);
+                if (!fi.Exists) return new List<string>();
+                lock (prefixCache)
+                    if (prefixCache.TryGetValue(exe, out var c) && c.Size == fi.Length && c.Time == fi.LastWriteTimeUtc) return c.Names;
+                var names = EnvPrefixes(File.ReadAllBytes(exe));
+                lock (prefixCache) prefixCache[exe] = (fi.Length, fi.LastWriteTimeUtc, names);
+                return names;
+            }
+            catch { return new List<string>(); }
         }
 
         static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
@@ -229,12 +251,13 @@ namespace Ignition
         {
             string FileName(string rel) => rel.Substring(rel.LastIndexOf('/') + 1);
             bool Mine(string rel) => UserTop.Contains(rel.Split('/')[0], StringComparer.OrdinalIgnoreCase); // an installed package's data\, cache\...
-            // larp.exe wherever it is, the one nearest the top; else a program that is larp under another name
+            // larp.exe wherever it is, the one nearest the top; else a program that is larp under another name, the
+            // biggest: a fork's own launcher can name larp's folders too (LARP-no-rtx-launcher.exe beside bin\bandaid.exe)
             var exe = entries.Where(e => !Mine(e.Rel) && FileName(e.Rel).Equals("larp.exe", StringComparison.OrdinalIgnoreCase))
                              .OrderBy(e => e.Rel.Count(c => c == '/')).ThenBy(e => e.Rel.Length).FirstOrDefault()
                    ?? entries.Where(e => !Mine(e.Rel) && e.Rel.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
                                          && !GitHub.IsIgnitionExe(FileName(e.Rel)))
-                             .OrderBy(e => e.Rel.Count(c => c == '/')).ThenByDescending(e => e.Size).FirstOrDefault(LooksLikeLarp);
+                             .OrderByDescending(e => e.Size).ThenBy(e => e.Rel.Count(c => c == '/')).FirstOrDefault(LooksLikeLarp);
             if (exe == null) return null;
             string dir = exe.Rel.Contains("/") ? exe.Rel.Substring(0, exe.Rel.LastIndexOf('/')) : "";
             string dirName = dir.Substring(dir.LastIndexOf('/') + 1);

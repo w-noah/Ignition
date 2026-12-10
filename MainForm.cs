@@ -2286,6 +2286,9 @@ namespace Ignition
                 AddExtraEnvironment(psi);
                 if (!preload) UltrawideEnvironment(psi);
                 if (preload) psi.EnvironmentVariables["LARP_PRELOAD"] = "1"; // compiles the cache's pipelines, then ends
+                // a fork that reads larp's switches under its own name (Jaxe, Thanos, yotikz) gets them all that way too
+                try { if (ForkLaunch.Mirror(pkg, psi) is string bridge) Log(bridge); }
+                catch (Exception ex) { Log("the build's own switch names: " + ex.Message); }
             }
             preloading = preload;
 
