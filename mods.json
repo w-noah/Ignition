@@ -335,6 +335,31 @@
       "darner": false
     },
     {
+      "id": "kickback",
+      "name": "Kickback",
+      "author": "zro",
+      "category": "Controller",
+      "summary": "Every car pulls different. Heavy brakes, light throttles, and triggers that kick back when you slide.",
+      "description": "Kickback gives the DualSense's adaptive triggers a real feel while you drive, in place of larp's one bump at 70% on R2. The throttle and the brake each get their own resistance for every vehicle type, and every car is shaped a little differently by its weight and top speed. Both triggers kick back like a gun on full auto when the tyres skid, on a burnout or when you rev high standing still. With the engine off both triggers are free, and out of the car they're larp's again.\n\nPress 0 in the game to turn it on and off and compare. The feel of each vehicle type, and of single cars, can be changed in bin\\plugins\\Kickback.ini, which stays as it is when you update.\n\nKickback needs a DualSense and larp's adaptive triggers on. It's a VISE plugin. Made by zro.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Kickback/main/docs/cover.png",
+      "page": "https://github.com/zro-zro-zro-zro/Kickback",
+      "github": "zro-zro-zro-zro/Kickback",
+      "asset": "^Kickback-[0-9.]+[.]zip$",
+      "ignition": "1.11.3",
+      "steps": [
+        {
+          "copy": "plugins/Kickback.asi",
+          "to": "plugins"
+        },
+        {
+          "copy": "plugins/Kickback.ini",
+          "to": "plugins",
+          "keep": true
+        }
+      ],
+      "darner": false
+    },
+    {
       "id": "save-100",
       "name": "100% Save",
       "author": "somewherehigh#3635",
