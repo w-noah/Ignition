@@ -1277,9 +1277,15 @@ namespace Ignition
             else
             {
                 Add(SectionLabel(L.T("CONTROLS")));
+                var padRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0), Dock = DockStyle.Top };
                 var editControls = Pill(L.T("EDIT CONTROLS"));
                 editControls.Click += (s, e) => OpenControlsWindow();
-                Add(editControls);
+                var gamepadPage = Pill(L.T("GAMEPAD"));
+                gamepadPage.Margin = new Padding(S(12), 0, 0, 0);
+                gamepadPage.Click += (s, e) => OpenGamepadWindow();
+                padRow.Controls.Add(editControls);
+                padRow.Controls.Add(gamepadPage);
+                Add(padRow);
                 Add(Note(L.T("Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.")));
             }
             AddQuitHotkeySection(Add);
