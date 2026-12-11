@@ -189,8 +189,12 @@ namespace Ignition
                         if (m.Author != null)
                             TextRenderer.DrawText(g, L.F("by {0}", m.Author), sf, new Rectangle(r.X + pad, y, tw, sf.Height + 2), Theme.Label, Line);
                         y += sf.Height + (int)(8 * k);
-                        TextRenderer.DrawText(g, summary, sf, new Rectangle(r.X + pad, y, tw, sf.Height * 2 + (int)(4 * k)), Theme.DialogText, Wrap);
-                        TextRenderer.DrawText(g, meta, sf, new Rectangle(r.X + pad, r.Bottom - pad - sf.Height, tw, sf.Height + 2), Theme.Label, Line);
+                        // the summary takes the lines that fit above the category line (up to two), never over it
+                        int metaY = r.Bottom - pad - sf.Height;
+                        int lines = Math.Min(2, Math.Max(0, (metaY - (int)(2 * k) - y) / sf.Height));
+                        if (lines > 0)
+                            TextRenderer.DrawText(g, summary, sf, new Rectangle(r.X + pad, y, tw, lines * sf.Height), Theme.DialogText, lines == 1 ? Line : Wrap);
+                        TextRenderer.DrawText(g, meta, sf, new Rectangle(r.X + pad, metaY, tw, sf.Height + 2), Theme.Label, Line);
                     }
 
                     using (var pen = new Pen(h ? Theme.Accent : Theme.DialogLine, h ? 1.5f * k : 1f)) g.DrawPath(pen, path);
