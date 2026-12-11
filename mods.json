@@ -340,7 +340,7 @@
       "author": "zro",
       "category": "Controller",
       "summary": "Every car pulls different. Heavy brakes, light throttles, and triggers that kick back when you slide.",
-      "description": "Kickback gives the DualSense's adaptive triggers a real feel while you drive, in place of larp's one bump at 70% on R2. The throttle and the brake each get their own resistance for every vehicle type, and every car is shaped a little differently by its weight and top speed. Both triggers kick back like a gun on full auto when the tyres skid, on a burnout or when you rev high standing still. With the engine off both triggers are free, and out of the car they're larp's again.\n\nPress 0 in the game to turn it on and off and compare. The feel of each vehicle type, and of single cars, can be changed in bin\\plugins\\Kickback.ini, which stays as it is when you update.\n\nKickback needs a DualSense and larp's adaptive triggers on. It's a VISE plugin. Made by zro.",
+      "description": "Kickback gives the DualSense's adaptive triggers a real feel while you drive, in place of larp's one bump at 70% on R2. Every car gets its own throttle and brake resistance from its weight, length and top speed: a small car barely resists, a van a lot, a bus or truck close to the controller's maximum. Both triggers knock like a gun on full auto when the tyres skid, on a burnout or when you rev high standing still. The harder you slide, the harder the knocks, and the ground changes them like it does for real tyres. With the engine off both triggers are free, and out of the car they're larp's again.\n\nPress 0 in the game to turn it on and off and compare. Your own settings go in bin\\plugins\\Kickback.user.ini, with the same keys as Kickback.ini. Updates replace Kickback.ini and never touch Kickback.user.ini.\n\nKickback needs a DualSense and larp's adaptive triggers on. It's a VISE plugin. Made by zro.",
       "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/Kickback/main/docs/cover.png",
       "page": "https://github.com/zro-zro-zro-zro/Kickback",
       "github": "zro-zro-zro-zro/Kickback",
@@ -353,8 +353,7 @@
         },
         {
           "copy": "plugins/Kickback.ini",
-          "to": "plugins",
-          "keep": true
+          "to": "plugins"
         }
       ],
       "darner": false
