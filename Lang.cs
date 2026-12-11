@@ -17,6 +17,7 @@ namespace Ignition
         {
             ("en", "English"), ("de", "Deutsch"), ("es", "Español"), ("pt", "Português (Brasil)"), ("fr", "Français"),
             ("it", "Italiano"), ("ru", "Русский"), ("pl", "Polski"), ("tr", "Türkçe"),
+            ("zh", "简体中文"),
         };
 
         public static string Code { get; private set; } = "en";
