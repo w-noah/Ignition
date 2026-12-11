@@ -166,12 +166,24 @@ namespace Ignition
             foreach (var m in list.Where(x => x.Repo != null))
             {
                 if (m.CommitBranch != null)
-                    try { FromCommit(m, fresh); } catch { } // not offered while its commit can't be read
-                else try { FromReleases(m, fresh); } catch { } // keeps the list's own version and download, if it has them
+                    Ask(fresh, f => FromCommit(m, f)); // not offered while its commit can't be read
+                else Ask(fresh, f => FromReleases(m, f)); // keeps the list's own version and download, if it has them
                 foreach (var b in m.Branches)
-                    try { FromBranch(m, b, fresh); } catch { } // not offered while its commit can't be read
+                    Ask(fresh, f => FromBranch(m, b, f)); // not offered while its commit can't be read
             }
             return list;
+        }
+
+        /// <summary>Asks GitHub; when a fresh answer is refused (its hourly limit for this address is used up, or no
+        /// connection), the last answer it gave will do, so the mods keep their versions and downloads.</summary>
+        static void Ask(bool fresh, Action<bool> read)
+        {
+            try { read(fresh); }
+            catch
+            {
+                if (fresh)
+                    try { read(false); } catch { }
+            }
         }
 
         /// <summary>Whether a mod's steps put files only in VISE's folders (no steps: plugins and scripts), so it runs
