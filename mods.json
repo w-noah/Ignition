@@ -360,6 +360,25 @@
       "darner": false
     },
     {
+      "id": "no-compile-bar",
+      "name": "NoCompileBar",
+      "author": "zro",
+      "category": "Interface",
+      "summary": "Hides larp's Compiling pipelines bar at the top of the screen.",
+      "description": "NoCompileBar hides the Compiling pipelines bar larp shows at the top of the screen. larp still compiles and saves its pipelines as before, you just don't see the bar.\n\nOn the first start after a larp update the game waits on the title screen while it compiles, and without the bar that wait shows nothing, so give it a moment. If a larp version changes the code it looks for, it changes nothing and says so in bin\\vise.log.\n\nIt's a VISE plugin for larp. Made by zro.",
+      "picture": "https://raw.githubusercontent.com/zro-zro-zro-zro/NoCompileBar/main/docs/cover.png",
+      "page": "https://github.com/zro-zro-zro-zro/NoCompileBar",
+      "github": "zro-zro-zro-zro/NoCompileBar",
+      "asset": "^NoCompileBar-[0-9.]+[.]zip$",
+      "steps": [
+        {
+          "copy": "plugins/NoCompileBar.asi",
+          "to": "plugins"
+        }
+      ],
+      "darner": false
+    },
+    {
       "id": "save-100",
       "name": "100% Save",
       "author": "somewherehigh#3635",
