@@ -1,0 +1,293 @@
+diff --git a/Controls.cs b/Controls.cs
+index 37c7408..8ca0ca2 100644
+--- a/Controls.cs
++++ b/Controls.cs
+@@ -97,6 +97,91 @@ namespace Ignition
+ 
+         static bool IsInstalled(string family) => FontFiles().ContainsKey(FontKey(family));
+ 
++        // —— Chinese ——
++        // Every face above is Latin: Helvetica Now, Segoe UI, Bahnschrift, Impact have no Chinese characters, so
++        // Windows draws the Chinese with its fallback (宋体, SimSun), which looks nothing like them: uneven strokes,
++        // a serif in a grotesque window. With a Chinese language the launcher uses a Chinese family of the same
++        // weight instead. HarmonyOS Sans, MiSans and Source Han Sans are the closest to Helvetica Now and are used
++        // when they're installed; Microsoft YaHei comes with Windows and is the usual answer.
++        static string cjkFace;
++
++        /// <summary>A Chinese font named in launcher.ini (zh_font = …), for a PC whose Chinese face is another one.</summary>
++        static string CjkFromIni()
++        {
++            try
++            {
++                string root = Package.FindRoot();
++                if (root == null) return null;
++                if (Package.ReadIni(Path.Combine(root, "launcher.ini")).TryGetValue("zh_font", out string f)
++                    && !string.IsNullOrWhiteSpace(f) && IsInstalled(f.Trim()))
++                    return f.Trim();
++            }
++            catch { }
++            return null;
++        }
++
++        /// <summary>Does this family come with a real bold face? A family without one draws its bold by smearing the
++        /// regular letters, which at these sizes looks worse than the fallback this is here to replace.</summary>
++        static bool HasBold(string family)
++        {
++            string key = FontKey(family);
++            foreach (string k in FontFiles().Keys) if (k.Contains(key + "bold")) return true;
++            return false;
++        }
++
++        /// <summary>In the order they suit Helvetica Now: the Chinese faces that are drawn like a grotesque, then the
++        /// ones that come with Windows.</summary>
++        static readonly string[] CjkCandidates =
++        {
++            "HarmonyOS Sans SC", "MiSans", "Source Han Sans SC", "Noto Sans SC",
++            "OPPO Sans", "Microsoft YaHei UI", "Microsoft YaHei", "SimHei"
++        };
++
++        /// <summary>The Chinese face in use, or null when the launcher speaks English or has no Chinese font.</summary>
++        public static string CjkFace
++        {
++            get
++            {
++                if (cjkFace != null) return cjkFace;
++                if (L.Code == "en") return null;
++                cjkFace = CjkFromIni();
++                if (cjkFace == null)
++                    foreach (string n in CjkCandidates)
++                        if (IsInstalled(n) && HasBold(n)) { cjkFace = n; break; }
++                if (cjkFace == null)
++                    foreach (string n in CjkCandidates)
++                        if (IsInstalled(n)) { cjkFace = n; break; }
++                return cjkFace;
++            }
++        }
++
++        /// <summary>A Chinese character fills its square, where the Latin one beside it is shorter: at the same point
++        /// size a line of Chinese looks like a bigger typeface than the English it replaced. 0.9 keeps the height.</summary>
++        const float CjkScale = 0.9f;
++
++        /// <summary>A Chinese font in the weight of a Helvetica Now face ("Display Black", "Text Medium" …). Its
++        /// bold and light files are loaded too: from a collection the family only has the styles that were added,
++        /// and a bold made by smearing the regular one looks bad at the sizes this window draws.</summary>
++        static Font CjkFont(string face, float size)
++        {
++            size *= CjkScale;
++            bool bold = face.EndsWith("Bold") || face.EndsWith("Black") || face.EndsWith("Medium");
++            string family = CjkFace;
++            FontStyle style = bold ? FontStyle.Bold : FontStyle.Regular;
++            try
++            {
++                string key = FontKey(family);
++                foreach (var kv in FontFiles())
++                    if (kv.Key.Contains(key) && File.Exists(kv.Value) && windowsFilesLoaded.Add(kv.Value))
++                        WindowsFonts.AddFontFile(kv.Value);
++                var fam = WindowsFonts.Families.FirstOrDefault(f => f.Name.Equals(family, StringComparison.OrdinalIgnoreCase));
++                if (fam != null) return new Font(fam, size, fam.IsStyleAvailable(style) ? style : FontStyle.Regular);
++            }
++            catch { }
++            try { return new Font(family, size, style); } // by name: slower the first time, but it finds the bold face
++            catch { return PickLatin(face, size); }
++        }
++
+         /// <summary>An installed font, loaded from its file (its bold file too, for bold).</summary>
+         public static Font SystemFont(string family, float size, FontStyle style = FontStyle.Regular)
+         {
+@@ -159,8 +244,11 @@ namespace Ignition
+         const bool ForceArial = false;
+ #endif
+ 
+-        /// <summary>A Helvetica Now face ("Text Regular", "Display Bold" …), or Arial in the same weight.</summary>
+-        public static Font Pick(string face, float size)
++        /// <summary>A Helvetica Now face ("Text Regular", "Display Bold" …), or Arial in the same weight; in Chinese,
++        /// the Chinese face in that weight instead.</summary>
++        public static Font Pick(string face, float size) => CjkFace != null ? CjkFont(face, size) : PickLatin(face, size);
++
++        static Font PickLatin(string face, float size)
+         {
+             if (D.Font != null) return DesignFont(face, size);
+             string family = "HelveticaNow" + face;
+@@ -230,7 +318,8 @@ namespace Ignition
+         public static string Case(string s) => s == null ? null : D.Caps ? s.ToUpper(L.Culture) : L.Sentence(s);
+ 
+         /// <summary>The design's big-heading face at <paramref name="size"/> (Impact for tall condensed headings).</summary>
+-        public static Font Display(float size) => D.Display == "impact" ? SystemFont("Impact", size) : Pick("Display Black", size);
++        public static Font Display(float size) => CjkFace != null ? CjkFont("Display Black", size)
++            : D.Display == "impact" ? SystemFont("Impact", size) : Pick("Display Black", size);
+ 
+         /// <summary>A rounded rectangle with exactly this radius, whatever the design's corners.</summary>
+         public static GraphicsPath RoundedExact(RectangleF r, float radius)
+diff --git a/GitHub.cs b/GitHub.cs
+index 8ff56c5..3424ce7 100644
+--- a/GitHub.cs
++++ b/GitHub.cs
+@@ -123,7 +123,9 @@ namespace Ignition
+             KnownLarp(repo)
+                 ? L.F("Note: the larp Ignition installs ({0}) is a community version of larp made by its own authors. It isn't the original larp, and Ignition didn't make it.", KnownLarp(repo) ? repo : DefaultLarpRepo)
+                 : null;
+-        public const string IgnitionRepo = "zro-zro-zro-zro/Ignition";
++        // the fork that carries the Chinese build: its releases are the ones Check now looks at, so a new build of ours
++        // is offered as an update (the tags there are v1.14.4.3, one number above the upstream 1.14.4 they are built from)
++        public const string IgnitionRepo = "w-noah/Ignition";
+ 
+         public sealed class Asset { public string Name, Url; public long Size; }
+         public sealed class Release
+@@ -157,7 +159,9 @@ namespace Ignition
+             var r = (HttpWebRequest)WebRequest.Create(url);
+             r.UserAgent = "Ignition-launcher";
+             r.Accept = "application/vnd.github+json";
+-            r.Timeout = 15000;
++            // larp's own releases come from gtahub (a Gitea behind Cloudflare), which stalls now and then on a slow
++            // line: it gets longer than GitHub, whose answers are cached for the check at start
++            r.Timeout = url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0 ? 30000 : 15000;
+             r.ReadWriteTimeout = 30000;
+             r.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+             return r;
+@@ -174,43 +178,53 @@ namespace Ignition
+         {
+             string body = CacheFile(repo, ".json"), tag = CacheFile(repo, ".etag");
+             try { if (!fresh && File.Exists(body) && DateTime.UtcNow - File.GetLastWriteTimeUtc(body) < TimeSpan.FromHours(1)) return File.ReadAllText(body); } catch { }
+-            var req = Request(url);
+-            try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
+-            try
++            // gtahub stalls now and then instead of refusing: one more go, so "Check now" doesn't fail on a bad minute
++            for (int attempt = 1; ; attempt++)
+             {
+-                using (var resp = (HttpWebResponse)req.GetResponse())
+-                using (var rd = new StreamReader(resp.GetResponseStream()))
++                var req = Request(url);
++                try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
++                try
+                 {
+-                    string json = rd.ReadToEnd();
+-                    try
++                    using (var resp = (HttpWebResponse)req.GetResponse())
++                    using (var rd = new StreamReader(resp.GetResponseStream()))
+                     {
+-                        Directory.CreateDirectory(Path.GetDirectoryName(body));
+-                        File.WriteAllText(body, json);
+-                        string etag = resp.Headers["ETag"];
+-                        if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
++                        string json = rd.ReadToEnd();
++                        try
++                        {
++                            Directory.CreateDirectory(Path.GetDirectoryName(body));
++                            File.WriteAllText(body, json);
++                            string etag = resp.Headers["ETag"];
++                            if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
++                        }
++                        catch { }
++                        return json;
+                     }
+-                    catch { }
+-                    return json;
+                 }
+-            }
+-            catch (WebException ex) when (ex.Response is HttpWebResponse r)
+-            {
+-                using (r)
++                catch (WebException ex) when (ex.Response is HttpWebResponse r)
+                 {
+-                    if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
+-                    if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
+-                    if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
++                    using (r)
+                     {
+-                        string when = "";
+-                        if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
+-                            when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
+-                        throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
++                        if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
++                        if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
++                        if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
++                        {
++                            string when = "";
++                            if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
++                                when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
++                            throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
++                        }
++                        throw;
+                     }
+-                    throw;
++                }
++                // no answer at all: a stalled connection, which is what gtahub does; GitHub refusing is handled above
++                catch (WebException ex) when (attempt == 1 && ex.Response == null
++                                              && url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0
++                                              && (ex.Status == WebExceptionStatus.Timeout || ex.Status == WebExceptionStatus.ConnectionClosed
++                                                  || ex.Status == WebExceptionStatus.ReceiveFailure || ex.Status == WebExceptionStatus.KeepAliveFailure))
++                {
+                 }
+             }
+         }
+-
+         /// <summary>The repository's releases, newest first (drafts aren't listed by GitHub).</summary>
+         public static List<Release> Releases(string repo, bool fresh = true)
+         {
+diff --git a/MainForm.Features.cs b/MainForm.Features.cs
+index eb4ef65..c138eb5 100644
+--- a/MainForm.Features.cs
++++ b/MainForm.Features.cs
+@@ -669,6 +669,8 @@ namespace Ignition
+             catch (Exception ex) { Log("controls.ini: " + ex.Message); }
+             var ini = Package.ReadIni(pkg.LauncherIni);
+             foreach (var kv in ControlsWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
++            // the Gamepad page's own switches (the PS5 patch's speed limiter, saves, its logs), the same way
++            foreach (var kv in GamepadWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
+             // larp-dilih has the DualSense's haptics off unless told otherwise, so the ticked box in Controls has to say it
+             // (not when dilih's own F10 menu or launcher set them: settings.ini has the line then)
+             if (!psi.EnvironmentVariables.ContainsKey("LARP_DS_HAPTICS") && ControlsWindow.OwnKeymap(pkg) && !HapticsChosenInGame())
+@@ -1059,5 +1061,14 @@ namespace Ignition
+                 if (w.Saved) { SetStatus(game != null ? L.T("Controls saved. The game uses them the next time it starts.") : L.T("Controls saved."), Theme.Good); NoteGameRestart(); }
+             }
+         }
++
++        void OpenGamepadWindow()
++        {
++            using (var w = new GamepadWindow(pkg))
++            {
++                WithPresence(L.T("Changing the gamepad settings"), () => w.ShowDialog(this));
++                if (w.Saved) { SetStatus(game != null ? L.T("Gamepad settings saved. The game uses them the next time it starts.") : L.T("Gamepad settings saved."), Theme.Good); NoteGameRestart(); }
++            }
++        }
+     }
+ }
+diff --git a/MainForm.cs b/MainForm.cs
+index 3fa335d..65519ba 100644
+--- a/MainForm.cs
++++ b/MainForm.cs
+@@ -1277,9 +1277,15 @@ namespace Ignition
+             else
+             {
+                 Add(SectionLabel(L.T("CONTROLS")));
++                var padRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0), Dock = DockStyle.Top };
+                 var editControls = Pill(L.T("EDIT CONTROLS"));
+                 editControls.Click += (s, e) => OpenControlsWindow();
+-                Add(editControls);
++                var gamepadPage = Pill(L.T("GAMEPAD"));
++                gamepadPage.Margin = new Padding(S(12), 0, 0, 0);
++                gamepadPage.Click += (s, e) => OpenGamepadWindow();
++                padRow.Controls.Add(editControls);
++                padRow.Controls.Add(gamepadPage);
++                Add(padRow);
+                 Add(Note(L.T("Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.")));
+             }
+             AddQuitHotkeySection(Add);
+@@ -3397,7 +3403,16 @@ namespace Ignition
+                         if (manual && githubNote != null)
+                         {
+                             string layer = withDarner ? "Darner" : "larp";
+-                            if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
++                            // Ignition's releases come from GitHub, larp's from its own server (git.gtahub.st): when only that
++                            // one stalls, "couldn't reach GitHub" sends people looking at the wrong thing
++                            if (error != null && !withDarner && error.StartsWith("larp: "))
++                            {
++                                githubNote.Text = (ign == null ? L.T("Ignition is up to date.") : L.T("Found a new Ignition."))
++                                                + " " + L.T("larp's own update server (git.gtahub.st) didn't answer this time. Try again in a minute.")
++                                                + " (" + error.Substring("larp: ".Length) + ")";
++                                githubNote.ForeColor = ign == null ? Theme.PictureWarn : Theme.Good;
++                            }
++                            else if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
+                             else if (!layerNew && ignitionOffer == null)
+                             {
+                                 githubNote.Text = "Up to date: Ignition " + GitHub.IgnitionVersionText + ", "

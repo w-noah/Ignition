@@ -1,0 +1,124 @@
+name: zh-sync
+
+# 每 6 小时检查上游 zro-zro-zro-zro/Ignition 的 main：
+# 有新提交就同步过来、重建简体中文语言包、编译并发布 v<上游版本>.<序号>。
+# 版本号比上游多一位（上游 1.14.4 → 我们 1.14.4.3），启动器的“检查更新”才认得出这是我们新发的包；
+# 更新源指向本仓库的 Releases（GitHub.cs 里的 IgnitionRepo）。
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略已同步记录，强制重建并发布'
+        type: boolean
+        default: false
+
+concurrency:
+  group: zh-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+      upstream: ${{ steps.sync.outputs.upstream }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 同步上游并重建中文语言包
+        id: sync
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $f = '${{ inputs.force }}' -eq 'true'
+          ./tools/zh-sync.ps1 -Force:$f
+
+  build:
+    needs: sync
+    if: always() && !cancelled() && needs.sync.outputs.changed == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: 版本号
+        id: ver
+        shell: pwsh
+        run: |
+          $csproj = Get-Content Launcher.csproj -Raw
+          $m = [regex]::Match($csproj, '<Version>\s*([0-9][^<]*?)\s*</Version>')
+          if (-not $m.Success) { throw '读不到 Launcher.csproj 里的 Version' }
+          $ver = $m.Groups[1].Value.Trim()
+          # 序号接着已有的 v1.14.4.2 / v1.14.4-zh.2 往后数
+          $max = 0
+          foreach ($l in (& git ls-remote --tags origin)) {
+            if ($l -match "refs/tags/v$([regex]::Escape($ver))(?:-zh)?\.(\d+)$") { $max = [Math]::Max($max, [int]$Matches[1]) }
+          }
+          $full = "$ver.$($max + 1)"
+          # 写进 csproj：exe 自己的版本号跟着走，检查更新时才比得出新旧
+          $csproj = [regex]::Replace($csproj, '<Version>\s*[0-9][^<]*?</Version>', "<Version>$full</Version>", 1)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'Launcher.csproj'), $csproj, (New-Object System.Text.UTF8Encoding($false)))
+          "tag=v$full" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Output "本次版本 $full"
+
+      - name: 语言包检查
+        shell: pwsh
+        run: ./tools/zh-build.ps1 -CheckOnly
+
+      - name: 构建
+        shell: pwsh
+        run: dotnet build -c Release -v m
+
+      - name: 校验 exe
+        shell: pwsh
+        run: |
+          $exe = 'bin\Release\net48\Ignition.exe'
+          if (-not (Test-Path $exe)) { throw "没有 $exe" }
+          Write-Output ("FileVersion: " + (Get-Item $exe).VersionInfo.FileVersion)
+          Get-Item $exe | Select-Object FullName, Length
+          (Get-FileHash $exe -Algorithm SHA256).Hash
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ignition-zh
+          path: bin/Release/net48/Ignition.exe
+
+      - name: 发布
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = '${{ steps.ver.outputs.tag }}'
+          if (-not $tag) { throw '没有版本号' }
+
+          $out = & ./tools/zh-build.ps1 -CheckOnly
+          $miss = (($out | Where-Object { $_ -like 'MISSING=*' }) -replace 'MISSING=', '')
+          $up = '${{ needs.sync.outputs.upstream }}'
+          $upshort = if ($up.Length -ge 7) { $up.Substring(0, 7) } else { $up }
+
+          $notes = @(
+            '简体中文界面的 Ignition，跟随上游 zro-zro-zro-zro/Ignition 自动构建。',
+            '',
+            "- 对应上游提交：``$upshort``",
+            '- 语言包：内置 lang/zh.txt，设置 → 语言 里可选「简体中文」',
+            "- 待翻译词条：$miss 条（上游新增、尚未翻译的暂时显示英文）",
+            '- 这一版起，启动器的「检查更新」指向本仓库 w-noah/Ignition，版本号比上游多一位',
+            '',
+            '用法同原版：把 Ignition.exe 放进一个空文件夹运行。'
+          ) -join "`n"
+
+          gh release create $tag 'bin\Release\net48\Ignition.exe' --title "Ignition 简体中文 $tag" --notes $notes
+          Write-Output "已发布 $tag"
