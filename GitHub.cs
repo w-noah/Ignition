@@ -157,7 +157,9 @@ namespace Ignition
             var r = (HttpWebRequest)WebRequest.Create(url);
             r.UserAgent = "Ignition-launcher";
             r.Accept = "application/vnd.github+json";
-            r.Timeout = 15000;
+            // larp's own releases come from gtahub (a Gitea behind Cloudflare), which stalls now and then on a slow
+            // line: it gets longer than GitHub, whose answers are cached for the check at start
+            r.Timeout = url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0 ? 30000 : 15000;
             r.ReadWriteTimeout = 30000;
             r.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
             return r;
@@ -174,43 +176,53 @@ namespace Ignition
         {
             string body = CacheFile(repo, ".json"), tag = CacheFile(repo, ".etag");
             try { if (!fresh && File.Exists(body) && DateTime.UtcNow - File.GetLastWriteTimeUtc(body) < TimeSpan.FromHours(1)) return File.ReadAllText(body); } catch { }
-            var req = Request(url);
-            try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
-            try
+            // gtahub stalls now and then instead of refusing: one more go, so "Check now" doesn't fail on a bad minute
+            for (int attempt = 1; ; attempt++)
             {
-                using (var resp = (HttpWebResponse)req.GetResponse())
-                using (var rd = new StreamReader(resp.GetResponseStream()))
+                var req = Request(url);
+                try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
+                try
                 {
-                    string json = rd.ReadToEnd();
-                    try
+                    using (var resp = (HttpWebResponse)req.GetResponse())
+                    using (var rd = new StreamReader(resp.GetResponseStream()))
                     {
-                        Directory.CreateDirectory(Path.GetDirectoryName(body));
-                        File.WriteAllText(body, json);
-                        string etag = resp.Headers["ETag"];
-                        if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
+                        string json = rd.ReadToEnd();
+                        try
+                        {
+                            Directory.CreateDirectory(Path.GetDirectoryName(body));
+                            File.WriteAllText(body, json);
+                            string etag = resp.Headers["ETag"];
+                            if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
+                        }
+                        catch { }
+                        return json;
                     }
-                    catch { }
-                    return json;
                 }
-            }
-            catch (WebException ex) when (ex.Response is HttpWebResponse r)
-            {
-                using (r)
+                catch (WebException ex) when (ex.Response is HttpWebResponse r)
                 {
-                    if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
-                    if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
-                    if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
+                    using (r)
                     {
-                        string when = "";
-                        if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
-                            when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
-                        throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
+                        if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
+                        if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
+                        if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
+                        {
+                            string when = "";
+                            if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
+                                when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
+                            throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
+                        }
+                        throw;
                     }
-                    throw;
+                }
+                // no answer at all: a stalled connection, which is what gtahub does; GitHub refusing is handled above
+                catch (WebException ex) when (attempt == 1 && ex.Response == null
+                                              && url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0
+                                              && (ex.Status == WebExceptionStatus.Timeout || ex.Status == WebExceptionStatus.ConnectionClosed
+                                                  || ex.Status == WebExceptionStatus.ReceiveFailure || ex.Status == WebExceptionStatus.KeepAliveFailure))
+                {
                 }
             }
         }
-
         /// <summary>The repository's releases, newest first (drafts aren't listed by GitHub).</summary>
         public static List<Release> Releases(string repo, bool fresh = true)
         {
