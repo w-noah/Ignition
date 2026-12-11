@@ -16,7 +16,7 @@ namespace Ignition
         public static readonly (string Code, string Name)[] Languages =
         {
             ("en", "English"), ("de", "Deutsch"), ("es", "Español"), ("pt", "Português (Brasil)"), ("fr", "Français"),
-            ("it", "Italiano"), ("ru", "Русский"), ("pl", "Polski"), ("tr", "Türkçe"),
+            ("it", "Italiano"), ("ru", "Русский"), ("pl", "Polski"), ("tr", "Türkçe"), ("zh", "简体中文"),
         };
 
         public static string Code { get; private set; } = "en";
