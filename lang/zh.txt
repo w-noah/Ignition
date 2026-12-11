@@ -1,0 +1,4248 @@
+# Ignition: 简体中文. Pairs of lines: the English text, then its translation; "\n" is a line break.
+# 社区汉化，译自英文原文；新增词条先保留英文，等待补译。
+
+Saves folder
+存档文件夹
+
+Open log
+打开日志
+
+Game folder
+游戏文件夹
+
+Package folder
+安装包文件夹
+
+My library
+我的库
+
+Shortcuts
+快捷方式
+
+STOP
+停止
+
+CHOOSE A FOLDER
+选择文件夹
+
+Controls
+控制
+
+KEYBOARD & MOUSE
+键盘与鼠标
+
+CONTROLLER
+手柄
+
+Save
+保存
+
+Cancel
+取消
+
+Reset to defaults
+恢复默认
+
+Mouse
+鼠标
+
+Sensitivity
+灵敏度
+
+Invert up and down
+反转上下
+
+Invert the mouse wheel
+反转滚轮
+
+Driving
+驾驶
+
+Keyboard driving: move forward and back are gas and brake at the wheel
+键盘驾驶：前进和后退在方向盘上就是油门和刹车
+
+The vehicle camera turns back behind the vehicle by itself
+车辆视角会自动转回车尾
+
+Keys
+按键
+
+Click a key, then press the new key or mouse button. Right-click puts back larp's default.
+点一个按键，然后按下新的按键或鼠标键。右键可恢复 larp 的默认值。
+
+Ignition saves these to controls.ini next to options.ini, and larp reads it when the game starts. Older larp builds don't read it. Newer builds also let you edit it in the game under F10 > Controls.
+Ignition 会把它们保存到 options.ini 旁边的 controls.ini，larp 在游戏启动时读取。较旧的 larp 版本不读这个文件；较新的版本也可以在游戏里 F10 > Controls 中修改。
+
+PRESS A KEY…
+请按一个键…
+
+NOT SET
+未设置
+
+Input
+输入
+
+AUTO
+自动
+
+CONTROLLER ONLY
+仅手柄
+
+Auto uses whatever you touched last. A controller wins while you use it, and the keyboard and mouse take over once it has been idle for a moment. Keyboard & mouse keeps your keys working with a pad plugged in. Controller ignores the keyboard and mouse.
+自动：使用你最后碰的那个设备。用手柄时以手柄优先，闲置一会儿后键鼠接管。键盘和鼠标：插着手柄时你的按键仍然有效。手柄：忽略键盘和鼠标。
+
+Button prompts
+按钮图标
+
+KEYBOARD
+键盘
+
+Which buttons the game shows. Auto shows keys without a pad, PlayStation buttons with a DualSense or DualShock 4, and Xbox buttons otherwise.
+游戏显示哪种按钮。自动：没手柄时显示键盘，接 DualSense 或 DualShock 4 时显示 PlayStation 按钮，其余情况显示 Xbox 按钮。
+
+Adaptive triggers
+自适应扳机
+
+Trigger rumble: the game's rumble also in the triggers
+扳机震动：游戏的震动也传到扳机上
+
+Light bar
+灯条
+
+GAME
+游戏
+
+RED
+红
+
+AMBER
+琥珀
+
+PINK
+粉
+
+WHITE
+白
+
+CUSTOM…
+自定义…
+
+Gamepads
+手柄
+
+Xbox pads, plus DualShock 4 and DualSense pads over USB or Bluetooth, work without any setup. Close Steam and DS4Windows before you play, because they hide the pad from larp.
+Xbox 手柄，以及通过 USB 或蓝牙连接的 DualShock 4 和 DualSense，都无需设置即可使用。玩之前先关掉 Steam 和 DS4Windows，它们会把手柄从 larp 那里藏起来。
+
+These are handed to larp when the game starts. Builds without these switches ignore them.
+这些会在游戏启动时交给 larp。没有这些开关的版本会忽略它们。
+
+Couldn't save the controls.
+保存控制设置失败。
+
+Move forward / Gas
+前进 / 油门
+
+Move back / Brake
+后退 / 刹车
+
+Move left / Steer left
+左移 / 左转
+
+Move right / Steer right
+右移 / 右转
+
+Sprint (A)
+冲刺 (A)
+
+Jump (X)
+跳跃 (X)
+
+Melee (X)
+近战 (X)
+
+Handbrake
+手刹
+
+Reload (B)
+换弹 (B)
+
+Enter / leave vehicle (Y)
+上车 / 下车 (Y)
+
+Interact (D-pad right)
+互动 (十字键右)
+
+Weapon wheel (LB)
+武器轮盘 (LB)
+
+Cover (RB)
+掩体 (RB)
+
+Crouch (left stick)
+蹲下 (左摇杆)
+
+Look behind (right stick)
+后视 (右摇杆)
+
+Focus / special (both sticks)
+专注 / 特殊 (双摇杆)
+
+Aim / brake (LT)
+瞄准 / 刹车 (LT)
+
+Shoot / gas (RT)
+射击 / 油门 (RT)
+
+Camera view (View)
+切换视角 (View)
+
+Pause menu (Menu)
+暂停菜单 (Menu)
+
+Pause
+暂停
+
+Map
+地图
+
+Confirm (A)
+确认 (A)
+
+Back (B)
+返回 (B)
+
+D-pad up / phone
+十字键上 / 手机
+
+D-pad down
+十字键下
+
+D-pad left
+十字键左
+
+D-pad right
+十字键右
+
+The graphics card stopped responding (DXGI device removed, hung or reset).
+显卡停止响应（DXGI 设备被移除、挂起或重置）。
+
+NVIDIA: the driver's shader heap for larp.exe is usually too small. In an administrator PowerShell run bin\larp.exe nv-profile --mb 2048 (1024 on 8 GB cards), if your larp build has it, or set it with NVIDIA Profile Inspector. Turn on Resizable BAR and hardware-accelerated GPU scheduling.\nAMD or little video memory: play as Series S, set the stream budget to 2500 MB, and clear the shader cache once.
+NVIDIA：驱动给 larp.exe 的着色器堆通常太小。在管理员 PowerShell 里运行 bin\larp.exe nv-profile --mb 2048（8 GB 的卡用 1024），前提是你的 larp 版本支持；也可以用 NVIDIA Profile Inspector 设置。打开 Resizable BAR 和硬件加速 GPU 计划。\nAMD 或显存较少：以 Series S 运行，把 stream budget 设为 2500 MB，并清一次着色器缓存。
+
+Access violation: the game or a driver read memory it may not.
+访问冲突：游戏或驱动读取了它不该读的内存。
+
+Update larp (Settings > Updates > Check now), then clear the shader cache (Settings > Game) so shaders are made again by the new build. On AMD RX 9000 cards this was a driver compiler crash fixed in newer larp builds. Remove mods from mods\ to rule them out.
+更新 larp（设置 > 更新 > 立即检查），然后清空着色器缓存（设置 > 游戏），让新版本重新编译着色器。在 AMD RX 9000 卡上这是驱动编译器崩溃，较新的 larp 版本已修复。把 mods\ 里的 mod 移走来排除它们。
+
+The game stopped itself (stack buffer check or an intentional abort, often "WaterTarget: no host copy of the texture").
+游戏自行终止（栈缓冲区检查或主动中止，常见原因是 “WaterTarget: no host copy of the texture”）。
+
+Laptops and PCs with built-in graphics: in Windows Settings > System > Display > Graphics, add bin\larp.exe and set it to High performance. Cards with 8 GB or less: play as Series S and set the stream budget to 2000–2500 MB. Let Windows manage the page file size, on an SSD with free space.
+笔记本和带核显的电脑：在 Windows 设置 > 系统 > 显示 > 显卡 里添加 bin\larp.exe 并设为高性能。显存 8 GB 及以下的卡：以 Series S 运行，把 stream budget 设为 2000–2500 MB。让 Windows 管理页面文件大小，放在有剩余空间的 SSD 上。
+
+An assertion in the game (a breakpoint).
+游戏内的断言失败（断点）。
+
+Open data\7952987A\crashes.log and find the +0x… number after the game's dll on the last crash; type that number here (for example +0x3e42541) for the exact cause.
+打开 data\7952987A\crashes.log，找到上次崩溃时游戏 dll 后面那个 +0x… 数字；把它填到这里（例如 +0x3e42541）就能看到确切原因。
+
+Illegal instruction: the processor lacks an instruction larp needs.
+非法指令：处理器缺少 larp 需要的指令集。
+
+larp needs a processor with AVX2 (Intel Haswell / AMD Zen or newer). Older processors can't run it.
+larp 需要支持 AVX2 的处理器（Intel Haswell / AMD Zen 及更新）。更老的处理器跑不了。
+
+A DLL is missing or failed to start.
+缺少 DLL，或 DLL 启动失败。
+
+bin\ is incomplete: install the FULL larp zip again (Settings > Updates, or drop the zip next to Ignition.exe). Install the latest Microsoft Visual C++ Redistributable (x64), then restart Windows.
+bin\ 不完整：重新安装完整的 larp 压缩包（设置 > 更新，或把压缩包放到 Ignition.exe 旁边）。安装最新的 Microsoft Visual C++ 运行库（x64），然后重启 Windows。
+
+Out of memory.
+内存不足。
+
+The game reserves far more than your RAM: set the page file to System managed (Win+R, SystemPropertiesPerformance.exe > Advanced > Virtual memory) on an SSD with free space. Close browsers and other heavy programs, and play as Series S.
+游戏预留的远超你的内存：把页面文件设为系统托管（Win+R，SystemPropertiesPerformance.exe > 高级 > 虚拟内存），放在有空间的 SSD 上。关掉浏览器等吃内存的程序，并以 Series S 运行。
+
+Stack overflow or heap corruption inside the game.
+游戏内栈溢出或堆损坏。
+
+Update larp and clear the shader cache. Remove mods from mods\. If it keeps happening at the same place, copy a bug report (Log tab) and ask in larp's Fluxer server.
+更新 larp 并清空着色器缓存，把 mods\ 里的 mod 移走。如果总在同一处发生，复制一份错误报告（日志页）到 larp 的 Fluxer 服务器提问。
+
+An unhandled C++ exception, usually in a graphics driver.
+未处理的 C++ 异常，通常出在显卡驱动里。
+
+Update your graphics driver to the newest one, then clear the shader cache once.
+把显卡驱动更新到最新，然后清一次着色器缓存。
+
+larp stopped on an internal error (a Rust panic).
+larp 因内部错误停止（Rust panic）。
+
+The Log tab shows a line with "panic" and the reason. Update larp; if it stays, copy a bug report (Log tab) and post it in larp's Fluxer server.
+日志页里会有一行带 “panic” 和原因。更新 larp；如果仍然如此，复制错误报告（日志页）发到 larp 的 Fluxer 服务器。
+
+larp printed an error and quit before the game started.
+larp 在游戏启动前报错退出。
+
+Read the first lines of the Log tab: usually the game folder is wrong (no game_scarlett_master.exe), options.ini has a bad value, or bin\shader-replace is missing (install the FULL zip again).
+看日志页最前面几行：通常是游戏文件夹不对（没有 game_scarlett_master.exe）、options.ini 里有错误的值，或者缺 bin\shader-replace（重新安装完整压缩包）。
+
+The game was ended from outside (Force stop, Task Manager, or its console closed).
+游戏被外部结束了（强制停止、任务管理器，或它的控制台被关闭）。
+
+Not a crash. Closing it this way loses the pipelines compiled in that run, so the next start compiles them again: close the game with its own close button or Stop.
+这不算崩溃。这样关闭会丢掉本次编译的管线，下次启动还要重编：请用游戏自己的关闭按钮或“停止”来关。
+
+Direct3D refused a call (invalid call, unsupported, or invalid argument).
+Direct3D 拒绝了调用（无效调用、不支持或参数无效）。
+
+Your card may lack DirectX 12 Ultimate features (ray tracing, mesh shaders, shader model 6.6): GTX 10 and 16 series cards aren't supported. Otherwise update the driver and clear the shader cache.
+你的卡可能缺少 DirectX 12 Ultimate 特性（光线追踪、mesh shader、着色器模型 6.6）：GTX 10 和 16 系列不支持。否则请更新驱动并清空着色器缓存。
+
+Crash a few seconds after the title screen: a game file is missing.
+标题画面后几秒崩溃：缺游戏文件。
+
+Your game folder lacks data\ttdb\graphics\ttdb_graphics.ttpf (34,411,776 bytes). Copy it in from a complete copy of the game and check the game folder in Settings.
+你的游戏文件夹缺 data\ttdb\graphics\ttdb_graphics.ttpf（34,411,776 字节）。从完整的游戏副本里拷进来，并在设置里重新确认游戏文件夹。
+
+Crash at start after changing the resolution.
+改分辨率后启动即崩溃。
+
+Delete the resolution = … line in data\7952987A\settings.ini. Keep the console's own output size and change the upscaler's scale in the game's F10 menu instead; for ultrawide use an ultrawide mod.
+删掉 data\7952987A\settings.ini 里的 resolution = … 那一行。保持主机自己的输出尺寸，改超分比例请到游戏的 F10 菜单里调；超宽屏请用超宽屏 mod。
+
+Crash during the boot screens as Series S.
+以 Series S 启动时在开机画面崩溃。
+
+Series S doesn't support native 1080p (upscaler_scale = 1.0). In data\7952987A\settings.ini set upscaler_scale to quality or performance, or play as Series X.
+Series S 不支持原生 1080p（upscaler_scale = 1.0）。在 data\7952987A\settings.ini 里把 upscaler_scale 设为 quality 或 performance，或者以 Series X 运行。
+
+Crash within a second: the game's packages couldn't be opened.
+一秒内崩溃：游戏的包打不开。
+
+appdata0.rpf is missing, damaged or renamed, or game_scarlett_master.exe isn't in the same folder as the .rpf files. Put them together and pick that folder in Settings.
+appdata0.rpf 丢失、损坏或被改名，或者 game_scarlett_master.exe 没和 .rpf 文件放在同一个文件夹。把它们放在一起，并在设置里选那个文件夹。
+
+Crash during boot or the first minutes of loading: a damaged game file.
+启动时或加载头几分钟崩溃：游戏文件损坏。
+
+An .rpf file was cut short or filled with zeros by an interrupted copy (often story000_restofworld.rpf or levels.rpf). Copy those files again from your original.
+某个 .rpf 在复制中断时被截断或填满零（常见是 story000_restofworld.rpf 或 levels.rpf）。从原始文件重新复制这几个文件。
+
+Crash about 15 seconds in: no usable audio output.
+启动约 15 秒后崩溃：没有可用的音频输出。
+
+Update larp (newer builds keep running without sound). Setting Spatial sound once on your playback device (Windows Settings > System > Sound > your device) fixed it for others.
+更新 larp（较新版本没有声音也能继续跑）。在你的播放设备上设置一次空间音效（Windows 设置 > 系统 > 声音 > 你的设备），有人这样修好了。
+
+Freeze for 30 seconds, then a crash: the game's hang watchdog.
+卡住 30 秒然后崩溃：游戏的卡死看门狗。
+
+Usually the first heavy shader compiling or a slow disk. Start again: what was compiled is kept, so the next start gets further. Keep the game and cache\ on an SSD.
+通常是首次繁重的着色器编译或磁盘太慢。再启动一次：已编译的会保留，下次能走得更远。把游戏和 cache\ 放在 SSD 上。
+
+Pipelines compile again every time I start the game
+每次启动游戏都要重新编译管线
+
+Close the game with its own close button, Alt+F4 or Stop here, not Task Manager: larp writes what it compiled when it closes. Always start from the same folder (cache\ lives in it), keep antivirus cleanup away from cache\, and expect one full compile after a graphics driver or a larp update that changes shaders.
+用游戏自己的关闭按钮、Alt+F4 或这里的“停止”来关，别用任务管理器：larp 是在关闭时才写入编译结果的。始终从同一个文件夹启动（cache\ 就在里面），别让杀毒软件清理 cache\，并且在显卡驱动或 larp 更新改变了着色器后，要预期有一次完整编译。
+
+I used the .cmd scripts or another launcher before
+我之前用的是 .cmd 脚本或别的启动器
+
+Put Ignition.exe in the same folder as bin\ and options.ini. Ignition reads the same game-dir.txt, options.ini and controls.ini, so nothing needs setting again, and the scripts keep working beside it.
+把 Ignition.exe 放到 bin\ 和 options.ini 所在的同一个文件夹。Ignition 读的是同样的 game-dir.txt、options.ini 和 controls.ini，所以什么都不用重设，那些脚本也照样能用。
+
+Moving to a new larp folder lost my progress or my compiled shaders
+换到新的 larp 文件夹后进度或编译好的着色器丢了
+
+Copy data\ (saves), cache\ (compiled shaders) and game-dir.txt from the old folder into the new one.
+把旧文件夹里的 data\（存档）、cache\（编译好的着色器）和 game-dir.txt 复制到新文件夹。
+
+Saves copied from Darner or VIctory start a new game or crash
+从 Darner 或 VIctory 拷来的存档会重新开局或崩溃
+
+Copy only the saves and storage folders into data\7952987A\, never settings.ini or temp\. Delete data\7952987A\settings.ini if you copied it.
+只把 saves 和 storage 文件夹复制到 data\7952987A\，绝不要复制 settings.ini 或 temp\。如果已经复制了 data\7952987A\settings.ini，请删掉。
+
+The controller or keyboard doesn't respond at the title screen
+标题画面手柄或键盘没反应
+
+Wait until the pipeline counter at the top has finished: input is held until then. Close Steam and DS4Windows; larp reads Xbox, DualShock 4 and DualSense pads itself.
+等到顶部的管线计数跑完：在那之前输入是被锁住的。关掉 Steam 和 DS4Windows；larp 自己就能识别 Xbox、DualShock 4 和 DualSense 手柄。
+
+My key bindings are ignored
+我的按键绑定没生效
+
+Edit them with Edit controls in Settings: controls.ini must sit next to options.ini, and only newer larp builds read it. The Log tab says whether controls.ini was loaded.
+在设置里用“编辑控制”修改：controls.ini 必须和 options.ini 放在一起，而且只有较新的 larp 版本会读它。日志页会说明 controls.ini 有没有被加载。
+
+The game runs on my laptop's built-in graphics
+游戏跑在我笔记本的核显上
+
+Windows Settings > System > Display > Graphics: add bin\larp.exe and set it to High performance.
+Windows 设置 > 系统 > 显示 > 显卡：添加 bin\larp.exe 并设为高性能。
+
+Stutter every few seconds, or long loads
+每隔几秒卡一下，或者加载很久
+
+Keep the game and the larp folder on an SSD, let Windows manage the page file, and close browsers and overlays. The first runs are slow while shaders are translated.
+把游戏和 larp 文件夹放在 SSD 上，让 Windows 管理页面文件，关掉浏览器和各种覆盖层。头几次运行会慢，因为在翻译着色器。
+
+Windows Defender flags larp.exe
+Windows Defender 报毒 larp.exe
+
+A false positive: larp is unsigned and patches the game in memory. Its source is public on GitHub if you'd rather build it yourself.
+误报：larp 没有签名，而且会在内存里修改游戏。它的源码在 GitHub 上公开，你也可以自己编译。
+
+My GTX 10 or 16 series card doesn't work
+我的 GTX 10 或 16 系列卡不能用
+
+The game needs DirectX 12 Ultimate (ray tracing, mesh shaders, shader model 6.6). Those cards don't have it.
+游戏需要 DirectX 12 Ultimate（光线追踪、mesh shader、着色器模型 6.6）。那些卡没有。
+
+How do I play full screen?
+怎么全屏玩？
+
+Press Alt+Enter in the game for borderless full screen.
+在游戏里按 Alt+Enter 切无边框全屏。
+
+I'm stuck in first-person view
+我卡在第一人称视角了
+
+Press F7, or set first_person = off in data\7952987A\settings.ini.
+按 F7，或在 data\7952987A\settings.ini 里设 first_person = off。
+
+The Play button says Choose a folder
+播放按钮显示“选择文件夹”
+
+Pick the folder that holds game_scarlett_master.exe, together with its .rpf files.
+选包含 game_scarlett_master.exe 和它的 .rpf 文件的那个文件夹。
+
+OK
+确定
+
+Crash
+崩溃
+
+Look up a crash code
+查询崩溃代码
+
+Type the code the game ended with (the Play page and the Log tab show it as "exit …"), or the +0x… number from data\7952987A\crashes.log.
+输入游戏结束时的代码（播放页和日志页会显示为 “exit …”），或者 data\7952987A\crashes.log 里的 +0x… 数字。
+
+EXIT OR ERROR CODE
+退出或错误代码
+
+LOOK UP
+查询
+
+Common issues
+常见问题
+
+Problems people often run into, especially when they come from other launchers or the .cmd scripts.
+大家常遇到的问题，尤其是从别的启动器或 .cmd 脚本转过来的时候。
+
+Ask in larp's Fluxer server
+到 larp 的 Fluxer 服务器提问
+
+larp Fluxer server
+larp Fluxer 服务器
+
+Ignition doesn't know this error code, or it's uncommon. Please ask for help in the {0}.
+Ignition 不认识这个错误代码，或者它不常见。请到{0}求助。
+
+PLAY TIME
+游戏时长
+
+Not played yet
+还没玩过
+
+this session {0}
+本次 {0}
+
+Playing as Xbox Series {0}
+以 Xbox Series {0} 运行
+
+{0} fps
+{0} 帧
+
+In the launcher
+在启动器中
+
+{0} played
+已玩 {0}
+
+No mods yet. When the game starts, larp builds with the mods loader load the .dll and .asi files in mods\.
+还没有 mod。游戏启动时，带 mod 加载器的 larp 版本会加载 mods\ 里的 .dll 和 .asi 文件。
+
+larp builds with the mods loader load the ticked mods when the game starts. Unticked mods stay in mods\ but don't load.
+带 mod 加载器的 larp 版本会在游戏启动时加载勾选的 mod。没勾的 mod 留在 mods\ 里但不会加载。
+
+Couldn't change the mod:
+无法修改这个 mod：
+
+MODS
+MOD
+
+OPEN MODS FOLDER
+打开 MOD 文件夹
+
+REFRESH
+刷新
+
+Start the game without any mods
+不加载任何 mod 启动游戏
+
+LANGUAGE
+语言
+
+Ignition restarts in the new language. The translations are new, so tell me in the Fluxer server if something reads wrong.
+Ignition 会用新语言重启。翻译是新做的，如果哪里读起来别扭，请到 Fluxer 服务器告诉我。
+
+Ignition uses the new language the next time it starts.
+Ignition 下次启动时会使用新语言。
+
+PLAY PAGE LAYOUT
+播放页布局
+
+CLASSIC
+经典
+
+MINIMAL
+极简
+
+CENTERED
+居中
+
+Classic puts Play on the left with shortcut tiles beside it. Minimal shows only the left column. Centered puts everything in the middle, over the picture.
+经典：播放按钮在左边，旁边是快捷入口方块。极简：只显示左栏。居中：把一切都放在中间的画面之上。
+
+DISCORD
+Discord
+
+Show in Discord what you're playing
+在 Discord 上显示你正在玩什么
+
+Your Discord profile shows when you're in the launcher or playing, and for how long. Only the Discord app on this PC is told.
+你的 Discord 资料会显示你是在启动器里还是在玩游戏，以及玩了多久。只通知这台电脑上的 Discord 客户端。
+
+This build doesn't support it, because it has no Discord application ID (discord_app_id in launcher.ini).
+这个版本不支持，因为它没有 Discord 应用 ID（launcher.ini 里的 discord_app_id）。
+
+LARP SOURCE
+larp 来源
+
+USE
+使用
+
+DEFAULT
+默认
+
+Updates come from {0}, larp's own releases. To run another build of larp (a fork), type its GitHub repository as owner/name and press Use; Check now then offers its newest release, installed in place of yours (your saves are backed up first).
+更新来自 {0}，也就是 larp 自己的发布页。要跑另一个 larp 版本（一个 fork），把它的 GitHub 仓库按 owner/name 填进去再点“使用”；之后“立即检查”会提供它最新的发布，装上去替换你现在的（会先备份你的存档）。
+
+Updates come from {0}, not larp's own releases. Its zips must hold bin\larp.exe like larp's. Default goes back to {1}.
+更新来自 {0}，不是 larp 自己的发布页。它的压缩包里必须和 larp 一样带 bin\larp.exe。点“默认”可以回到 {1}。
+
+That isn't a GitHub repository. Type it as owner/name, for example gamingwithhomie/larp.
+这不是一个 GitHub 仓库。请按 owner/name 填写，例如 gamingwithhomie/larp。
+
+Controls saved. The game uses them the next time it starts.
+控制设置已保存。游戏下次启动时生效。
+
+Controls saved.
+控制设置已保存。
+
+Play
+开始游戏
+
+Settings
+设置
+
+Log
+日志
+
+CONSOLE
+主控台
+
+Log: the game's output from the last run
+日志：上一次运行的游戏输出
+
+Saves: open the game's data folder
+存档：打开游戏的数据文件夹
+
+Game folder: open it in Explorer
+游戏文件夹：在资源管理器中打开
+
+Game
+游戏
+
+GAME FOLDER
+游戏文件夹
+
+BROWSE…
+浏览…
+
+Play the intro video
+播放开场动画
+
+CONTROLS
+控制
+
+EDIT CONTROLS
+编辑控制
+
+Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.
+键盘鼠标按键、鼠标灵敏度和手柄选项（输入模式、按键提示、DualSense）。游戏启动时读取。
+
+SAVES
+存档
+
+BACK UP NOW
+立即备份
+
+OPEN BACKUPS
+打开备份
+
+SHADER CACHE
+着色器缓存
+
+CLEAR CACHE
+清空缓存
+
+Counting…
+统计中…
+
+Performance
+性能
+
+FRAME RATE
+帧率
+
+STREAM BUDGET
+流预算
+
+Game default
+游戏默认
+
+Lower it if your card's memory fills up (the VRAM row of the F9 panel). The game's own value is 6236 MB as a Series X and 3977 MB as a Series S. A value at or above that changes nothing.
+如果显卡显存被占满（F9 面板的 VRAM 那一行），就把这个值调低。游戏自己的值是 Series X 时 6236 MB、Series S 时 3977 MB。填等于或高于这个值不会有任何变化。
+
+Launcher
+启动器
+
+OPENING ANIMATION
+开场动画
+
+Pick one to play it. Ctrl+1 to Ctrl+7 play them from anywhere.
+点一个就会播放。在任何界面按 Ctrl+1 到 Ctrl+7 都能播放。
+
+BACKGROUND PICTURE
+背景图片
+
+CHOOSE PICTURE…
+选择图片…
+
+USE THE DEFAULT
+用默认图片
+
+VERSION
+版本
+
+Show Ignition's version under the logo
+在标志下面显示 Ignition 的版本号
+
+UPDATES
+更新
+
+Check GitHub for new versions of larp and Ignition at start
+启动时到 GitHub 检查 larp 和 Ignition 的新版本
+
+CHECK NOW
+立即检查
+
+Ignition checks the release pages of larp and Ignition. It asks you before it installs anything.
+Ignition 会检查 larp 和 Ignition 的发布页面，安装任何东西前都会先问你。
+
+LARP BUILD
+larp 版本
+
+About
+关于
+
+BUILD
+版本信息
+
+Ignition {0}. Ignition finds new versions of larp and Ignition on their release pages (see Updates above). It also finds a larp zip you put next to Ignition.exe, and asks before installing it.
+Ignition {0}。Ignition 会在 larp 和 Ignition 的发布页面上找新版本（见上方「更新」）。它也会发现你放在 Ignition.exe 旁边的 larp 压缩包，并在安装前先问你。
+
+GRAPHICS
+画面
+
+No graphics card found.
+没有找到显卡。
+
+FONT
+字体
+
+DISCLAIMER
+免责声明
+
+Copy bug report
+复制错误报告
+
+Open play.log
+打开 play.log
+
+Saves (data)
+存档（data）
+
+default budget
+默认预算
+
+{0} MB budget
+预算 {0} MB
+
+intro
+开场
+
+Game: {0}
+游戏：{0}
+
+No game folder yet. Choose the one that holds {0}.
+还没有设置游戏文件夹。请选择包含 {0} 的那个。
+
+The game's folder: the one with {0}
+游戏所在的文件夹：包含 {0} 的那个
+
+Error
+错误
+
+Pick the folder that holds {0}.
+请选择包含 {0} 的文件夹。
+
+{0} found
+已找到 {0}
+
+No {0} in this folder
+这个文件夹里没有 {0}
+
+Showing the one picture in the backgrounds folder.
+正在显示 backgrounds 文件夹里唯一的一张图。
+
+A slideshow of the {0} pictures in the backgrounds folder. Ignition picks a new one at random every 15 seconds. Empty that folder to use the picture below instead.
+轮播 backgrounds 文件夹里的 {0} 张图，Ignition 每 15 秒随机换一张。清空该文件夹就会改用下面的那张图。
+
+Showing {0} from the package's folder.
+正在显示安装包文件夹里的 {0}。
+
+{0} could not be read; showing the default.
+{0} 读不出来，正在显示默认图片。
+
+Showing the default picture. Pick any picture you like (a wide one, 1920×1080 or larger, looks best). Ignition copies it into the package's folder as background.jpg or .png.
+正在显示默认图片。可以随便挑一张你喜欢的（横图、1920×1080 或更大效果最好），Ignition 会把它复制到安装包文件夹里，命名为 background.jpg 或 .png。
+
+Background picture
+背景图
+
+Background
+背景
+
+Ignition can't read that file as a picture. Pick a .jpg, .png or .bmp.
+Ignition 无法把这个文件当图片读。请选 .jpg、.png 或 .bmp。
+
+bin\larp.exe is missing. Unzip the package again.
+缺少 bin\larp.exe。请重新解压安装包。
+
+Could not start the game. See the Log tab.
+无法启动游戏。请看日志页。
+
+Open game folder
+打开游戏文件夹
+
+Force the game to stop?
+要强制停止游戏吗？
+
+The game is still saving its compiled pipelines. If you stop it now, you lose them and the next start compiles them again.
+游戏还在保存它编译好的管线。现在停掉就会丢掉，下次启动要重编。
+
+Wait
+等待
+
+Force stop
+强制停止
+
+Stop the game?
+要停止游戏吗？
+
+You lose any progress since your last save. Ignition closes the game like its window's close button does, so larp keeps the pipelines it compiled and the next start is quicker.
+上次保存之后的进度会丢失。Ignition 会像点窗口关闭按钮那样关掉游戏，所以 larp 能保留它编译好的管线，下次启动更快。
+
+Stop game
+停止游戏
+
+Closing the game. larp is saving its compiled pipelines…
+正在关闭游戏。larp 在保存编译好的管线…
+
+The game ended after {0}.
+游戏在 {0} 后结束。
+
+The game ended.
+游戏已结束。
+
+The game closed with code {0}. The Crash tab explains what it usually means, and the Log tab has the details.
+游戏以代码 {0} 关闭。崩溃页会说明它通常意味着什么，日志页有详细信息。
+
+Running. The first few runs translate shaders, so loading is slow at first.
+运行中。头几次运行要翻译着色器，所以一开始加载慢。
+
+Not there yet: {0}
+还差这些：{0}
+
+The update failed; nothing was changed.
+更新失败，什么都没改。
+
+Update failed
+更新失败
+
+Updated larp to {0}.
+已把 larp 更新到 {0}。
+
+the zip's build
+压缩包里的版本
+
+Updated
+已更新
+
+Ignition also updated the launcher. Restart now to use the new version?
+Ignition 还更新了启动器本身。现在重启以使用新版本吗？
+
+Later
+稍后
+
+Restart
+重启
+
+This larp build has no controls.example.ini, so it may not read controls.ini yet. Update larp to get it.
+这个 larp 版本没有 controls.example.ini，可能还不会读 controls.ini。更新 larp 就能支持。
+
+Backing up your saves…
+正在备份存档…
+
+The backup failed:
+备份失败：
+
+No saves to back up yet.
+还没有可备份的存档。
+
+Saves backed up to {0}.
+存档已备份到 {0}。
+
+Before each larp update, Ignition zips a copy of data\ (the game's saves and settings) into backups\. It keeps the newest 10.
+每次更新 larp 之前，Ignition 会把 data\（游戏的存档和设置）打包一份放进 backups\，保留最新的 10 份。
+
+No backups yet.
+还没有备份。
+
+Newest: {0}
+最新：{0}
+
+The translated shaders and compiled pipelines in cache\: {0}. Clearing it can help after a larp update or with broken graphics. The first loads are slow again while larp rebuilds it.
+cache\ 里翻译好的着色器和编译好的管线：{0}。清空它有时能解决 larp 更新后或画面异常的问题，但之后头几次加载又会变慢，因为 larp 要重建。
+
+Close the game with its own close button or Stop instead of Task Manager, so it keeps what it compiled for the next start.
+请用游戏自己的关闭按钮或“停止”来关，别用任务管理器，这样它才能保留编译结果供下次启动使用。
+
+Clear the shader cache?
+要清空着色器缓存吗？
+
+Clear cache
+清空缓存
+
+Couldn't clear the cache:
+无法清空缓存：
+
+The shader cache is cleared.
+着色器缓存已清空。
+
+Bug report copied. Paste it into larp's Fluxer channel or a GitHub issue, and attach logs\play.log for the whole log.
+错误报告已复制。粘贴到 larp 的 Fluxer 频道或 GitHub issue，并附上 logs\play.log 作为完整日志。
+
+Couldn't copy:
+无法复制：
+
+Made Ignition on the desktop.
+已在桌面创建 Ignition 快捷方式。
+
+Couldn't make the shortcut:
+无法创建快捷方式：
+
+Desktop shortcut
+桌面快捷方式
+
+larp is installed. Put a shortcut to Ignition on the desktop?
+larp 装好了。要在桌面放一个 Ignition 的快捷方式吗？
+
+No
+不用
+
+Add shortcut
+添加快捷方式
+
+Ready.
+就绪。
+
+Checking GitHub…
+正在检查 GitHub…
+
+Couldn't reach GitHub.
+连不上 GitHub。
+
+Skip this version
+跳过这个版本
+
+Not now
+现在不要
+
+Update and restart
+更新并重启
+
+Download and update
+下载并更新
+
+Downloading {0}…
+正在下载 {0}…
+
+The download failed; nothing was changed.
+下载失败，什么都没改。
+
+Download failed
+下载失败
+
+The download isn't a larp package, so Ignition didn't change anything.
+下载到的不是 larp 安装包，所以 Ignition 什么都没改。
+
+The launcher update failed, and nothing changed.
+启动器更新失败，什么都没改。
+
+Close the launcher?
+要关闭启动器吗？
+
+The game is still running, and closing the launcher stops it. You lose any progress since your last save.
+游戏还在运行，关闭启动器会把它停掉。上次保存之后的进度会丢失。
+
+Stop and close
+停止并关闭
+
+Remake desktop shortcut
+重建桌面快捷方式
+
+Create desktop shortcut
+创建桌面快捷方式
+
+\n\nA file in bin\ may be open in another program.
+\n\nbin\ 里可能有文件正被其他程序占用。
+
+Classic
+经典
+
+Logo to corner
+标志移到角落
+
+Scene fade-up
+场景渐显
+
+Sidebar wipe
+侧栏扫过
+
+Loading line
+加载线
+
+Quiet
+静默
+
+Logo + scene
+标志 + 场景
+
+Ignition ran into a problem and has to close. logs\launcher-crash.log says what happened.
+Ignition 遇到问题必须关闭。logs\launcher-crash.log 里记录了发生了什么。
+
+PLAY
+开始游戏
+
+unknown
+未知
+
+Yours: {0}\nIn the zip: {1}
+你的：{0}\n压缩包里：{1}
+
+Ignition keeps your saves, settings, options and game folder, then moves the zip to the Recycle Bin.
+Ignition 会保留你的存档、设置、选项和游戏文件夹，然后把压缩包移到回收站。
+
+Same build
+同一个版本
+
+Install anyway
+仍然安装
+
+{0} holds the build you already have.
+{0} 里的就是你已有的那个版本。
+
+Older build
+较旧的版本
+
+Install older build
+安装较旧的版本
+
+{0} holds an older build than yours.
+{0} 里的版本比你的更旧。
+
+Update found
+发现更新
+
+Update
+更新
+
+{0} holds a new build of larp.
+{0} 里有 larp 的新版本。
+
+Ignition couldn't back up your saves, so it didn't start the update.
+Ignition 无法备份你的存档，所以没有开始更新。
+
+Nothing was changed.
+什么都没改。
+
+A file in bin\ may be open in another program.
+bin\ 里可能有文件正被其他程序占用。
+
+AMD (test)
+AMD（测试版）
+
+Auto picks the build for your graphics card, which is {0}.
+自动会为你的显卡选择版本，也就是 {0}。
+
+Updates use the {0} build instead of the one Auto would pick ({1}).
+更新改用 {0} 版本，而不是自动会选的那个（{1}）。
+
+Updates use the {0} build.
+更新使用 {0} 版本。
+
+You have the {0} build installed. Check now offers the other one.
+你装的是 {0} 版本。点“立即检查”可以换成另一个。
+
+Ignition {0} is out
+Ignition {0} 已发布
+
+You have {0}. Ignition downloads the new launcher from GitHub{1}, replaces this one with it and starts it. Your settings stay as they are.
+你现在是 {0}。Ignition 会从 GitHub{1} 下载新的启动器，用它替换当前这个并启动。你的设置保持不变。
+
+What's new:
+更新内容：
+
+larp {0} is out
+larp {0} 已发布
+
+Yours: {0}\nNew: {1}, released {2}
+你的：{0}\n新版：{1}，发布于 {2}
+
+This is larp's AMD build (chosen in Settings), which larp publishes as a test version.
+这是 larp 的 AMD 版本（在设置里选的），larp 把它作为测试版发布。
+
+Your PC has an AMD graphics card, so this is larp's AMD build, which larp publishes as a test version.
+你的电脑是 AMD 显卡，所以这是 larp 的 AMD 版本，larp 把它作为测试版发布。
+
+Ignition downloads {0}{1} from larp's releases and installs it. It backs up your saves first and keeps your settings, options and game folder.
+Ignition 从 larp 的发布页面下载 {0}{1} 并安装。它会先备份你的存档，并保留你的设置、options 和游戏文件夹。
+
+the build of {0}
+{0} 的版本
+
+DESIGN
+外观设计
+
+A whole look: its own colors, shapes and font. Ignition starts again in it. Neon: violet and pink. Terminal: green on black, square corners. Daylight: light and plain.
+一整套外观：有自己的配色、形状和字体，Ignition 会重启后应用。Neon：紫与粉。Terminal：黑底绿字、直角。Daylight：浅色、朴素。
+
+Ignition uses the new design the next time it starts.
+Ignition 下次启动时会使用新设计。
+
+Now
+现在
+
+LIBRARY
+库
+
+LAST PLAYED
+上次游玩
+
+Continue playing
+继续游戏
+
+FILES
+文件
+
+Status
+状态
+
+LAST RUN
+上次运行
+
+Showcase, Dashboard and Library also arrange the window their own way: Showcase has a top bar and a play card, Dashboard frames the picture beside a status column, Library is light, with an icon rail and posters.
+Showcase、Dashboard 和 Library 还会各自安排窗口布局：Showcase 有顶栏和开始卡片，Dashboard 把画面框起来放在状态栏旁，Library 是浅色的，有图标栏和海报。
+
+QUICK ACCESS
+快速访问
+
+Saves
+存档
+
+Installed
+已安装
+
+Ready to play
+可以开始
+
+Launch options
+启动选项
+
+Never
+从未
+
+Update available
+有可用更新
+
+Your shortcuts
+你的快捷方式
+
+The game's output from the last run
+上次运行的游戏输出
+
+Open it in Explorer
+在资源管理器中打开
+
+Check now
+立即检查
+
+LAUNCHER
+启动器
+
+Yesterday, {0}
+昨天 {0}
+
+Up to date
+已是最新
+
+{0} arranges the window its own way: these layouts are for Ignition, Neon, Terminal and Daylight.
+{0} 会自己安排窗口布局：这些布局适用于 Ignition、Neon、Terminal 和 Daylight。
+
+Open the game's data folder
+打开游戏的数据文件夹
+
+Updates
+更新
+
+No game folder
+没有游戏文件夹
+
+NEW
+新
+
+Today, {0}
+今天 {0}
+
+Playing now
+正在游玩
+
+COLORS
+配色
+
+How the window is laid out, with its own fonts and corners. Classic has the sidebar, the picture and labels in capitals. Showcase has a top bar and a play card. Dashboard frames the picture beside a status column. Library has an icon rail, a banner and posters.
+窗口的布局方式，各配自己的字体和圆角。Classic 有侧边栏、画面和大写标签。Showcase 有顶栏和开始卡片。Dashboard 把画面框起来放在状态栏旁。Library 有图标栏、横幅和海报。
+
+Any colors work with any design. Ignition restarts to use them.
+任何配色都能配任何设计，Ignition 会重启后应用。
+
+{0} lays out the window its own way. These layouts are for the Classic design.
+{0} 会自己安排窗口布局。这些布局适用于 Classic 设计。
+
+GTA VI: not played yet
+GTA VI：还没玩过
+
+GTA VI: {0} played
+GTA VI：已玩 {0}
+
+Playing GTA VI
+正在玩 GTA VI
+
+Xbox Series {0}, {1} fps
+Xbox Series {0}，{1} 帧
+
+In the settings
+在设置里
+
+Reading the game's log
+正在读游戏日志
+
+Looking up a crash
+正在查崩溃原因
+
+Just played for {0}
+刚玩了 {0}
+
+Changing the controls
+正在修改控制
+
+Installing an update
+正在安装更新
+
+Your Discord profile shows what you're doing (playing, or where you are in the launcher) and your GTA VI play time. Ignition only talks to the Discord app on this PC.
+你的 Discord 资料会显示你在做什么（玩游戏，或者在启动器的哪一页）以及 GTA VI 的游戏时长。Ignition 只和这台电脑上的 Discord 客户端通信。
+
+Graphics
+画面
+
+GRAPHICS CARD
+显卡
+
+UPSCALING AND FRAME GENERATION
+超分辨率与帧生成
+
+The upscaler (DLSS or FSR), its mode and sharpening, frame generation and Reflex are set in the game: press F10 while it runs. A change there takes effect at once and is kept.
+超分（DLSS 或 FSR）、它的模式与锐化、帧生成和 Reflex 都要在游戏里设置：运行时按 F10。在那里改会立即生效并被保存。
+
+RESOLUTION
+分辨率
+
+UPSCALER
+超分方式
+
+UPSCALER MODE
+超分模式
+
+SHARPENING
+锐化
+
+FRAME GENERATION
+帧生成
+
+NVIDIA REFLEX
+NVIDIA Reflex
+
+TEXTURE DETAIL
+纹理细节
+
+SUN SHADOWS
+太阳阴影
+
+LIGHT SHADOWS
+灯光阴影
+
+RAY TRACING
+光线追踪
+
+REFLECTIONS
+反射
+
+GLOBAL ILLUMINATION
+全局光照
+
+LIGHTING
+光照
+
+FOG AND LIGHT SHAFTS
+雾与光束
+
+WATER
+水
+
+PARTICLES
+粒子
+
+Off
+关
+
+On
+开
+
+Boost
+加速
+
+Quality
+质量
+
+Balanced
+平衡
+
+Ultra perf.
+极致性能
+
+Full
+完整
+
+1 level down
+低一档
+
+2 levels down
+低两档
+
+Low
+低
+
+Medium
+中
+
+High
+高
+
+Ultra
+极高
+
+Default
+默认
+
+Saved.
+已保存。
+
+Saved. The game uses it the next time it starts.
+已保存。游戏下次启动时生效。
+
+Ignition writes these into larp's settings file. larp creates that file the first time the game runs, so start the game once, then set them here.
+Ignition 会把这些写进 larp 的设置文件。那个文件是游戏第一次运行时由 larp 创建的，所以先启动一次游戏，再回来这里设置。
+
+Read when the game starts; the F10 menu in the game changes them too. Default leaves the game's own.
+游戏启动时读取；游戏里的 F10 菜单也能改。选“默认”就保持游戏自己的值。
+
+The game's own quality settings. larp passes them on but hasn't tested what each one changes: some may change little or nothing.
+游戏自带的质量设置。larp 会把它们传下去，但没有逐一测过各自改了会怎样：有些可能改动很小甚至没有。
+
+GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.
+你这 IP 的 GitHub 查询次数暂时用完了。同一个 VPN 或网络下的人是共享额度的。
+
+Try again after {0}.
+请在 {0} 之后重试。
+
+GTA VI: building shaders
+GTA VI：正在编译着色器
+
+Preset
+预设
+
+Custom
+自定义
+
+Unlimited
+不限
+
+The game is made for 30 and 60 fps. Above 60, it may run too fast in places.
+游戏是为 30 和 60 帧设计的。超过 60 帧，有些地方可能会跑得过快。
+
+Saved. Ignition uses it the next time it starts.
+已保存。Ignition 下次启动时生效。
+
+Restart now
+立即重启
+
+Restart GTA VI to see this
+重启 GTA VI 才能看到效果
+
+Ignition has to restart to use this. Your choice is saved, so you can restart later.
+这项需要重启 Ignition 才能生效。你的选择已保存，也可以稍后再重启。
+
+GTA VI reads these settings when it starts. Ignition saved your change, and the game uses it the next time you start it.
+GTA VI 在启动时读取这些设置。Ignition 已保存你的改动，下次启动游戏时生效。
+
+Restart Ignition?
+要重启 Ignition 吗？
+
+{0} cache files are in use, so Ignition left them. Close whatever is using them and clear again.
+有 {0} 个缓存文件正在被占用，Ignition 没有动它们。关掉占用它们的程序后重新清空。
+
+Puts Ignition on the desktop. The Grand Theft Auto VI shortcut, which starts the game right away, is in the ⋯ menu next to Play.
+把 Ignition 放到桌面。能直接启动游戏的 Grand Theft Auto VI 快捷方式在“开始游戏”旁边的 ⋯ 菜单里。
+
+Ignition put a Grand Theft Auto VI shortcut on the desktop. It starts the game through Ignition.
+Ignition 已在桌面放了一个 Grand Theft Auto VI 快捷方式，它会通过 Ignition 启动游戏。
+
+DESKTOP SHORTCUT
+桌面快捷方式
+
+CREATE LAUNCHER SHORTCUT
+创建启动器快捷方式
+
+Stop GTA VI
+停止 GTA VI
+
+Open Ignition
+打开 Ignition
+
+Ignition: GTA VI is running
+Ignition：GTA VI 正在运行
+
+installed
+已安装
+
+The download has nothing that matches {0}.
+下载的内容里没有和 {0} 匹配的东西。
+
+Stop the game first. Mods can only change while it isn't running.
+请先停止游戏。游戏运行时无法改动 mod。
+
+Downloading… {0}%
+正在下载… {0}%
+
+Installing…
+正在安装…
+
+Ignition removes its files and puts back any file it replaced.
+Ignition 会删除它放进去的文件，并还原它替换掉的任何文件。
+
+Mods
+MOD
+
+by {0}
+作者 {0}
+
+No mods yet
+还没有 mod
+
+Couldn't load the mods
+无法加载 mod 列表
+
+Couldn't install:
+无法安装：
+
+BROWSE MODS
+浏览 MOD
+
+Downloading…
+正在下载…
+
+Uninstall {0}?
+要卸载 {0} 吗？
+
+Browsing mods
+正在浏览 mod
+
+Mods are added to the list as they are checked. Look again later.
+mod 是逐个检查后加进列表的，过会儿再来看看。
+
+{0} is installed. The game uses it the next time it starts.
+{0} 已安装。游戏下次启动时生效。
+
+Loading mods…
+正在加载 mod…
+
+Uninstall
+卸载
+
+Install
+安装
+
+Choose the game folder first, because this mod installs into it.
+请先选择游戏文件夹，因为要把这个 mod 装进去。
+
+{0} is uninstalled.
+{0} 已卸载。
+
+Installed: v{0}. An update is there.
+已安装：v{0}，有更新可用。
+
+Mod page
+mod 页面
+
+VISE is installed. Mods load the next time the game starts.
+VISE 已安装。mod 会在下次启动游戏时加载。
+
+v{0} is out
+v{0} 已发布
+
+Install VISE
+安装 VISE
+
+Mods are off. The game starts without VISE and every mod.
+MOD 已关闭。游戏启动时不加载 VISE 和任何 mod。
+
+Update VISE
+更新 VISE
+
+VISE, the mod loader, isn't installed yet, and mods need it.
+mod 加载器 VISE 还没安装，而 mod 需要它。
+
+Downloading VISE… {0}%
+正在下载 VISE… {0}%
+
+All mods
+全部 mod
+
+F4 or Insert opens its menu in the game.
+游戏里按 F4 或 Insert 打开它的菜单。
+
+All
+全部
+
+Ignition found no VISE release with a Windows bundle.
+Ignition 没有找到带 Windows 包的 VISE 发布。
+
+Mods are on. They load the next time the game starts.
+MOD 已开启，会在下次启动游戏时加载。
+
+No mods yet. Mods show up in the list once they've been checked. Check again later.
+还没有 mod。mod 检查完才会出现在列表里，过会儿再来看。
+
+Mods on (VISE)
+开启 MOD（VISE）
+
+No mods match.
+没有匹配的 mod。
+
+An update is there
+有更新
+
+Load order
+加载顺序
+
+Mods higher up load first. A mod that's off stays installed but doesn't load.
+排在上面的先加载。关掉的 mod 仍然装着，但不会加载。
+
+{0} is off. It stays installed but doesn't load.
+{0} 已关闭。它仍然装着，但不会加载。
+
+This mod has no download right now. Try again later.
+这个 mod 现在没有可下载的文件，请稍后再试。
+
+Turn off
+关闭
+
+No mods installed yet. Install one from All, then set its place here.
+还没装任何 mod。先从“全部”里装一个，再来这里调它的位置。
+
+Installed, turned off
+已安装，已关闭
+
+Turn on
+开启
+
+{0} is on. The game uses it the next time it starts.
+{0} 已开启。游戏下次启动时生效。
+
+Clear the search to change the order.
+清空搜索才能调整顺序。
+
+Original:
+原版：
+
+Installed, off while VISE is off
+已安装，VISE 关闭期间不加载
+
+VISE is off, so every mod is off. Turn VISE on to use them.
+VISE 已关闭，所以所有 mod 都不加载。要用它们请打开 VISE。
+
+Install larp
+安装 larp
+
+Download larp
+下载 larp
+
+Choose zip…
+选择压缩包…
+
+Close
+关闭
+
+Ignition is the launcher only; larp itself comes from its own release.
+Ignition 只是启动器，larp 本体来自它自己的发布页。
+
+Download it from larp's GitHub releases (the build for your {0} graphics card), or put a larp zip in this folder, next to {1}, and it is installed as soon as it appears. Or choose the zip where it is.
+从 larp 的 GitHub 发布页下载（选适配你 {0} 显卡的版本），或者把 larp 压缩包放到这个文件夹里、和 {1} 放在一起，它一出现就会自动安装。也可以在压缩包所在位置直接选它。
+
+Waiting for larp.zip…
+正在等待 larp.zip…
+
+Waiting for {0} to finish copying…
+正在等待 {0} 复制完成…
+
+Install here?
+装在这里吗？
+
+larp's files (bin\, scripts\, assets\, data\ and more) will go into this folder, which already has other things in it:
+larp 的文件（bin\、scripts\、assets\、data\ 等）会放进这个文件夹，而里面已经有别的东西：
+
+A folder of its own keeps them together: move {0} and the zip into an empty folder and start it from there.
+单用一个文件夹能把它们放在一起：把 {0} 和压缩包移到一个空文件夹，从那里启动。
+
+A folder of its own keeps them together.
+单用一个文件夹能把它们放在一起。
+
+Install here
+装在这里
+
+larp package
+larp 安装包
+
+Couldn't read that zip:
+无法读取那个压缩包：
+
+{0} isn't a larp package (it has no bin\larp.exe).
+{0} 不是 larp 安装包（里面没有 bin\larp.exe）。
+
+{0} only updates an installed larp. Choose the FULL zip.
+{0} 只能更新已安装的 larp。请选择完整包。
+
+Looking up larp's releases…
+正在查询 larp 的发布版本…
+
+larp's GitHub page has no Windows {0} build to download.
+larp 的 GitHub 页面上没有可下载的 Windows {0} 版本。
+
+The download failed:
+下载失败：
+
+The download isn't a larp package.
+下载到的不是 larp 安装包。
+
+Installing larp{0} from {1} into:
+正在把 larp{0} 从 {1} 安装到：
+
+Starting…
+正在启动…
+
+The install failed; nothing was left behind.
+安装失败，没有留下任何残留。
+
+Installed.
+已安装。
+
+Unpacking the update…
+正在解包更新…
+
+Replacing files…
+正在替换文件…
+
+Putting the old files back…
+正在还原旧文件…
+
+1 mod
+1 个 mod
+
+{0} mods
+{0} 个 mod
+
+View
+视图
+
+Grid
+网格
+
+List
+列表
+
+Small cards
+小卡片
+
+Medium cards
+中卡片
+
+Large cards
+大卡片
+
+Plays in your browser
+在浏览器中播放
+
+Video
+视频
+
+The mod list isn't online yet. Check again later.
+mod 列表还没上线，请稍后再看。
+
+VISE is updated to v{0}.
+VISE 已更新到 v{0}。
+
+Ignition is installing a mod or VISE. Play when it's done.
+Ignition 正在安装 mod 或 VISE，装完再开始游戏。
+
+NVIDIA: the driver's shader heap is too small. Make it bigger with NVIDIA Profile Inspector (download it with the link below):\n1. Unzip it and start nvidiaProfileInspector.exe.\n2. Top left, click New and name the profile cnf.\n3. Right of the search box, click the sort icon (three lines) and tick all the boxes.\n4. Search the settings for 0x001abc0f and change 0x00000000 to 0x40000000.\n5. Click Apply changes.\n6. In the top bar, click Add application (the green button), browse to the game and choose game_scarlett_master.exe, then OK.\n7. Click Add application again and choose bin\larp.exe in your larp folder, then OK.\n8. Top right, click Apply changes.\nAMD or little video memory: play as Series S, set the stream budget to 2500 MB, and clear the shader cache once.
+NVIDIA：驱动的着色器堆太小。用 NVIDIA Profile Inspector 调大（用下面的链接下载）：\n1. 解压并启动 nvidiaProfileInspector.exe。\n2. 左上角点 New，把配置命名为 cnf。\n3. 搜索框右边点排序图标（三条线），把所有复选框都勾上。\n4. 在设置里搜 0x001abc0f，把 0x00000000 改成 0x40000000。\n5. 点 Apply changes。\n6. 顶栏点 Add application（绿色按钮），浏览到游戏目录选 game_scarlett_master.exe，然后 OK。\n7. 再点一次 Add application，选你 larp 文件夹里的 bin\larp.exe，然后 OK。\n8. 右上角点 Apply changes。\nAMD 或显存较少：以 Series S 运行，把 stream budget 设为 2500 MB，并清一次着色器缓存。
+
+Download NVIDIA Profile Inspector
+下载 NVIDIA Profile Inspector
+
+This picks which buttons the game shows, and the game checks it when it starts. Auto only shows keys when no controller is connected, so a pad left plugged in, Steam Input, DS4Windows or vJoy all make it show controller buttons. To always see your keys, pick Keyboard here or Keyboard & mouse above.
+这决定游戏显示哪种按键，游戏启动时会检查它。自动只在没接手柄时显示键盘；所以插着的手柄、Steam Input、DS4Windows 或 vJoy 都会让它显示手柄按钮。想一直看到键盘按键，在这里选“键盘”，或上面选“键盘和鼠标”。
+
+Looking at saves
+正在查看存档
+
+Smoother shader loading
+更平滑的着色器加载
+
+{0} mods you use have updates. Open Mods to get them.
+你用的 {0} 个 mod 有更新，打开“MOD”页去获取。
+
+Mod list checked.
+mod 列表已检查。
+
+Nothing to back up yet.
+还没有可备份的内容。
+
+Back up now
+立即备份
+
+A frame waits a moment for a shader that's still compiling instead of skipping it. You get fewer long freezes and a few short hitches instead.
+某一帧会等一会儿还在编译的着色器，而不是直接跳过它。这样长时间的卡死会变少，换来几下短暂的顿挫。
+
+Backed up to {0}
+已备份到 {0}
+
+1 save
+1 个存档
+
+Refresh
+刷新
+
+Shaders prepared.
+着色器已准备好。
+
+Looking for saves…
+正在查找存档…
+
+Start the game and save once first, because this mod goes next to your saves.
+请先启动游戏并保存一次，因为这个 mod 要放在你的存档旁边。
+
+Preparing shaders ended with code {0}. The Log tab has the details.
+准备着色器以代码 {0} 结束，详情见日志页。
+
+Preparing shaders. larp closes on its own when they're done.
+正在准备着色器。完成后 larp 会自行关闭。
+
+Saves: your saves, with their pictures
+存档：你的存档，带缩略图
+
+PREPARE SHADERS
+准备着色器
+
+{0} saves
+{0} 个存档
+
+A mod you use has an update. Open Mods to get it.
+你用的一个 mod 有更新，打开“MOD”页去获取。
+
+No saves yet. They show here once the game has saved.
+还没有存档。游戏保存过一次后就会显示在这里。
+
+The larp folder is on a hard disk instead of an SSD, so loading shaders from it stutters a lot more. Move the larp folder (with cache and data) to an SSD.
+larp 文件夹在机械硬盘上而不是 SSD，从那里加载着色器会卡得多。请把 larp 文件夹（连同 cache 和 data）移到 SSD。
+
+Preparing shaders
+正在准备着色器
+
+Save files
+存档文件
+
+Compiles the shaders the cache already knows before you play, so they don't freeze the game the first time they're needed. larp ends by itself when it's done; do it after a driver or larp update.
+在你开始玩之前，先把缓存里已知的着色器编译好，这样第一次用到它们时游戏不会卡住。完成后 larp 会自行结束；显卡驱动或 larp 更新之后做一次。
+
+Open folder
+打开文件夹
+
+Couldn't back up:
+无法备份：
+
+STUTTERING
+画面卡顿
+
+Press the keys…
+请按键…
+
+Press it in the game to close the game the same way Stop does. larp then keeps the shaders it compiled, so the next start is quicker. Click the button, then press the keys. Backspace turns it off. You lose any progress since your last save.
+在游戏里按它，就能像“停止”那样关闭游戏。larp 会保留编译好的着色器，下次启动更快。先点按钮，再按键。退格键可以取消。上次保存之后的进度会丢失。
+
+QUIT HOTKEY
+退出热键
+
+Note: the larp Ignition installs ({0}) is a community version of larp made by its own authors. It isn't the original larp, and Ignition didn't make it.
+注意：Ignition 安装的 larp（{0}）是由其作者制作的社区版本，不是原版 larp，也不是 Ignition 做的。
+
+Updates come from {0}, a community version of larp. To run another build of larp (a fork), type its GitHub repository as owner/name and press Use; Check now then offers its newest release, installed in place of yours (your saves are backed up first).
+更新来自 {0}，这是 larp 的一个社区版本。要跑另一个 larp 版本（一个 fork），把它的 GitHub 仓库按 owner/name 填进去再点“使用”；之后“立即检查”会提供它最新的发布，装上去替换你现在的（会先备份存档）。
+
+Updates come from {0}, not the default. Its zips must hold bin\larp.exe like larp's. Default goes back to {1}.
+更新来自 {0}，不是默认的那个。它的压缩包里必须和 larp 一样带 bin\larp.exe。点“默认”可以回到 {1}。
+
+Download larp below installs a community version ({0}), not the official build.
+下面“下载 larp”装的是社区版本（{0}），不是官方版本。
+
+Yes, install
+是，安装
+
+Yes, update
+是，更新
+
+This is not an official build of larp. It is a community version ({0}), made by its own authors.
+这不是 larp 的官方版本，而是社区版本（{0}），由其作者制作。
+
+Open the Fluxer server
+打开 Fluxer 服务器
+
+Are you sure?
+确定吗？
+
+I recommend getting the official build of larp from larp's Fluxer server: {0}
+我建议从 larp 的 Fluxer 服务器获取官方版本：{0}
+
+The download isn't darner.exe, so Ignition didn't change anything.
+下载到的不是 darner.exe，所以 Ignition 什么都没改。
+
+Download Darner?
+要下载 Darner 吗？
+
+Darner is another translation layer, made by its own authors. Ignition downloads darner.exe{0} from Darner's GitHub releases ({1}) into the darner folder here.
+Darner 是另一个翻译层，由它自己的作者制作。Ignition 会把 darner.exe{0} 从 Darner 的 GitHub 发布页（{1}）下载到这里的 darner 文件夹。
+
+Darner keeps its settings, saves and shader cache in its own folder ({0}). It needs an NVIDIA RTX graphics card, 32 GB of RAM and an SSD. Its first start prepares every shader before the game, which takes a while.
+Darner 把设置、存档和着色器缓存放在自己的文件夹里（{0}）。它需要 NVIDIA RTX 显卡、32 GB 内存和 SSD。首次启动会在游戏之前准备好所有着色器，要花不少时间。
+
+Download Darner
+下载 Darner
+
+For Darner, this is F1's FRAME RATE CAP. If you change one, the other changes with it.
+对 Darner 来说，这就是 F1 里的 FRAME RATE CAP。改其中一个，另一个会跟着变。
+
+Check GitHub for new versions of Darner and Ignition at start
+启动时到 GitHub 检查 Darner 和 Ignition 的新版本
+
+Ignition checks the release pages of Darner and Ignition on GitHub. It asks you before it installs anything.
+Ignition 会去 GitHub 上 Darner 和 Ignition 的发布页查看，安装任何东西之前都会先问你。
+
+Ignition {0}. Ignition finds new versions of Darner and Ignition on GitHub (see Updates above).
+Ignition {0}。Ignition 会在 GitHub 上查找 Darner 和 Ignition 的新版本（见上面的“更新”）。
+
+Ignition is installing an update. Play when it's done.
+Ignition 正在安装更新，装完再开始游戏。
+
+Darner is starting the game again. Stop it once it's running.
+Darner 正在重新启动游戏，跑起来后请停掉它。
+
+You lose any progress since your last save. Ignition closes the game like its window's close button does, so Darner keeps the pipelines it compiled and the next start is quicker.
+上次保存之后的进度会丢失。Ignition 会像点窗口关闭按钮那样关掉游戏，所以 Darner 能保留编译好的管线，下次启动更快。
+
+Closing the game. Darner is saving its compiled pipelines…
+正在关闭游戏。Darner 在保存编译好的管线…
+
+Darner is starting the game again…
+Darner 正在重新启动游戏…
+
+Running.
+运行中。
+
+Running. The first start of each Darner version prepares every shader in a separate window before the game opens. That takes a while.
+运行中。每个 Darner 版本首次启动都会先在单独的窗口里准备好所有着色器，然后才打开游戏，要花不少时间。
+
+Before each Darner update, Ignition zips a copy of Darner's data folder (the game's saves and settings) into backups\. It keeps the newest 10.
+每次更新 Darner 之前，Ignition 会把 Darner 的 data 文件夹（游戏的存档和设置）打包一份放进 backups\，保留最新的 10 份。
+
+Darner's translated shaders and compiled pipelines, in {0}: {1}. Clearing them can fix broken graphics. The next start makes them again before the game opens, which takes a while.
+Darner 翻译好的着色器和编译好的管线，在 {0}：{1}。清空有时能修好画面异常，但下次启动会在打开游戏前重建，要花不少时间。
+
+Ignition deleted Darner's translated shaders and compiled pipelines. Its next start makes them again before the game opens, which takes a while. Ignition didn't touch your saves or Darner's settings.
+Ignition 已删除 Darner 翻译好的着色器和编译好的管线。下次启动它会在打开游戏前重建，要花不少时间。Ignition 没有动你的存档和 Darner 的设置。
+
+Clearing the shader cache…
+正在清空着色器缓存…
+
+Bug report copied. Paste it into Darner's Discord server or an issue, and attach the zip that ZIP LOGS (Settings > Game) makes.
+错误报告已复制。粘贴到 Darner 的 Discord 服务器或 issue，并附上“打包日志”（设置 > 游戏）生成的压缩包。
+
+Darner is installed. Put a shortcut to Ignition on the desktop?
+Darner 装好了。要在桌面放一个 Ignition 的快捷方式吗？
+
+TRANSLATION LAYER
+翻译层
+
+Ignition starts with {0} the next time it opens.
+Ignition 下次打开时会使用 {0}。
+
+The game starts with {0}, from Darner's GitHub releases ({1}). Darner keeps its settings, saves and shader cache in its own folder ({2}) instead of this one. If you pick larp, Ignition restarts with larp.
+游戏会用 {0} 启动，来自 Darner 的 GitHub 发布页（{1}）。Darner 把设置、存档和着色器缓存放在它自己的文件夹（{2}）而不是这里。如果选 larp，Ignition 会以 larp 重启。
+
+The game starts with larp. Darner is another translation layer, made by different authors. If you pick it, Ignition downloads darner.exe from Darner's GitHub releases ({0}) if it isn't here yet, then restarts with it. Your larp stays as it is.
+游戏用 larp 启动。Darner 是另一个翻译层，由不同的作者制作。如果选它，Ignition 会在它还不存在时从 Darner 的 GitHub 发布页（{0}）下载 darner.exe，然后以它重启。你的 larp 保持不动。
+
+Stop the game first, then pick the translation layer.
+请先停止游戏，再选择翻译层。
+
+Ignition is installing an update. Pick the translation layer when it's done.
+Ignition 正在安装更新，装完再选翻译层。
+
+Download larp?
+要下载 larp 吗？
+
+larp isn't in this folder yet. Ignition downloads it from larp's releases, installs it here and restarts with it. Darner stays as it is.
+larp 还不在这个文件夹里。Ignition 会从 larp 的发布页面下载它，安装到这里并用它重启。Darner 保持不变。
+
+Ignition stays with {0}.
+Ignition 继续使用 {0}。
+
+Stop the game first, because Ignition can't replace darner.exe while it runs.
+请先停止游戏，因为 darner.exe 在运行时 Ignition 无法替换它。
+
+Looking up Darner's releases on GitHub…
+正在 GitHub 上查找 Darner 的发布…
+
+Darner's GitHub page has no darner.exe to download.
+Darner 的 GitHub 页面上没有可下载的 darner.exe。
+
+Darner wasn't installed, and nothing changed.
+Darner 没有安装，什么都没改。
+
+Darner wasn't installed
+Darner 没有安装
+
+darner.exe may be open in another program.
+darner.exe 可能正被其他程序占用。
+
+Installed {0}.
+已安装 {0}。
+
+Darner {0} is out
+Darner {0} 已发布
+
+Ignition downloads darner.exe{0} from Darner's GitHub releases ({1}) and replaces yours with it. It backs up your saves first and keeps Darner's settings and your game folder. The first start of a new Darner prepares every shader before the game opens, which takes a while.
+Ignition 会从 Darner 的 GitHub 发布页（{1}）下载 darner.exe{0} 并替换你现有的。它会先备份存档，保留 Darner 的设置和你的游戏文件夹。新的 Darner 首次启动会在打开游戏前准备好所有着色器，要花不少时间。
+
+DARNER
+Darner
+
+OPEN DARNER'S FOLDER
+打开 Darner 的文件夹
+
+ZIP LOGS
+打包日志
+
+Zipping Darner's logs…
+正在打包 Darner 的日志…
+
+Ignition zipped Darner's logs. File Explorer shows the zip so you can attach it to a bug report.
+Ignition 已打包 Darner 的日志，资源管理器会显示这个压缩包，方便你附到错误报告里。
+
+Darner's own settings (resolution, DLSS, frame generation, ray tracing, controls and more) are in its F1 menu in the game. Zip logs packs Darner's newest logs for a bug report.
+Darner 自己的设置（分辨率、DLSS、帧生成、光线追踪、控制等）在游戏里的 F1 菜单。打包日志会把 Darner 最新的日志打包好供错误报告使用。
+
+GET DLSS FILES
+获取 DLSS 文件
+
+Get NVIDIA's DLSS files?
+要获取 NVIDIA 的 DLSS 文件吗？
+
+Darner downloads NVIDIA's DLSS and frame generation files (about 70 MB) from NVIDIA's own GitHub page (github.com/NVIDIA-RTX/Streamline). NVIDIA owns and licenses them. They aren't part of Darner or Ignition.
+Darner 会从 NVIDIA 自己的 GitHub 页面（github.com/NVIDIA-RTX/Streamline）下载 NVIDIA 的 DLSS 和帧生成文件（约 70 MB）。它们归 NVIDIA 所有并授权使用，不属于 Darner 或 Ignition。
+
+Download
+下载
+
+Getting NVIDIA's DLSS files…
+正在获取 NVIDIA 的 DLSS 文件…
+
+NVIDIA's DLSS files are in. Turn DLSS on in F1 in the game.
+NVIDIA 的 DLSS 文件已就位，在游戏里按 F1 打开 DLSS。
+
+GET FSR FILES
+获取 FSR 文件
+
+Get AMD's FSR 3 files?
+要获取 AMD 的 FSR 3 文件吗？
+
+Darner downloads AMD's FSR 3 frame generation files (about 85 MB) from AMD's own GitHub page (github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK). AMD owns and licenses them. They aren't part of Darner or Ignition.
+Darner 会从 AMD 自己的 GitHub 页面（github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK）下载 AMD 的 FSR 3 帧生成文件（约 85 MB）。它们归 AMD 所有并授权使用，不属于 Darner 或 Ignition。
+
+Getting AMD's FSR 3 files…
+正在获取 AMD 的 FSR 3 文件…
+
+AMD's FSR 3 files are in. Pick FSR 3 frame generation in F1 in the game.
+AMD 的 FSR 3 文件已就位，在游戏里按 F1 选择 FSR 3 帧生成。
+
+When Ignition starts Darner, Darner doesn't stop to ask about these downloads, so the game runs without them until you get them here. Turning DLSS on in F1 also downloads NVIDIA's files at the next start.
+Ignition 启动 Darner 时，Darner 不会停下来问这些下载，所以在你自己获取之前，游戏是不带它们运行的。在 F1 里打开 DLSS 也会在下次启动时下载 NVIDIA 的文件。
+
+Stop the game first, because Darner's files are in use while it runs.
+请先停止游戏，因为 Darner 运行时它的文件正被占用。
+
+Darner couldn't be started. See the Log tab.
+Darner 无法启动，请看日志页。
+
+darner.exe {0} ended with code {1}. The Log tab has what it said.
+darner.exe {0} 以代码 {1} 结束，它说的话都在日志页。
+
+Type the code the game ended with (the Play page and the Log tab show it as "exit …"), or the +0x… number from {0}.
+输入游戏结束时的代码（播放页和日志页会显示为 “exit …”），或者 {0} 里的 +0x… 数字。
+
+Problems people often meet with Darner, and what helps.
+大家用 Darner 常遇到的问题，以及解决办法。
+
+Ask in Darner's Discord server
+到 Darner 的 Discord 服务器提问
+
+Darner Discord server
+Darner Discord 服务器
+
+Press it in the game to close the game the same way Stop does. Darner then keeps the shaders it compiled, so the next start is quicker. Click the button, then press the keys. Backspace turns it off. You lose any progress since your last save.
+在游戏里按它，就能像“停止”那样关闭游戏。Darner 会保留编译好的着色器，下次启动更快。先点按钮，再按键。退格键可以取消。上次保存之后的进度会丢失。
+
+Darner's shader cache is on a hard disk instead of an SSD, so loading shaders from it stutters a lot more. In the game, F1 > TOOLS > SHADER CACHE FOLDER moves it to an SSD.
+Darner 的着色器缓存在机械硬盘上而不是 SSD 上，从那里加载会卡得多。在游戏里 F1 > TOOLS > SHADER CACHE FOLDER 可以把它移到 SSD。
+
+Or download Darner, another translation layer, from its GitHub releases ({0}). It needs an NVIDIA RTX graphics card.
+或者从 Darner 的 GitHub 发布页（{0}）下载另一个翻译层 Darner，它需要 NVIDIA RTX 显卡。
+
+Update your graphics driver. In F1 in the game: play as Series S, keep RAY TRACING off, and set MEMORY > VIDEO MEMORY LIMIT a little under your card's size. Then clear the shader cache once (Settings > Game).
+更新显卡驱动。在游戏里的 F1 中：以 Series S 运行，保持 RAY TRACING 关闭，把 MEMORY > VIDEO MEMORY LIMIT 设成略低于你显卡的显存。然后清一次着色器缓存（设置 > 游戏）。
+
+Update Darner (Settings > Updates > Check now), then clear the shader cache (Settings > Game) so shaders are made again by the new version. If it stays, press ZIP LOGS (Settings > Game) and ask in Darner's Discord server with the zip.
+更新 Darner（设置 > 更新 > 立即检查），然后清空着色器缓存（设置 > 游戏），让新版本重新编译着色器。如果仍然如此，点“打包日志”（设置 > 游戏），带着压缩包到 Darner 的 Discord 服务器提问。
+
+The game stopped itself (stack buffer check or an intentional abort).
+游戏自行终止（栈缓冲区检查或主动中止）。
+
+Laptops and PCs with two graphics cards: pick the fast one in F1 > PICTURE > GPU. Cards with 8 GB or less: play as Series S and set VIDEO MEMORY LIMIT in F1 a little under your card's size. Let Windows manage the page file size, on an SSD with free space.
+双显卡的笔记本和台式机：在 F1 > PICTURE > GPU 里选性能好的那块。显存 8 GB 及以下的卡：以 Series S 运行，并把 F1 里的 VIDEO MEMORY LIMIT 设成略低于你显卡的显存。让 Windows 管理页面文件大小，放在有剩余空间的 SSD 上。
+
+Open crashes.log (where it is, is at the top of this page) and find the +0x… number after the game's dll on the last crash; type that number here (for example +0x3e42541) for the exact cause.
+打开 crashes.log（它的位置写在本页顶部），找到上次崩溃时游戏 dll 后面那个 +0x… 数字；把它填到这里（例如 +0x3e42541）就能看到确切原因。
+
+darner.exe may be damaged or held back by antivirus: delete darner\darner.exe next to Ignition.exe and press Play, and Ignition downloads it again. Install the latest Microsoft Visual C++ Redistributable (x64), then restart Windows.
+darner.exe 可能损坏了，或者被杀毒软件拦住了：删掉 Ignition.exe 旁边的 darner\darner.exe，然后点“开始游戏”，Ignition 会重新下载。安装最新的 Microsoft Visual C++ 运行库（x64），然后重启 Windows。
+
+Update Darner and clear the shader cache. If it keeps happening at the same place, press ZIP LOGS (Settings > Game) and ask in Darner's Discord server with the zip.
+更新 Darner 并清空着色器缓存。如果总在同一处发生，点“打包日志”（设置 > 游戏），带着压缩包到 Darner 的 Discord 服务器提问。
+
+Darner stopped on an internal error (a Rust panic).
+Darner 因内部错误停止（Rust panic）。
+
+The Log tab shows a line with "panic" and the reason. Update Darner; if it stays, press ZIP LOGS (Settings > Game) and post the zip in Darner's Discord server.
+日志页里会有一行带 “panic” 和原因。更新 Darner；如果仍然如此，点“打包日志”（设置 > 游戏），把压缩包发到 Darner 的 Discord 服务器。
+
+The game was ended from outside (Force stop or Task Manager).
+游戏被外部结束了（强制停止或任务管理器）。
+
+Not a crash. Close the game with its own close button, Alt+F4 or Stop instead, so it can finish writing what it keeps.
+这不算崩溃。请改用游戏自己的关闭按钮、Alt+F4 或“停止”来关，让它能写完要保存的东西。
+
+Update your graphics driver and clear the shader cache once (Settings > Game). In F1, turn RAY TRACING off. If it stays, press ZIP LOGS and ask in Darner's Discord server with the zip.
+更新显卡驱动并清一次着色器缓存（设置 > 游戏）。在 F1 里关掉 RAY TRACING。如果仍然如此，点“打包日志”，带着压缩包到 Darner 的 Discord 服务器提问。
+
+Usually the first heavy shader compiling or a slow disk. Start again: what was compiled is kept, so the next start gets further. Keep the game and Darner's shader cache on an SSD (F1 > TOOLS > SHADER CACHE FOLDER moves it).
+通常是首次繁重的着色器编译或磁盘太慢。再启动一次：已编译的会保留，下次能走得更远。把游戏和 Darner 的着色器缓存放在 SSD 上（F1 > TOOLS > SHADER CACHE FOLDER 可以搬过去）。
+
+Where are Darner's settings?
+Darner 的设置在哪里？
+
+The game is slow
+游戏很慢
+
+Stutter in the first minutes of a new Darner version
+新 Darner 版本头几分钟会卡顿
+
+Stutters or crashes with an 8 GB card
+8 GB 显存的卡会卡顿或崩溃
+
+The picture is broken after an update
+更新后画面异常
+
+The game is too dark
+游戏太暗
+
+The game runs on the wrong graphics card
+游戏跑在错误的显卡上
+
+My larp saves aren't in Darner
+我的 larp 存档不在 Darner 里
+
+Reporting a problem
+报告问题
+
+Press F1 in the game: resolution, DLSS, frame generation, ray tracing, controls and more are there. SAVE AND RESTART starts the game again with them, and Ignition follows it. The console and frame rate cap set in Ignition are the same ones F1 has.
+在游戏里按 F1：分辨率、DLSS、帧生成、光线追踪、控制等都在那里。SAVE AND RESTART 会用这些设置重启游戏，Ignition 会跟着一起。在 Ignition 里设定的主机类型和帧率上限与 F1 里的是同一份。
+
+Press F2 in the game (WHAT LIMITS FPS). If it says the card (GPU): turn RAY TRACING off in F1, then lower RESOLUTION or use DLSS Quality or Performance, then try Series S. If it says the CPU: Series S helps the most.
+在游戏里按 F2（WHAT LIMITS FPS）。如果显示受限于显卡（GPU）：在 F1 里关掉 RAY TRACING，然后降低 RESOLUTION 或改用 DLSS Quality / Performance，再试试 Series S。如果显示受限于 CPU：Series S 帮助最大。
+
+Darner prepares the shaders at the first start of each new version, and F1 > TOOLS > PRELOAD SHADERS does it again. Keep the game and Darner's shader cache on an SSD.
+每个新版本首次启动时 Darner 都会准备着色器，F1 > TOOLS > PRELOAD SHADERS 可以再做一次。把游戏和 Darner 的着色器缓存放在 SSD 上。
+
+Play as Series S, keep RAY TRACING off, and set F1 > MEMORY > VIDEO MEMORY LIMIT a little under your card's size.
+以 Series S 运行，保持 RAY TRACING 关闭，并把 F1 > MEMORY > VIDEO MEMORY LIMIT 设成略低于你显卡的显存。
+
+Clear the shader cache (Settings > Game, or F1 > TOOLS > CLEAR SHADER CACHE). If it's still broken, use RESET ALL TO PLAY DEFAULTS in F1.
+清空着色器缓存（设置 > 游戏，或 F1 > TOOLS > CLEAR SHADER CACHE）。如果还是异常，用 F1 里的 RESET ALL TO PLAY DEFAULTS。
+
+In F1, raise LIGHT ESTIMATE to 1, or use GRAY SHADOW LIFT.
+在 F1 里把 LIGHT ESTIMATE 提到 1，或者用 GRAY SHADOW LIFT。
+
+Pick your fast card in F1 > PICTURE > GPU. The play log's "host device on the card" line says which card Darner chose.
+在 F1 > PICTURE > GPU 里选你性能好的那块卡。play 日志里 “host device on the card” 那一行会说明 Darner 选了哪块。
+
+Darner keeps its own data folder. Copy the saves and storage folders from data\7952987A\ in the larp folder into data\7952987A\ in Darner's data folder, never settings.ini or temp\.
+Darner 有自己的 data 文件夹。把 larp 文件夹里 data\7952987A\ 的 saves 和 storage 文件夹复制到 Darner 的 data\7952987A\，绝不要复制 settings.ini 或 temp\。
+
+Press ZIP LOGS (Settings > Game) after the run that went wrong and attach the zip File Explorer shows. Say which graphics card, Windows version and Darner version you used.
+出问题那次运行之后点“打包日志”（设置 > 游戏），附上资源管理器显示的那个压缩包。说明你用的显卡、Windows 版本和 Darner 版本。
+
+Install larp or Darner
+安装 larp 或 Darner
+
+This PC has no NVIDIA graphics card, so Darner may not run on it.
+这台电脑没有 NVIDIA 显卡，Darner 可能跑不了。
+
+Darner's picture settings are in Settings > Graphics, and its F1 menu in the game has all of them. Zip logs packs Darner's newest logs for a bug report.
+Darner 的画面设置在“设置 > 画面”里，游戏中的 F1 菜单有全部设置。“打包日志”会把 Darner 最新的日志打包好供错误报告使用。
+
+Not set
+未设置
+
+Ultra performance plays as a Series S at 960×540. It also turns off ray tracing, the water light, the light, reflection and fog estimates, repainted textures and the gray shadow lift, whatever the rows below say. It keeps video memory under 6 GB.
+极致性能会以 Series S、960×540 运行。无论下面那些行怎么设，它都会关掉光线追踪、水光、光照/反射/雾的估算、重绘纹理和灰影提亮，并把显存控制在 6 GB 以内。
+
+A preset sets the console, resolution, DLSS, ray tracing, light and texture rows all at once, from Ultra performance (most frames) to Max (best picture). If you change one of those rows yourself, the preset becomes Custom.
+预设会一次性设定主机类型、分辨率、DLSS、光线追踪、光照和纹理那些行，从极致性能（帧数最高）到 Max（画面最好）。如果你自己改了其中一行，预设会变成“自定义”。
+
+Darner's settings file couldn't be written.
+Darner 的设置文件写不进去。
+
+These are Darner's own settings, the same ones as in its F1 menu in the game. When you change one here, Ignition saves it to Darner's settings file right away, and the game uses it the next time it starts. Anything you save in F1 shows up here.
+这些是 Darner 自己的设置，和游戏里 F1 菜单中的是同一份。你在这里改一项，Ignition 会立刻写进 Darner 的设置文件，游戏下次启动就生效。你在 F1 里保存的任何东西也会显示在这里。
+
+PICTURE
+画面
+
+AUTO-DETECT FOR THIS PC
+为这台电脑自动检测
+
+Auto-detect Darner's settings?
+要自动检测 Darner 的设置吗？
+
+Darner looks at this PC (graphics card, video memory, memory and monitor) and picks a preset and settings for it. They replace all the picture settings you set yourself.
+Darner 会查看这台电脑（显卡、显存、内存和显示器），为它选一套预设和设置。它们会替换你自己设的所有画面设置。
+
+Auto-detect
+自动检测
+
+Darner is picking settings for this PC…
+Darner 正在为这台电脑挑选设置…
+
+Darner picked settings for this PC. The Log tab says what changed and why.
+Darner 已为这台电脑选好设置。日志页会说明改了什么以及为什么。
+
+Frame generation adds frames between the game's own. The picture gets smoother, with a little more delay. 3× and higher need an RTX 50 card. FSR 3 needs DLSS on.
+帧生成会在游戏自己的帧之间插入额外的帧，画面更顺，但会多一点延迟。3× 及以上需要 RTX 50 系显卡。FSR 3 需要先打开 DLSS。
+
+SCREEN EFFECTS
+屏幕特效
+
+Turning an effect off makes Darner translate the game's shaders again, once.
+关掉某个特效会让 Darner 重新翻译一次游戏的着色器。
+
+MEMORY
+内存
+
+DISPLAY
+显示
+
+HDR needs HDR turned on in Windows first.
+HDR 需要先在 Windows 里开启 HDR。
+
+These are Darner's own controls. You change the mouse and keyboard keys in its F1 menu in the game (Controls > Key bindings).
+这些是 Darner 自己的控制设置。鼠标和键盘按键请在游戏里的 F1 菜单修改（Controls > Key bindings）。
+
+PRESET
+预设
+
+ASPECT RATIO
+宽高比
+
+PICTURE SIZE
+画面尺寸
+
+DLSS MODEL
+DLSS 模型
+
+SHARPENER
+锐化
+
+FRAME GEN TYPE
+帧生成类型
+
+PAUSED IN VIDEOS
+视频中暂停
+
+LIGHT ESTIMATE
+光照估算
+
+REFLECTION ESTIMATE
+反射估算
+
+FOG CAP
+雾上限
+
+GRAY SHADOW LIFT
+灰影提亮
+
+EXPOSURE
+曝光
+
+NEUTRAL PROBE LIGHT
+中性探测光
+
+WATER LIGHT
+水光
+
+REPAINTED TEXTURES
+重绘纹理
+
+FACE RELOCATION AND HEAT HAZE
+面部偏移与热浪
+
+VIGNETTE
+暗角
+
+AIM AND SPEED VIGNETTE
+瞄准与速度暗角
+
+DARK SCREEN EDGES
+画面边缘变暗
+
+SCREEN OVERLAY
+屏幕覆盖层
+
+LENS FLARE
+镜头光晕
+
+DEPTH OF FIELD
+景深
+
+TEXTURE QUALITY
+纹理质量
+
+VIDEO MEMORY LIMIT
+显存上限
+
+FULLSCREEN
+全屏
+
+FPS AT THE TOP
+顶部帧率
+
+STATS PANEL (F3)
+统计面板 (F3)
+
+WHAT LIMITS FPS (F2)
+帧率瓶颈 (F2)
+
+FPS AND STATS CORNER
+帧率与统计的位置
+
+INPUT
+输入
+
+MOUSE AND KEYBOARD
+鼠标和键盘
+
+MOUSE CAPTURE
+鼠标捕获
+
+VEHICLE AUTO-CENTER
+车辆自动回正
+
+MAP KEY SPEED
+地图移动速度
+
+ENGLISH KEYBOARD
+英文键盘
+
+Ultra performance
+极致性能
+
+Very high
+很高
+
+Max
+最高
+
+1920×1080 to 2560×1440
+1920×1080 到 2560×1440
+
+1280×720 (the game's)
+1280×720（游戏默认）
+
+640×360 (arms flicker)
+640×360（手臂会闪）
+
+1920×1080 (the game's)
+1920×1080（游戏默认）
+
+DLAA (native)
+DLAA（原生）
+
+Auto
+自动
+
+Software
+软件
+
+Hardware
+硬件
+
+2.0 (max)
+2.0（最大）
+
+None
+无
+
+Every frame
+每一帧
+
+Every 4 frames
+每 4 帧
+
+Left out
+排除
+
+Run (slower)
+运行（更慢）
+
+Half
+一半
+
+Top left
+左上
+
+Top right
+右上
+
+Bottom left
+左下
+
+Bottom right
+右下
+
+Keyboard
+键盘
+
+Controller
+手柄
+
+Series S has no DLAA: Quality is used.
+Series S 不支持 DLAA，会使用质量模式。
+
+RENDER DISTANCE
+渲染距离
+
+GRASS DISTANCE
+草丛距离
+
+RAY-TRACED MOVING SHADOWS
+光追动态阴影
+
+RAY-TRACED DISTANT LIGHTS
+光追远处灯光
+
+LONG SHADOWS
+长阴影
+
+PARTICLE SHADOWS
+粒子阴影
+
+WATER REFLECTIONS
+水面反射
+
+Render distance: how far away things keep their detail, as a part of the game's own distance. Lower is faster; the presets leave it as it is.
+渲染距离：物体在多远还保留细节，按游戏自身距离的比例算。越低越快；预设不会动它。
+
+Effects you can switch off. The game itself has no Off for sun shadows, ray tracing and reflections above: Low is the least it does.
+可以关掉的这些特效。游戏本身对上面的太阳阴影、光线追踪和反射没有“关”这一档：最低只能到“低”。
+
+Mouse camera
+鼠标视角
+
+DIRECT
+直接
+
+AS A STICK
+当作摇杆
+
+Direct moves the camera exactly as far as the mouse moves, with no smoothing or dead zone. Pick it if the mouse feels jittery or slow to start. As a stick treats the mouse like a controller's right stick, the way older larp builds did.
+直接：鼠标移动多少，视角就移动多少，没有平滑也没有死区。如果鼠标感觉抖或者起步慢，就选它。“当作摇杆”把鼠标当手柄右摇杆用，和较旧的 larp 版本一样。
+
+Also VISE's own mouse and keyboard (vise-mnk)
+同时用 VISE 自带的鼠标键盘（vise-mnk）
+
+VISE, the mod loader, has its own mouse and keyboard that acts as a second controller. Together with larp's, it makes the camera jitter, flips the prompts between keys and pad buttons, and counts presses twice. That's why Ignition keeps it off. Only turn it on if larp's mouse and keyboard don't work for you.
+mod 加载器 VISE 自带一套鼠标键盘，会当作第二个手柄。它和 larp 的那套同时开，会让视角抖动、按键提示在键盘和手柄之间乱跳、按键被算两次。所以 Ignition 默认关掉它，只有在 larp 的鼠标键盘对你不可用时才打开。
+
+Auto-detect larp's settings?
+要自动检测 larp 的设置吗？
+
+Ignition looks at this PC (graphics card, video memory, screen) and picks a preset, the upscaler, render distance and resolution for it. They replace the settings you set, your own included.
+Ignition 会查看这台电脑（显卡、显存、屏幕），为它选一套预设、超分方式、渲染距离和分辨率。它们会替换你设过的设置，包括你自己的。
+
+Picked settings for this PC. The Log tab says what and why.
+已为这台电脑选好设置。日志页会说明改了什么以及为什么。
+
+OFF / LOWEST
+关 / 最低
+
+LOWEST
+最低
+
+Some of the save's data files are missing.
+这个存档的部分数据文件缺失。
+
+Restore…
+还原…
+
+Import…
+导入…
+
+Close the game first, because it may write the save while it runs.
+请先关闭游戏，因为它运行时可能会写入存档。
+
+Restore saves from a backup
+从备份还原存档
+
+Zip files
+压缩包
+
+That zip doesn't hold a backup of saves. Use Import for an exported save.
+那个压缩包里没有存档备份。导出的存档请用“导入”。
+
+Restore saves
+还原存档
+
+Put back the {0} saves from {1}? Each one replaces the save with the same name, and saves made since then stay. Ignition backs up every save first.
+要把 {1} 里的 {0} 个存档还原回来吗？每个会替换同名的存档，之后新做的存档会保留。Ignition 会先备份每一个存档。
+
+Restore
+还原
+
+Restored {0} saves.
+已还原 {0} 个存档。
+
+Couldn't restore the saves:
+无法还原存档：
+
+Save once in the game first, so Ignition knows where its saves go.
+请先在游戏里保存一次，这样 Ignition 才知道存档放在哪里。
+
+The game keeps saves in more than one place, so Ignition can't tell where to put it. Use Open folder to copy it in.
+游戏把存档放在不止一个位置，Ignition 判断不出去哪。请用“打开文件夹”手动拷进去。
+
+Import a save
+导入存档
+
+That zip holds no save.
+那个压缩包里没有存档。
+
+Replace saves?
+要替换存档吗？
+
+{0} of the saves in the zip replace saves you have: {1}. Ignition backs up every save first.
+压缩包里有 {0} 个存档会替换你现有的：{1}。Ignition 会先备份每一个存档。
+
+Replace
+替换
+
+Imported 1 save.
+已导入 1 个存档。
+
+Imported {0} saves.
+已导入 {0} 个存档。
+
+Couldn't import:
+无法导入：
+
+Name in the save list
+存档列表里的名字
+
+Saved
+保存时间
+
+Size
+大小
+
+Save slot
+存档位
+
+Play from this save
+从这个存档开始玩
+
+Export…
+导出…
+
+Delete…
+删除…
+
+Play from this save makes it the newest save larp tells the game about, then starts the game. If the game doesn't start on it, load it from the game's menu. The name is the one larp keeps for the save, and the game may show a different one. Ignition can't change what's inside a save (money, progress), because that's the game's own format.
+“从这个存档开始玩”会把它变成 larp 告诉游戏的最新存档，然后启动游戏。如果游戏没有直接进这个存档，就在游戏菜单里载入它。这里的名字是 larp 给存档记的名字，游戏里显示的可能是另一个。Ignition 改不了存档里的内容（金钱、进度），因为那是游戏自己的格式。
+
+Give the save a name.
+给这个存档起个名字。
+
+Couldn't change the save:
+无法修改存档：
+
+Export the save
+导出存档
+
+Exported to {0}
+已导出到 {0}
+
+Couldn't export the save:
+无法导出存档：
+
+Delete the save?
+要删除这个存档吗？
+
+"{0}" goes to the Recycle Bin. Ignition backs up every save first, so you can get it back.
+“{0}”会被移到回收站。Ignition 会先备份每个存档，所以还能找回来。
+
+Delete
+删除
+
+Couldn't delete the save:
+无法删除存档：
+
+GAME'S RENDER SCALE
+游戏渲染比例
+
+TEMPORAL ANTI-ALIASING
+时域抗锯齿
+
+EXPOSURE (EV)
+曝光 (EV)
+
+GAMMA
+伽马
+
+SYNC INTERVAL
+同步间隔
+
+FRAME GENERATOR
+帧生成器
+
+SMALL OBJECT CULL SIZE
+小物件剔除阈值
+
+IMPOSTER QUALITY
+替代模型质量
+
+VEHICLE DETAIL BIAS
+车辆细节偏向
+
+HIGH-DETAIL VEHICLES
+高细节车辆
+
+GRAPHICS QUALITY PRESET
+画质预设
+
+SUBSURFACE SCATTERING
+次表面散射
+
+TESSELLATION
+曲面细分
+
+LIGHT THROUGH THIN SURFACES
+薄面透光
+
+DECAL QUALITY
+贴花质量
+
+DEEP SURFACE QUALITY
+深层表面质量
+
+FUR DISPLAY QUALITY
+毛皮显示质量
+
+HAIR SIMULATION QUALITY
+头发模拟质量
+
+HAIR MEMORY BUDGET
+头发内存预算
+
+PARALLAX OCCLUSION QUALITY
+视差遮蔽质量
+
+TREE QUALITY
+树木质量
+
+TREE TESSELLATION
+树木细分
+
+DAMAGE MODELS
+损坏模型
+
+TIME-OF-DAY QUALITY
+时段质量
+
+LENS FLARE RESOLUTION SHIFT
+镜头光晕分辨率偏移
+
+SCREEN-SPACE SAMPLES
+屏幕空间采样
+
+SHARPENING STRENGTH (ADV.)
+锐化强度（高级）
+
+MAP MULTISAMPLING
+贴图多重采样
+
+VARIABLE-RATE SHADING
+可变速率着色
+
+DESIRED FRAME RATE
+目标帧率
+
+SUN SCREEN-SPACE SHADOWS
+太阳屏幕空间阴影
+
+SOFT SHADOWS
+柔和阴影
+
+GRASS SHADOWS
+草丛阴影
+
+SEE-THROUGH SHADOW QUALITY
+透光阴影质量
+
+TINTED SEE-THROUGH SHADOWS
+透光阴影着色
+
+HEIGHT-MAP SHADOW QUALITY
+高度图阴影质量
+
+RAY-TRACED SUN SHADOWS
+光追太阳阴影
+
+RAY-TRACED LOCAL SHADOWS
+光追本地阴影
+
+MIRROR QUALITY
+镜面质量
+
+WATER REFLECTION WIDTH
+水面反射宽度
+
+WATER REFLECTION HEIGHT
+水面反射高度
+
+WATER LIGHTING QUALITY
+水面光照质量
+
+WATER SIMULATION QUALITY
+水面模拟质量
+
+WATER WAVE SIMULATION
+水面波浪模拟
+
+WATER TESSELLATION
+水面细分
+
+VOLUMETRIC LIGHTING QUALITY
+体积光质量
+
+VOLUMETRIC FULL RESOLUTION
+体积光全分辨率
+
+MOTION BLUR
+运动模糊
+
+MOTION BLUR LIMIT
+运动模糊上限
+
+MOTION BLUR SCALE
+运动模糊强度
+
+TEXTURE STREAMING QUALITY
+纹理流送质量
+
+TEXTURE LEVEL BIAS
+纹理层级偏移
+
+DECORATION TEXTURE SHIFT
+装饰纹理偏移
+
+PEOPLE TEXTURE LIMIT
+人物纹理上限
+
+PEOPLE PROPS TEXTURE LIMIT
+人物道具纹理上限
+
+VEHICLE TEXTURE LIMIT
+车辆纹理上限
+
+WEAPON TEXTURE LIMIT
+武器纹理上限
+
+TEXTURE DISTANCE, ALL
+纹理距离 - 全部
+
+TEXTURE DISTANCE, HIGH MAT.
+纹理距离 - 高材质
+
+TEXTURE DISTANCE, MEDIUM MAT.
+纹理距离 - 中材质
+
+TEXTURE DISTANCE, LOW MAT.
+纹理距离 - 低材质
+
+TEXTURE DISTANCE, BUILDINGS
+纹理距离 - 建筑
+
+TEXTURE DISTANCE, OBJECTS
+纹理距离 - 物件
+
+TEXTURE DISTANCE, HD MODELS
+纹理距离 - 高清模型
+
+TEXTURE DISTANCE, LONE HD
+纹理距离 - 独立高清
+
+TEXTURE DISTANCE, DISTANT
+纹理距离 - 远景
+
+TEXTURE DISTANCE, FAR 1
+纹理距离 - 远 1
+
+TEXTURE DISTANCE, FAR 2
+纹理距离 - 远 2
+
+TEXTURE DISTANCE, FAR 3
+纹理距离 - 远 3
+
+TEXTURE DISTANCE, FAR 4
+纹理距离 - 远 4
+
+TEXTURE UPGRADES A FRAME
+纹理升级帧数
+
+CPU-VISIBLE VIDEO MEMORY
+CPU 可见显存
+
+ASYNCHRONOUS COMPUTE
+异步计算
+
+TRANSFER QUEUES
+传输队列
+
+HUD PLACEMENT
+HUD 位置
+
+HUD SCALE
+HUD 缩放
+
+FIRST-PERSON VIEW
+第一人称视角
+
+QUALITY
+画质
+
+SHADOWS AND RAY TRACING
+阴影与光线追踪
+
+WATER AND FOG
+水与雾
+
+TEXTURES
+纹理
+
+Options larp knows work. Default leaves the game's own.
+这些是 larp 确认可用的选项。选“默认”就保持游戏自己的值。
+
+Frame generation adds frames between the game's own: smoother, with a little more delay.
+帧生成会在游戏自己的帧之间插帧：更顺，但多一点延迟。
+
+The game itself has no Off for sun shadows, light shadows and ray tracing: Low is the least it does. Lowest sets every one of them to Low and switches the others off.
+游戏本身对太阳阴影、灯光阴影和光线追踪没有“关”：最低只能到“低”。“最低”会把它们全部设为低，并关掉其它项。
+
+The game has no Off for reflections and mirrors either: Low is the least. Water reflections can be switched off.
+游戏对反射和镜面也没有“关”：最低就是“低”。水面反射可以关掉。
+
+Motion blur is the game's own.
+运动模糊是游戏自带的设置。
+
+Texture detail lowers what larp asks the card for; the rest are the game's own texture settings.
+纹理细节会降低 larp 向显卡申请的纹理量；其余几项是游戏自己的纹理设置。
+
+Native
+原生
+
+Ultra quality
+超高质量
+
+Centered
+居中
+
+Screen edges
+屏幕边缘
+
+The game reads these when it starts. While it runs, they're locked here, so change them in its F10 menu, which saves them as well. Default keeps the game's own value.
+游戏在启动时读取这些设置。运行期间这里会锁住，请到游戏的 F10 菜单里改，那里也会保存。选“默认”保持游戏自己的值。
+
+A preset sets texture detail and the game's quality levels, which are among the untested settings below.
+预设会设定纹理细节和游戏的质量档位，后者属于下面那些未经验证的设置。
+
+Ignition looks at this PC (graphics card, video memory, screen) and picks the resolution, the upscaler and its mode, Reflex, texture detail and a preset for it. They replace all the settings you set yourself.
+Ignition 会查看这台电脑（显卡、显存、屏幕），为它选分辨率、超分方式与模式、Reflex、纹理细节和一套预设。它们会替换你设过的所有设置。
+
+UNTESTED GAME SETTINGS
+未经验证的游戏设置
+
+larp puts these into the game's own settings when it starts, but larp's authors haven't confirmed that the game uses them. Many may change nothing, including render distance and shadows. For more frames, lower the resolution, the upscaler mode or texture detail above.
+larp 启动时会把这些写进游戏自己的设置，但 larp 的作者没确认游戏真的会用它们。很多项可能毫无作用，包括渲染距离和阴影。想多几帧，请降低上面的分辨率、超分模式或纹理细节。
+
+How far away things keep their detail, as a part of the game's own distance.
+物体在多远还保留细节，按游戏自身距离的比例算。
+
+The game's own quality levels.
+游戏自带的质量档位。
+
+Texture detail lowers what larp asks the card for: less video memory, softer textures.
+纹理细节会降低 larp 向显卡申请的纹理量：显存占用更少，纹理更糊。
+
+The game's own texture settings.
+游戏自带的纹理设置。
+
+not on this PC
+此电脑上没有
+
+Let Windows decide
+让 Windows 决定
+
+Power saving
+节能
+
+High performance
+高性能
+
+Windows' graphics setting: 
+Windows 的显卡设置：
+
+Game runs on
+游戏运行在
+
+Windows' own graphics setting for the game (Settings > System > Display > Graphics).
+Windows 对这款游戏的显卡设置（设置 > 系统 > 显示 > 显卡）。
+
+larp asks Windows for the high performance card itself, so it may use that one whatever you pick here.
+larp 自己会向 Windows 申请高性能显卡，所以不管这里选什么，它都可能用那块。
+
+This PC has one graphics card, so the game runs on it.
+这台电脑只有一块显卡，游戏就跑在它上面。
+
+WHAT LARP CAN USE HERE
+这里 larp 能用什么
+
+Judged for {0}.
+按 {0} 判断。
+
+SOUND
+声音
+
+Windows default
+Windows 默认
+
+{0} (not connected)
+{0}（未连接）
+
+Saved output
+已保存的输出
+
+Sound output
+声音输出
+
+The output GTA VI plays sound on, as the Windows volume mixer sets it. Ignition sets it every time the game starts, as soon as the game plays a sound.
+GTA VI 播放声音用的输出设备，按 Windows 音量合成器来定。每次游戏启动、一开始出声，Ignition 就会设好。
+
+DLSS upscaling
+DLSS 超分
+
+FSR upscaling
+FSR 超分
+
+DittoSR upscaling
+DittoSR 超分
+
+DLSS frame generation
+DLSS 帧生成
+
+FSR frame generation
+FSR 帧生成
+
+MVFG frame generation
+MVFG 帧生成
+
+DittoSR frame generation
+DittoSR 帧生成
+
+yes
+可以
+
+needs an NVIDIA RTX card
+需要 NVIDIA RTX 显卡
+
+needs an NVIDIA RTX 40 or 50 card
+需要 NVIDIA RTX 40 或 50 系显卡
+
+nvngx_dlss.dll isn't in bin\dlss
+bin\dlss 里没有 nvngx_dlss.dll
+
+nvngx_dlssg.dll isn't in bin\dlss
+bin\dlss 里没有 nvngx_dlssg.dll
+
+FSR's files aren't in bin\fsr
+bin\fsr 里没有 FSR 的文件
+
+DittoSR's files aren't in bin\dittosr
+bin\dittosr 里没有 DittoSR 的文件
+
+yes, 2x to 6x
+可以，2× 到 6×
+
+yes, 2x (3x to 6x with larp's MFG unlocker)
+可以，2×（配 larp 的 MFG Unlocker 可到 3× 至 6×）
+
+yes: larp's own, any card
+可以：larp 自带的，任何显卡都行
+
+PC
+PC 布局
+
+LARP'S DEFAULT
+larp 默认
+
+CUSTOM
+自定义
+
+PC: Space jumps, Shift runs, Ctrl crouches, R reloads, F and E interact, as in PC games, for the game's own Default control scheme. larp's default puts Shift on jump and Space on reload unless the game's control scheme is set to Classic: pick it only then. Changing a key makes it Custom.
+PC 布局：空格跳、Shift 跑、Ctrl 蹲、R 换弹、F 和 E 互动，跟一般 PC 游戏一样，对应游戏自己的 Default 操控方案。larp 默认是把 Shift 放在跳跃、空格放在换弹上的，除非游戏的操控方案设成了 Classic，那就不要选它。改动任何一个键就会变成“自定义”。
+
+Click a key, then press the new key or mouse button. Right-click a key to put the PC layout's key back.
+点一个按键，然后按下新的按键或鼠标键。右键可恢复 PC 布局的按键。
+
+Stopped before the shaders were done.
+着色器还没弄完就被停止了。
+
+Compiled {0} new shaders. {1} were already compiled.
+编译了 {0} 个新着色器，{1} 个之前已编译过。
+
+Nothing new to compile. All {0} shaders were already compiled.
+没有新的要编译，{0} 个着色器全都编译过了。
+
+The shaders are compiled already
+着色器已经编译好了
+
+The last start found all {0} of the game's shaders in the cache for this larp and this graphics driver, so there's nothing to compile. Each start loads them from the cache. larp compiles them again after a larp or driver update, or after you clear the cache.
+上次启动时，游戏的全部 {0} 个着色器都已在这个 larp 和这个显卡驱动的缓存里，所以没什么要编译的。每次启动都从缓存加载。larp 或驱动更新之后、或者你清空缓存之后，才会重新编译。
+
+Run it anyway
+照样运行
+
+This compiles every shader the game makes while it loads, without playing, then closes. It only has work to do after a larp or graphics driver update, or after you clear the cache. Otherwise every start loads them all from the cache, and this one does as well.
+这个会编译游戏加载时产生的所有着色器，不用玩，完成后自动关闭。只有 larp 或显卡驱动更新之后、或清空缓存之后才有活干。否则每次启动都从缓存加载，这次也一样。
+
+Jump / climb (A)
+跳跃 / 攀爬 (A)
+
+Sprint (left stick click)
+冲刺（按下左摇杆）
+
+Crouch (B)
+蹲下 (B)
+
+Reload / melee (X)
+换弹 / 近战 (X)
+
+Reload / melee, more keys (X)
+换弹 / 近战，更多按键 (X)
+
+Interact / enter vehicle (Y)
+互动 / 上车 (Y)
+
+Handbrake at the wheel (A)
+方向盘上手刹 (A)
+
+Weapon wheel / loadout (LB)
+武器轮盘 / 装备 (LB)
+
+Look behind (right stick click)
+后视（按下右摇杆）
+
+Aim (LT), besides the right mouse button
+瞄准 (LT)，除鼠标右键之外
+
+Shoot (RT), besides the left mouse button
+射击 (RT)，除鼠标左键之外
+
+Map (View)
+地图 (View)
+
+Pause menu, another key
+暂停菜单，另一个键
+
+Pause menu, a third key
+暂停菜单，第三个键
+
+Confirm in menus (A)
+菜单中确认 (A)
+
+Back in menus (B)
+菜单中返回 (B)
+
+Phone (D-pad up)
+手机（十字键上）
+
+D-pad right, another key
+十字键右，另一个键
+
+Ready on this PC
+此电脑可用
+
+larp's pick
+larp 的选择
+
+{0} on this PC. larp uses DLSS if the card supports it, and FSR otherwise.
+此电脑为 {0}。显卡支持的话 larp 用 DLSS，否则用 FSR。
+
+The game's own
+游戏自带
+
+The game's own upscaler, from two thirds of the screen's size.
+游戏自带的超分，从屏幕尺寸的三分之二开始渲染。
+
+AI upscaling, the sharpest picture. NVIDIA RTX cards.
+AI 超分，画面最锐利。需要 NVIDIA RTX 显卡。
+
+FSR 4 on the AMD cards that have it, else FSR 3.1. Runs on any card.
+支持 FSR 4 的 AMD 卡会用 FSR 4，否则用 FSR 3.1。任何显卡都能跑。
+
+Add-on
+附加组件
+
+An upscaler of its own, in bin\dittosr, set up by its dittosr.ini.
+自带的超分，放在 bin\dittosr，由它的 dittosr.ini 配置。
+
+Up to 6x on RTX 50 cards, 2x on RTX 40.
+RTX 50 系可到 6×，RTX 40 系为 2×。
+
+2x, on any card.
+2×，任何显卡都行。
+
+larp's own
+larp 自带
+
+Up to 6x, on any card.
+可到 6×，任何显卡都行。
+
+2x, with frame_gen=1 in its dittosr.ini.
+2×，需在它的 dittosr.ini 里设 frame_gen=1。
+
+WHAT THE GAME USES
+游戏实际使用的
+
+Read when the game starts. Default is what larp picks by itself, shown in brackets.
+游戏启动时读取。选“默认”就是用 larp 自己挑的，括号里显示的就是它。
+
+larp's default
+larp 默认
+
+Not on this PC: {0}.
+此电脑不可用：{0}。
+
+Off: the game's own upscaler
+关：使用游戏自带的超分
+
+Renders at {0} and fills {1}.
+以 {0} 渲染，填充到 {1}。
+
+Renders at {0} % of the game's resolution each way, then fills the screen.
+按游戏分辨率的 {0}% 在长宽两个方向渲染，然后填充屏幕。
+
+{0}, but it needs an upscaler, so it's off while the upscaler is off.
+{0}，但它需要超分，所以超分关闭时它也关着。
+
+{0} by {1}
+{0} × {1}
+
+FSR and DittoSR make 2x at most.
+FSR 和 DittoSR 最多只能 2×。
+
+NVIDIA cards only, so it does nothing on this card.
+只支持 NVIDIA 显卡，在这块卡上没有作用。
+
+Default ({0})
+默认（{0}）
+
+The size of the game's window and picture. Read once, when the game starts.
+游戏窗口和画面的尺寸，只在游戏启动时读一次。
+
+How small the game renders before the upscaler fills the screen: lower modes give more frames and a softer picture. Native renders at full size and only smooths edges.
+游戏在超分填充屏幕前渲染得多小：档位越低帧数越多、画面越糊。原生是全尺寸渲染，只做边缘平滑。
+
+Sharpens the upscaled picture: FSR's own sharpening under FSR, NVIDIA Image Scaling under DLSS. DittoSR sharpens by its own dittosr.ini.
+给超分后的画面加锐：FSR 下用 FSR 自带锐化，DLSS 下用 NVIDIA Image Scaling。DittoSR 由它自己的 dittosr.ini 决定。
+
+The game's own render size, as a part of the screen. Only used while no larp upscaler runs.
+游戏自带的渲染尺寸，按屏幕的比例算。只有在不启用 larp 超分时才用。
+
+The game's own anti-aliasing: 0 is off. Leave it at Default with an upscaler, which smooths edges itself.
+游戏自带的抗锯齿：0 为关闭。开着超分时请保持“默认”，超分自己会平滑边缘。
+
+Makes the finished picture brighter or darker, in steps of light (EV). Changes at once.
+把成片调亮或调暗，按曝光档（EV）算。立即生效。
+
+The picture's gamma. The game's own is 15, which is gamma 2.4.
+画面的伽马。游戏默认是 15，相当于伽马 2.4。
+
+How many screen refreshes each frame waits for: 2 on a 60 Hz screen is 30 frames a second. It only limits the frame rate while the game has no frame rate cap.
+每一帧等几次屏幕刷新：60 Hz 屏幕上填 2 就是每秒 30 帧。只有在游戏没设帧率上限时才起作用。
+
+How many pictures are on screen for each frame the game makes: 2x doubles them. Needs an upscaler. FSR and DittoSR make 2x at most.
+游戏每生成一帧，屏幕上显示几张：2× 就是翻倍。需要超分。FSR 和 DittoSR 最多 2×。
+
+The graphics driver starts each frame as late as it can, so what you press shows sooner. Boost also keeps the card at its highest clock. NVIDIA cards only.
+显卡驱动会尽量晚地开始渲染每一帧，所以你按下的操作会更早显示出来。“加速”还会让显卡保持最高频率。只支持 NVIDIA 显卡。
+
+The longest a blur can get. The game's own is 16.
+模糊最长能拖多远。游戏默认是 16。
+
+How strong the blur is. The game's own is 1.
+模糊的强度。游戏默认是 1。
+
+Asks for textures one or two levels coarser than the game wants, at every distance. Each level down saves about three quarters of the nearest textures' video memory: for a card whose memory fills.
+在每个距离上都向显卡申请比游戏要求粗一到两级的纹理。每降一级，最近处纹理的显存大约省下四分之三：给显存吃紧的卡用。
+
+For NVIDIA cards with Resizable BAR where Windows lacks GPU upload heaps: RTX 20, or RTX 30 to 50 on Windows 10 or Windows 11 before 24H2. Read when the game starts.
+给有 Resizable BAR、但 Windows 缺少 GPU 上传堆支持的 NVIDIA 卡：RTX 20，或运行在 Windows 10 及 24H2 之前的 Windows 11 上的 RTX 30 到 50。游戏启动时读取。
+
+Experimental: where the radar sits on an ultrawide screen.
+实验性：超宽屏上雷达的位置。
+
+Experimental: the radar's size, from its bottom left corner.
+实验性：雷达的大小，从它左下角算起。
+
+The view from the character's eyes, on foot and driving. F7 switches it in the game. Game build 1.0.2.1 only.
+从角色眼睛看出去的视角，步行和开车时都有。游戏里按 F7 切换。仅限游戏 1.0.2.1 版本。
+
+larp found nothing in the game that reads this.
+larp 在游戏里没找到任何读取这一项的地方。
+
+The flat stand-ins the game draws in place of far away objects.
+游戏用来替代远处物体的扁平替身模型。
+
+Light passing under skin and similar surfaces.
+光线在皮肤等表面下的透射。
+
+Light through leaves, cloth and other thin surfaces.
+光线穿过树叶、布料等薄面的效果。
+
+Snow, mud and sand that give way underfoot and under wheels.
+在脚下和车轮下会塌陷的雪、泥和沙。
+
+Depth drawn onto flat surfaces such as bricks and cobbles.
+画在砖块、鹅卵石这类平面上的凹凸深度。
+
+Objects smaller than this aren't drawn: higher draws fewer.
+小于这个尺寸的物件不绘制：值越高画得越少。
+
+How many vehicles can be in high detail at once.
+同时能有多少辆车保持高细节。
+
+Each step halves the lens flares' resolution.
+每升一步，镜头光晕的分辨率减半。
+
+Each step halves the resolution of decoration textures.
+每升一步，装饰纹理的分辨率减半。
+
+Below 0 textures are sharper, above 0 blurrier.
+小于 0 纹理更锐，大于 0 更糊。
+
+How many textures the game may sharpen in one frame, at most.
+一帧内游戏最多能锐化多少张纹理。
+
+Samples for screen-space reflections and shading: more is smoother and slower.
+屏幕空间反射和着色的采样数：越多越平滑也越慢。
+
+Lets the game run some of its work on the card's compute queue, beside the drawing.
+允许游戏把一部分工作放到显卡的计算队列上，和绘制并行。
+
+Lets the game copy data on the card's own copy queues.
+允许游戏用显卡自己的复制队列来传数据。
+
+The detail of the scene the game traces its rays through.
+游戏追踪光线时所用场景的细节程度。
+
+Shades parts of the picture in less detail where it hardly shows: on saves work.
+在几乎看不出来的地方用更低细节着色：开启能省性能。
+
+Dents and damage on vehicles and objects.
+车辆和物件上的凹陷与损伤。
+
+Fog and light shafts at full resolution.
+雾和光束用全分辨率。
+
+Smooth edges on the map.
+地图上的边缘平滑。
+
+larp's own folder
+larp 自己的文件夹
+
+Transfer saves…
+转移存档…
+
+Looking for saves from other launchers…
+正在查找其他启动器的存档…
+
+Transfer saves
+转移存档
+
+Saves from another launcher:\n{0}\n\nTransfer copies them here and leaves the originals where they are. If your other launcher keeps them somewhere else, pick its folder.
+其他启动器的存档：\n{0}\n\n“转移”会把它们复制到这里，原文件留在原地。如果你的另一个启动器把它们放在别处，请选择它的文件夹。
+
+Pick a folder…
+选择文件夹…
+
+Transfer
+转移
+
+Ignition found no saves from other launchers in the usual places. Pick the other launcher's folder, or the folder its saves are in.
+Ignition 在常见位置没找到其他启动器的存档。请选择那个启动器的文件夹，或者它存放存档的文件夹。
+
+The other launcher's folder, or the folder its saves are in
+那个启动器的文件夹，或者它存放存档的文件夹
+
+Those are the saves this launcher already has.
+那些是当前启动器已有的存档。
+
+No saves in that folder.
+那个文件夹里没有存档。
+
+You already have {0} of these saves here: {1}. Replace them with the other launcher's copies? Ignition backs up every save first.
+这里面有 {0} 个存档你这里已经有了：{1}。要用另一个启动器的副本替换它们吗？Ignition 会先备份每一个存档。
+
+Keep mine
+保留我的
+
+Transferred 1 save.
+已转移 1 个存档。
+
+Transferred {0} saves.
+已转移 {0} 个存档。
+
+Ignition couldn't copy {0}. The Log tab says why.
+Ignition 无法复制 {0}，原因见日志页。
+
+Model {0}
+模型 {0}
+
+DLSS model
+DLSS 模型
+
+The AI model DLSS uses to draw the picture. J and K are from DLSS 4. L and M are the newer DLSS 4.5 models. M is made for Performance and L for Ultra Performance. larp picks M by default.
+DLSS 用来绘制画面的 AI 模型。J 和 K 来自 DLSS 4，L 和 M 是更新的 DLSS 4.5 模型。M 是为性能模式做的，L 是为极致性能模式做的。larp 默认选 M。
+
+FSR auto exposure
+FSR 自动曝光
+
+FSR can work out the picture's brightness itself when the game asks it to. Off leaves that to the game. This is experimental, so try Off if the brightness looks wrong with FSR.
+游戏要求时，FSR 可以自己算出画面亮度。关掉就把这件事交回给游戏。这是实验性功能，如果用 FSR 时亮度不对，就试试关掉。
+
+{0} (a larp fork)
+{0}（larp 的一个 fork）
+
+larp fork found
+发现 larp fork
+
+Install the fork
+安装这个 fork
+
+{0} holds a fork of larp, which is a build someone else made from larp with their own changes.
+{0} 里是 larp 的一个 fork，也就是别人拿 larp 改出来的版本。
+
+Ignition starts the fork with its own options (options.ini and bin\extra-env.txt). Your saves and settings stay in Ignition's data folder. If the fork kept saves somewhere else, bring them over with Saves > Transfer saves. Ignition doesn't offer larp updates while a fork is installed, but Check now in Settings still finds them.
+Ignition 会用这个 fork 自己的选项（options.ini 和 bin\extra-env.txt）启动它。你的存档和设置仍留在 Ignition 的 data 文件夹里。如果这个 fork 把存档放在别处，用“存档 > 转移存档”搬过来。装着 fork 时 Ignition 不会主动提示 larp 更新，但设置里的“立即检查”仍然能找到。
+
+The game asked to be started again. Starting it…
+游戏要求重新启动，正在启动…
+
+larp (CNF)
+larp (CNF)
+
+Custom…
+自定义…
+
+Choose what to install
+选择要安装什么
+
+larp (CNF) below installs a community version ({0}), not the official build.
+下面的 larp (CNF) 装的是社区版本（{0}），不是官方版本。
+
+Ignition is the launcher only. Choose what it starts the game with:
+Ignition 只是启动器。请选择它用什么来启动游戏：
+
+larp (CNF): downloaded from its GitHub releases ({0}), the build for your {1} graphics card.
+larp (CNF)：从它的 GitHub 发布页（{0}）下载，是适配你 {1} 显卡的版本。
+
+Darner: another translation layer, from its GitHub releases ({0}). It needs an NVIDIA RTX graphics card.
+Darner：另一个翻译层，来自它的 GitHub 发布页（{0}）。需要 NVIDIA RTX 显卡。
+
+Custom: a fork of larp, from its GitHub repository or a zip.
+自定义：larp 的一个 fork，来自它的 GitHub 仓库或一个压缩包。
+
+If you put a larp zip in this folder, next to {0}, Ignition installs it as soon as it appears.
+如果你把 larp 压缩包放进这个文件夹、和 {0} 放在一起，它一出现 Ignition 就会安装。
+
+Looking up the releases of {0}…
+正在查找 {0} 的发布…
+
+{0} has no release with a zip to download. Download the fork's zip yourself and choose it with "Is your fork not on GitHub?".
+{0} 没有可下载的压缩包发布。请自己下载这个 fork 的压缩包，然后用“你的 fork 不在 GitHub 上？”来选择它。
+
+Install a larp fork
+安装 larp fork
+
+Type the fork's GitHub repository as owner/name, or paste its link. Ignition downloads the zip from its newest release and installs it. Updates for it also come from there.
+把这个 fork 的 GitHub 仓库按 owner/name 填进去，或者粘贴它的链接。Ignition 会从它最新的发布里下载压缩包并安装，之后的更新也从那里来。
+
+Is your fork not on GitHub?
+你的 fork 不在 GitHub 上？
+
+Type the fork's repository first.
+请先填写这个 fork 的仓库。
+
+Install a fork from a zip
+从压缩包安装 fork
+
+Choose the fork's zip. Ignition looks for bin\larp.exe in it and puts every file where it keeps larp's own. A zip put next to {0} is installed as soon as it appears, too.
+选择这个 fork 的压缩包。Ignition 会在里面找 bin\larp.exe，并把每个文件放到它存放 larp 文件的位置。放在 {0} 旁边的压缩包也会一出现就被安装。
+
+FORKS IGNITION SUPPORTS
+IGNITION 支持的 FORK
+
+GimzzyLarp (GimzzyLarpV4.0.4.zip and later): started with its own options in options.ini, bin\extra-env.txt, its keyboard bindings, its MFG Unlocker set-up and F10 > Restart now.
+GimzzyLarp（GimzzyLarpV4.0.4.zip 及以后）：用它在 options.ini 和 bin\extra-env.txt 里的选项启动，带上它的键盘绑定、它的 MFG Unlocker 配置和 F10 > Restart now。
+
+Any other fork packaged like larp, with bin\larp.exe in its zip: installed and started the way larp is.
+其他任何打包方式和 larp 一样、压缩包里有 bin\larp.exe 的 fork：按 larp 的方式安装和启动。
+
+The fork's zip
+fork 的压缩包
+
+none
+无
+
+FORK ON GITHUB
+GITHUB 上的 FORK
+
+Is your fork not on GitHub? Choose a zip
+你的 fork 不在 GitHub 上？选择压缩包
+
+Updates come from {0}. Its zips must hold bin\larp.exe like larp's. Picking larp goes back to {1}.
+更新来自 {0}。它的压缩包里必须和 larp 一样带 bin\larp.exe。选回 larp 就回到 {1}。
+
+{0} is installed from a zip. A newer one installs the same way: choose it below, or put it next to {1}.
+{0} 是从压缩包安装的。更新的版本也用同样方式安装：在下面选择它，或者放到 {1} 旁边。
+
+Type the GitHub repository of a larp fork as owner/name, or paste its link, then press Use. Ignition finds its newest release and offers to install it in place of yours. It backs up your saves first.
+把 larp fork 的 GitHub 仓库按 owner/name 填进去，或粘贴链接，然后点“使用”。Ignition 会找它最新的发布，并询问是否装上去替换你的。它会先备份存档。
+
+Updates come from larp again. Check now in Settings offers its newest release.
+更新又回到 larp 了。设置里的“立即检查”会提供它最新的发布。
+
+Ignition keeps your saves, settings, options and game folder, and it leaves the zip where it is.
+Ignition 会保留你的存档、设置、选项和游戏文件夹，压缩包留在原处。
+
+Install a fork from a zip or folder
+从压缩包或文件夹安装 fork
+
+Choose the fork's zip, or the folder you unzipped it into. If you put a zip next to {0}, Ignition also installs it as soon as it appears.
+选择这个 fork 的压缩包，或者你解压出来的文件夹。如果你把压缩包放在 {0} 旁边，它一出现 Ignition 也会安装。
+
+HOW IGNITION READS A FORK
+IGNITION 如何识别 FORK
+
+Ignition looks for larp.exe anywhere inside it, in a bin\ folder or loose with its files around it. It puts each file where it keeps larp's own files.
+Ignition 会在里面任何位置找 larp.exe，无论是在 bin\ 文件夹里，还是散在它自己的文件旁边。然后把每个文件放到它存放 larp 文件的位置。
+
+Ignition takes the version from its BUILD.txt. If a fork has no BUILD.txt, or one that isn't larp's, Ignition names it after the zip, the folder or its notes.
+Ignition 从它的 BUILD.txt 取版本号。如果这个 fork 没有 BUILD.txt，或者那不是 larp 的格式，Ignition 就用压缩包名、文件夹名或它的说明来命名。
+
+Ignition reads its launch script (bin\launch.ps1) but never runs it. Instead, Ignition passes larp the same switches from options.ini and from bin\extra-env.txt.
+Ignition 会读它的启动脚本（bin\launch.ps1），但从不运行它。它改为把同样的开关从 options.ini 和 bin\extra-env.txt 传给 larp。
+
+Choose folder…
+选择文件夹…
+
+The folder the fork is in (the one with larp.exe or its bin\ folder)
+fork 所在的文件夹（有 larp.exe 或它的 bin\ 文件夹的那个）
+
+Choose a folder
+选择文件夹
+
+Yours: {0}\nIn the folder: {1}
+你的：{0}\n文件夹里：{1}
+
+Ignition keeps your saves, settings, options and game folder, and it leaves the folder where it is.
+Ignition 会保留你的存档、设置、选项和游戏文件夹，那个文件夹留在原处。
+
+Updates come from {0}, whatever the layout of its zips. If you pick larp, updates come from {1} again.
+更新来自 {0}，不管它的压缩包怎么组织。如果选回 larp，更新又来自 {1}。
+
+Ignition installed {0} from a zip or folder. Install a newer one the same way, by choosing it below or by putting its zip next to {1}.
+Ignition 已从压缩包或文件夹安装了 {0}。更新的版本也用同样方式安装：在下面选择它，或把它的压缩包放到 {1} 旁边。
+
+The larp builds below are community versions. None of them is the official build.
+下面这些 larp 版本都是社区版本，没有一个官方版本。
+
+larp: a build of larp from its releases, the one for your {0} graphics card. Pick which one from the list.
+larp：来自其发布版本的 larp 构建，适配你的 {0} 显卡。从列表里选一个。
+
+Custom: a fork of larp, from its GitHub repository, a zip or a folder.
+自定义：larp 的一个 fork，来自它的 GitHub 仓库、压缩包或文件夹。
+
+Ignition found a larp installation next to it:
+Ignition 在它旁边发现了一个 larp 安装：
+
+Do you want to use it? Ignition copies its files into its own folder, along with its saves and settings (data\) if it has any. The original folder stays as it is.
+要用它吗？Ignition 会把它的文件复制到自己的文件夹，如果有存档和设置（data\）也一并带过来。原文件夹保持不动。
+
+Do you want to use it? Ignition installs it into its own folder and leaves the zip as it is.
+要用它吗？Ignition 会把它安装到自己的文件夹，压缩包留在原处。
+
+larp found
+发现 larp
+
+No, see other options
+不用，看看其他选项
+
+Use it
+使用它
+
+Install the fork?
+要安装这个 fork 吗？
+
+That folder holds too many files to be a larp. Choose the folder the fork is in.
+那个文件夹里的文件太多，不像是 larp。请选择这个 fork 所在的文件夹。
+
+Couldn't read that folder:
+无法读取那个文件夹：
+
+There's no larp.exe in {0}, so it holds no larp.
+{0} 里没有 larp.exe，所以它不是 larp。
+
+larp.exe: {0}
+larp.exe：{0}
+
+It has no bin\ folder, so Ignition puts the files around larp.exe into bin\.
+它没有 bin\ 文件夹，所以 Ignition 会把 larp.exe 周围的文件都放进 bin\。
+
+and
+和
+
+the zip's name
+压缩包的名字
+
+the folder's name
+文件夹的名字
+
+Build: {0}, a larp fork, from its BUILD.txt.
+版本：{0}，一个 larp fork，取自它的 BUILD.txt。
+
+Build: {0}. It has no BUILD.txt, so Ignition names it after {1}.
+版本：{0}。它没有 BUILD.txt，所以 Ignition 用{1}来命名。
+
+Build: {0}. Its BUILD.txt isn't larp's, so it's a fork. Ignition names it after {1}.
+版本：{0}。它的 BUILD.txt 不是 larp 的格式，所以这是个 fork，Ignition 用{1}来命名。
+
+Build: {0}, from its BUILD.txt.
+版本：{0}，取自它的 BUILD.txt。
+
+It doesn't bring {0}, so Ignition keeps your larp's.
+它没有带 {0}，所以 Ignition 保留你 larp 里的那一份。
+
+It doesn't bring {0}, which larp needs to start. Run its configure.cmd (in scripts\) once after installing.
+它没有带 {0}，而 larp 需要它才能启动。安装后在 scripts\ 里运行一次它的 configure.cmd。
+
+Launch script (bin\launch.ps1): its switches are passed too, as options.ini sets them: {0}.
+启动脚本（bin\launch.ps1）：它设置的开关也会一起传过去，按 options.ini 里的设置：{0}。
+
+Launch script (bin\launch.ps1): it sets nothing Ignition doesn't set itself.
+启动脚本（bin\launch.ps1）：它没有设置任何 Ignition 自己不会设置的东西。
+
+bin\extra-env.txt: Ignition also passes its LARP_ lines.
+bin\extra-env.txt：Ignition 也会把里面的 LARP_ 行传过去。
+
+That folder is Ignition's own, or holds it. Choose the folder the fork is in.
+那个文件夹是 Ignition 自己的，或者包含了它。请选择这个 fork 所在的文件夹。
+
+That folder is inside the larp Ignition runs, and the install replaces it. Copy it somewhere else first.
+那个文件夹在 Ignition 运行的 larp 里面，安装会把它替换掉。请先复制到别处。
+
+Copying its saves and settings…
+正在复制它的存档和设置…
+
+Its saves couldn't be copied:
+它的存档无法复制：
+
+Mod browser
+mod 浏览
+
+Ignition is setting up ReShade. Play when it's done.
+Ignition 正在配置 ReShade，弄完再开始游戏。
+
+INSTALL RESHADE
+安装 RESHADE
+
+TURN OFF
+关闭
+
+TURN ON
+开启
+
+OPEN ITS FOLDER
+打开它的文件夹
+
+UNINSTALL
+卸载
+
+REINSTALL
+重新安装
+
+UPDATE TO {0}
+更新到 {0}
+
+LOOK
+画面风格
+
+Sharper
+更锐利
+
+Vivid
+鲜艳
+
+Cinematic
+电影感
+
+My own
+我自己的
+
+No effects: ReShade is there, but the picture is the game's own.
+不加特效：ReShade 装着，但画面还是游戏原样。
+
+Contrast Adaptive Sharpening: crisper edges and textures, most of all with an upscaler.
+对比度自适应锐化：边缘和纹理更清晰，开超分时效果最明显。
+
+Richer colours (Vibrance), a little more contrast (Curves) and light sharpening.
+颜色更饱满（Vibrance）、对比稍强（Curves），再轻度锐化。
+
+Filmic colours (Tonemap and Curves), a soft vignette and fine film grain.
+电影感的影调（Tonemap 和 Curves）、柔和的暗角，以及细腻的胶片颗粒。
+
+ReShade's own preset (ReShadePreset.ini): the effects you switch on in its menu in the game.
+ReShade 自己的预设（ReShadePreset.ini）：你在游戏里它的菜单中打开的那些特效。
+
+IN THE GAME
+游戏内
+
+Set in the game
+在游戏里设置
+
+Open ReShade's menu
+打开 ReShade 的菜单
+
+No key
+未设按键
+
+Effects on or off
+特效开或关
+
+Screenshot
+截图
+
+Show the frame rate in a corner (ReShade's own counter)
+在角落显示帧率（ReShade 自带的计数器）
+
+Performance mode (the effects run faster, but you can't change them in the game)
+性能模式（特效跑得更快，但你不能在游戏里改它们）
+
+ReShade's menu in the game sets every effect and its values, and saves your changes into the look you're using. You control it with the mouse and keyboard, and the controller keeps controlling the game.
+游戏里 ReShade 的菜单能设置每个特效及其数值，并把你的改动保存到你正在用的那套风格里。你用鼠标键盘操作它，手柄仍然控制游戏。
+
+SCREENSHOTS
+截图
+
+OPEN FOLDER
+打开文件夹
+
+CHANGE…
+更改…
+
+EFFECT PACKAGES
+特效包
+
+The packages ReShade's own setup offers. Ignition downloads each one from its GitHub repository. The looks above use SweetFX's effects. If you untick a package, Ignition removes it.
+ReShade 自带安装程序提供的那些包。Ignition 会从各自的 GitHub 仓库下载。上面的风格用到 SweetFX 的特效。取消勾选某个包，Ignition 就会把它删掉。
+
+ABOUT RESHADE
+关于 RESHADE
+
+ReShade is made by crosire and isn't part of Ignition or {0}. Ignition downloads it from reshade.me and puts it next to {1} as dxgi.dll. It only ever runs inside the game. If the game doesn't start or its picture looks wrong with ReShade, turn it off here.
+ReShade 由 crosire 制作，不属于 Ignition 或 {0}。Ignition 从 reshade.me 下载它，以 dxgi.dll 的名字放到 {1} 旁边。它只在游戏内运行。如果开着 ReShade 游戏起不来或画面异常，就在这里关掉它。
+
+{0} already has a dxgi.dll from another tool. Ignition leaves it alone, so ReShade can't go next to it.
+{0} 里已经有一个别的工具放的 dxgi.dll，Ignition 不去动它，所以 ReShade 放不进去。
+
+ReShade isn't installed. It draws effects over the game's picture to make it sharper, more colorful or more like a film. Ignition downloads it from reshade.me and sets it up for {0}. Press Home in the game to open its menu.
+ReShade 还没安装。它在游戏画面之上叠加特效，让画面更锐、更艳或者更像电影。Ignition 会从 reshade.me 下载并把它配好给 {0}。游戏里按 Home 打开它的菜单。
+
+ReShade {0} is installed and on. Press Home, or the key below, in the game to open its menu.
+ReShade {0} 已安装并开启。游戏里按 Home 或下面的键打开它的菜单。
+
+ReShade {0} is installed but off, so the game starts without it.
+ReShade {0} 已安装但处于关闭状态，游戏启动时不加载它。
+
+ReShade {0} is out.
+ReShade {0} 已发布。
+
+ReShade saves screenshots (PNG) into {0}
+ReShade 会把截图（PNG）存到 {0}
+
+Stop the game first, because ReShade reads its settings when the game starts.
+请先停止游戏，因为 ReShade 在游戏启动时读取设置。
+
+Saved. ReShade uses it the next time the game starts.
+已保存。ReShade 下次启动游戏时生效。
+
+Where ReShade saves its screenshots
+ReShade 保存截图的位置
+
+Couldn't set up ReShade:
+无法配置 ReShade：
+
+Downloading {0}… {1}%
+正在下载 {0}… {1}%
+
+reshade.me didn't say which ReShade version is the newest.
+reshade.me 没有说明哪个 ReShade 版本是最新的。
+
+ReShade is installed with the Sharper look. Press Home in the game to open its menu.
+ReShade 已安装，使用“更锐利”风格。游戏里按 Home 打开它的菜单。
+
+ReShade is installed. The game uses it the next time it starts.
+ReShade 已安装。游戏下次启动时生效。
+
+ReShade is on. The game uses it the next time it starts.
+ReShade 已开启。游戏下次启动时生效。
+
+ReShade is off: the game starts without it.
+ReShade 已关闭：游戏启动时不加载它。
+
+Uninstall ReShade?
+要卸载 ReShade 吗？
+
+Ignition moves ReShade, its settings, effects and looks out of {0} to the Recycle Bin. The game starts without it.
+Ignition 会把 ReShade 及其设置、特效和风格从 {0} 移到回收站，游戏启动时不加载它。
+
+ReShade is uninstalled.
+ReShade 已卸载。
+
+The {0} look is set. The game uses it the next time it starts.
+已设为“{0}”风格。游戏下次启动时生效。
+
+Ignition installed {0}. Its effects show in ReShade's menu the next time the game starts.
+Ignition 已安装 {0}。游戏下次启动时它的特效会出现在 ReShade 的菜单里。
+
+{0} is taken out.
+{0} 已移除。
+
+The look is now None, because the other looks need its effects.
+风格现在变成“无”，因为其他风格需要它的特效。
+
+{0} already has a dxgi.dll that isn't ReShade. Remove it first.
+{0} 里已经有一个不是 ReShade 的 dxgi.dll，请先移除它。
+
+The download from reshade.me isn't ReShade.
+从 reshade.me 下载到的不是 ReShade。
+
+{0} has no effects in it.
+{0} 里没有任何特效。
+
+Keep your mods?
+要保留你的 mod 吗？
+
+Installing this larp replaces bin\, where these are kept: {0}.
+安装这个 larp 会替换 bin\，这些东西都存在里面：{0}。
+
+Update with mods. They move into the new build as they are.
+带 mod 更新。它们会原样移到新版本里。
+
+Update without mods. Ignition uninstalls every mod, and VISE and ReShade stay with the old bin\. You can install them again from Mods whenever you like.
+不带 mod 更新。Ignition 会卸载所有 mod，VISE 和 ReShade 留在旧的 bin\ 里。你随时可以从 MOD 页重新安装它们。
+
+Mods made for one larp build usually work on the next. If the game crashes after the update, update without them.
+给一个 larp 版本做的 mod 通常在下个版本也能用。如果更新后游戏崩溃，就不带 mod 更新。
+
+Update without mods
+不带 mod 更新
+
+Update with mods
+带 mod 更新
+
+Not updated; nothing was changed.
+没有更新，什么都没改。
+
+Mods are off. The game starts without VISE, ReShade and every mod.
+MOD 已关闭。游戏启动时不加载 VISE、ReShade 和任何 mod。
+
+ReShade {0} is off because the other mods are off (Mods on (VISE) is unticked). It comes back when you turn them on.
+ReShade {0} 处于关闭状态，因为其他 mod 都关了（“开启 MOD（VISE）”没勾）。重新勾上它就会恢复。
+
+No mods yet. When the game starts, Darner loads the .dll files in its mods folder (%LOCALAPPDATA%\darner\mods).
+还没有 mod。游戏启动时，Darner 会加载它 mods 文件夹（%LOCALAPPDATA%\darner\mods）里的 .dll 文件。
+
+Darner loads the ticked mods when it starts the game. Unticked mods stay in its mods folder but don't load.
+Darner 启动游戏时会加载勾选的 mod。没勾的留在它的 mods 文件夹里但不会加载。
+
+OPEN EFFECTS FOLDER
+打开特效文件夹
+
+Put your own effects (.fx files, with their .fxh files) in this folder. ReShade's menu lists them the next time the game starts.
+把你自己的特效（.fx 文件及其 .fxh 文件）放进这个文件夹。游戏下次启动时 ReShade 的菜单会把它们列出来。
+
+This mod needs {0}, and it isn't there.
+这个 mod 需要 {0}，但它不存在。
+
+HIDE CURSOR HOTKEY
+隐藏鼠标指针热键
+
+Press it in the game to hide the mouse pointer, and press it again to show it. The pointer comes back on its own when you switch to another window or the game closes. Click the button, then press the keys. Backspace turns it off.
+在游戏里按它隐藏鼠标指针，再按一次显示。切换到别的窗口或游戏关闭时，指针会自己回来。先点按钮，再按键。退格键可以取消。
+
+A folder of its own keeps them together. New folder makes one here, Choose folder lets you pick or make one somewhere else, and then {0} moves there.
+单用一个文件夹能把它们放在一起。“新建文件夹”在这里建一个，“选择文件夹”可以在别处选或建一个，之后 {0} 会搬过去。
+
+New folder
+新建文件夹
+
+Choose or make the folder larp goes into.
+选择或新建一个 larp 要放进去的文件夹。
+
+Ignition couldn't be moved there:
+无法把 Ignition 移到那里：
+
+Ignition brought your settings and saves over from {0}.
+Ignition 已把你的设置和存档从 {0} 搬了过来。
+
+MODERN
+现代布局
+
+PC is larp's own Classic PC layout and matches the game's Default control scheme. Space jumps, Shift runs, Ctrl crouches, B is melee, and F and E interact. larp adds the keys of newer builds to it automatically. Modern is larp's older layout, which puts jump on Shift. Only pick it if the game's control scheme is set to Classic. If you change a key, the layout becomes Custom.
+PC 布局是 larp 自带的 Classic PC 布局，对应游戏的 Default 操控方案：空格跳、Shift 跑、Ctrl 蹲、B 近战、F 和 E 互动。larp 会自动把新版本的按键加进去。“现代布局”是 larp 较早的布局，把跳跃放在 Shift 上。只有在游戏的操控方案设为 Classic 时才选它。改动任何一个键，布局就会变成“自定义”。
+
+SDL3.dll is in larp's bin folder. While it's there, larp reads controllers through SDL, and the adaptive triggers and light bar don't get anything from the game.
+larp 的 bin 文件夹里有 SDL3.dll。只要它在，larp 就通过 SDL 读手柄，自适应扳机和灯条就拿不到游戏给的数据。
+
+Turn SDL3.dll off
+关闭 SDL3.dll
+
+Ignition renamed SDL3.dll to SDL3.dll.off. The adaptive triggers and light bar will work the next time you start the game.
+Ignition 已把 SDL3.dll 改名为 SDL3.dll.off。下次启动游戏时自适应扳机和灯条就能用了。
+
+Couldn't rename SDL3.dll:
+无法重命名 SDL3.dll：
+
+Haptics over USB (the game's vibration through the DualSense's own motors)
+USB 触觉反馈（游戏的震动用 DualSense 自己的马达）
+
+Trigger strength
+扳机力度
+
+STRONG
+强
+
+MEDIUM
+中
+
+WEAK
+弱
+
+Ignition only passes a setting to larp if you changed it from the default. A setting passed this way overrides larp's own F10 > Controls. If you leave everything at the defaults, F10 decides. Builds that don't have these settings ignore them.
+只有你把某项从默认值改过，Ignition 才会把它传给 larp。这样传过去的设置会覆盖 larp 自己 F10 > Controls 里的值。如果全部保持默认，就由 F10 决定。没有这些设置的版本会忽略它们。
+
+Changelog
+更新日志
+
+Changelog: what changed in each version
+更新日志：每个版本改了什么
+
+What changed in each version
+每个版本改了什么
+
+IGNITION
+IGNITION
+
+Reading the changelog
+正在读取更新日志
+
+Open on GitHub
+在 GitHub 上打开
+
+Loading the changelog from GitHub…
+正在从 GitHub 加载更新日志…
+
+Couldn't load the changelog from GitHub:
+无法从 GitHub 加载更新日志：
+
+GitHub lists no releases of Ignition yet.
+GitHub 上还没有 Ignition 的任何发布。
+
+The version you have
+你当前的版本
+
+Mission
+任务
+
+Progress
+进度
+
+Type
+类型
+
+Autosave
+自动存档
+
+Manual save
+手动存档
+
+Manual
+手动
+
+{0} added the mission names, progress and pictures.
+{0} 提供了任务名称、进度和图片。
+
+GAME WINDOW TITLE
+游戏窗口标题
+
+Show the frame rate in the game window's title
+在游戏窗口标题里显示帧率
+
+larp and its forks write the frame rate, the time per frame and the draw calls after the game window's title, for example "Grand Theft Auto VI | 60 fps 16.7 ms/frame". Ignition takes that part out unless you turn this on.
+larp 及其 fork 会在游戏窗口标题后面写上帧率、每帧耗时和绘制调用数，例如 “Grand Theft Auto VI | 60 fps 16.7 ms/frame”。除非你打开这个开关，Ignition 会把那部分去掉。
+
+Open controls.ini
+打开 controls.ini
+
+Put back dilih's keys
+恢复 dilih 的按键
+
+larp-dilih's keys only do what their names say with the game's Classic control scheme. In the game, open Settings > Controls and set Control scheme to Classic. With the Default scheme, Shift jumps, Space hits and V crouches.
+larp-dilih 的按键只有在游戏的 Classic 操控方案下才符合名字的意思。在游戏里打开 设置 > 控制，把操控方案设为 Classic。用 Default 方案时，Shift 是跳跃、空格是攻击、V 是蹲下。
+
+Click a key, then press the new key or mouse button. Right-click a key to clear it. Ignition saves them to dilih's controls.ini, by situation, and dilih reads it when the game starts.
+点一个按键，然后按下新的按键或鼠标键。右键可清除某个键。Ignition 会按场景把它们存进 dilih 的 controls.ini，dilih 在游戏启动时读取。
+
+Getting dilih's keys from GitHub…
+正在从 GitHub 获取 dilih 的按键…
+
+Couldn't get dilih's keys from GitHub ({0}). Until then dilih plays with its built-in keys.
+无法从 GitHub 获取 dilih 的按键（{0}）。在那之前 dilih 使用它内置的按键。
+
+Your keys are in {0} now. Getting dilih's keys from GitHub…
+你的按键现在在 {0} 里。正在从 GitHub 获取 dilih 的按键…
+
+Everywhere
+所有场景
+
+On foot
+步行
+
+Aiming (right mouse held)
+瞄准（按住鼠标右键）
+
+Flying
+飞行
+
+Cycling
+骑自行车
+
+Swimming
+游泳
+
+Parachute
+跳伞
+
+Phone
+手机
+
+Weapon wheel (Tab held)
+武器轮盘（按住 Tab）
+
+Minigame (U switches it)
+小游戏（按 U 切换）
+
+Menus and the map
+菜单和地图
+
+MOUSE LOCK
+鼠标锁定
+
+Keep the mouse inside the game window
+把鼠标限制在游戏窗口内
+
+When you click into the game, the mouse pointer stays inside its window and can't slip onto another screen. Alt+Tab or the Windows key lets it go.
+点进游戏后，鼠标指针会留在窗口内，不会溜到另一块屏幕上。Alt+Tab 或 Windows 键可以放开它。
+
+Another program already uses {0}. Choose other keys for it in Settings.
+{0} 已经被别的程序占用了。请在设置里为它换一组按键。
+
+Ignition couldn't download {0}. {1}
+Ignition 无法下载 {0}。{1}
+
+ACCOUNTS
+账号
+
+MANAGE ACCOUNTS
+管理账号
+
+You play as {0}. Each account has its own saves and game settings.
+你正在以 {0} 游玩。每个账号有自己的存档和游戏设置。
+
+Accounts
+账号
+
+Each account has its own saves and game settings. The game starts with the account you use here.
+每个账号有自己的存档和游戏设置。游戏会以你在这里使用的账号启动。
+
+Add account
+添加账号
+
+Done
+完成
+
+Edit
+编辑
+
+Use
+使用
+
+Player
+玩家
+
+Account
+账号
+
+Stop the game first, then switch accounts.
+请先停止游戏，再切换账号。
+
+Stop the game first, then delete the account you play with.
+请先停止游戏，再删除你在用的账号。
+
+Delete account
+删除账号
+
+Delete {0}? Ignition moves its saves and game settings into the backups folder, so you can still get them back.
+要删除 {0} 吗？Ignition 会把它的存档和游戏设置移到 backups 文件夹，还能找回来。
+
+Edit account
+编辑账号
+
+The name and picture show in Ignition. A new account starts with no saves.
+名字和头像会显示在 Ignition 里。新账号开始时没有存档。
+
+NAME
+名称
+
+Choose a picture…
+选择图片…
+
+Remove the picture
+移除图片
+
+The account's picture
+账号头像
+
+Pictures
+图片
+
+Ignition can't read that picture. Choose a PNG, JPG, BMP or GIF file.
+Ignition 读不了那张图。请选 PNG、JPG、BMP 或 GIF 文件。
+
+Type a name for the account first.
+请先给账号起个名字。
+
+Another account already has that name.
+已经有别的账号用了这个名字。
+
+Manage accounts…
+管理账号…
+
+Switch version
+切换版本
+
+Normal
+正式版
+
+Normal is the released version. The other versions come straight from the mod's branches on GitHub. They have the newest changes before they come out, and they can have bugs.
+正式版是已发布的版本。其他版本直接来自这个 mod 在 GitHub 上的分支，能提前拿到最新的改动，但也可能有 bug。
+
+{0} is now on {1}. The game uses it the next time it starts.
+{0} 已切换到 {1}。游戏下次启动时生效。
+
+Installed: {0}. An update is there.
+已安装：{0}，有更新可用。
+
+Switch to {0}
+切换到 {0}
+
+Which version?
+哪个版本？
+
+Switch versions?
+要切换版本吗？
+
+Choose which version of {0} to install.
+选择要安装 {0} 的哪个版本。
+
+Ignition puts the other version of {0} in place of this one, in the same place in the load order.
+Ignition 会把 {0} 的另一个版本放到这个版本的位置上，加载顺序中的位置保持不变。
+
+CHOOSE VERSION
+选择版本
+
+larp stays on {0}, so Ignition doesn't offer its updates. Choose the newest version here to get them again.
+larp 停留在 {0}，所以 Ignition 不会提供它的更新。想恢复更新，在这里选最新版本。
+
+Install any release of {0}, older ones included. Ignition backs up your saves first.
+安装 {0} 的任意一个发布，包括旧的。Ignition 会先备份你的存档。
+
+Stop the game first, then choose the version.
+请先停止游戏，再选择版本。
+
+Ignition is installing an update. Choose the version when it's done.
+Ignition 正在安装更新，装完再选版本。
+
+{0} has no Windows {1} build to download.
+{0} 没有可下载的 Windows {1} 版本。
+
+Couldn't list the versions.
+无法列出版本。
+
+newest
+最新
+
+test
+测试
+
+larp is already on {0}.
+larp 已经是 {0} 了。
+
+Install {0}?
+要安装 {0} 吗？
+
+Ignition downloads {0}{1} from {2} and installs it in place of your larp. It backs up your saves first and keeps your settings, options and game folder.
+Ignition 会从 {2} 下载 {0}{1}，装上去替换你的 larp。它会先备份存档，并保留你的设置、选项和游戏文件夹。
+
+This isn't the newest version, so Ignition stops offering larp's updates. Choose the newest version here to get them again.
+这不是最新版本，所以 Ignition 不再提供 larp 的更新。想恢复更新，在这里选最新版本。
+
+This is a test version, and it can have bugs.
+这是测试版本，可能有 bug。
+
+larp stays on {0}, as you chose in Settings.
+按你在设置里的选择，larp 停留在 {0}。
+
+LARP VERSION
+larp 版本
+
+{0} and ReShade both need bin\dxgi.dll, so only one of them can be installed. Uninstall ReShade on the ReShade page first.
+{0} 和 ReShade 都需要 bin\dxgi.dll，所以只能装其中一个。请先在 ReShade 页卸载 ReShade。
+
+{0} uses bin\dxgi.dll, the file ReShade needs, so ReShade can't go next to it. Uninstall {0} on the Mods page to use ReShade.
+{0} 占用了 ReShade 需要的 bin\dxgi.dll，所以 ReShade 放不进去。想用 ReShade 请到 MOD 页卸载 {0}。
+
+ReShade can't go in
+ReShade 放不进去
+
+Uninstall ReShade first
+请先卸载 ReShade
+
+Widescreen
+超宽屏
+
+Screen size
+屏幕尺寸
+
+Field of view
+视野
+
+HUD width
+HUD 宽度
+
+Auto (from Resolution)
+自动（跟随分辨率）
+
+From the CNF Ultrawide mod. It stretches the picture to 21:9 or 32:9 for an ultrawide monitor. Off starts the game at 16:9 and keeps the mod installed.
+来自 CNF Ultrawide mod。它会把画面拉伸到 21:9 或 32:9 以适配超宽屏显示器。关掉则以 16:9 启动游戏，mod 仍然装着。
+
+Auto widens Resolution, so 2560 × 1440 becomes 3440 × 1440 at 21:9. Pick your monitor's own size if it isn't one of those.
+自动会加宽分辨率，例如 21:9 下 2560 × 1440 变成 3440 × 1440。如果你的显示器不是这些尺寸，请选它自己的尺寸。
+
+Below 1 moves the camera closer, above 1 moves it further away. At 32:9, try 0.85 or 0.9.
+小于 1 视角更近，大于 1 更远。32:9 下可以试试 0.85 或 0.9。
+
+How far the minimap, money and hints spread out. Menus and the map stay 16:9 in the middle.
+小地图、金钱和提示向两侧铺开的程度。菜单和地图仍保持在中间 16:9。
+
+All save files
+全部存档文件
+
+No save files match.
+没有匹配的存档文件。
+
+No save files yet. Check again later.
+还没有存档文件，过会儿再看。
+
+Save list checked.
+存档列表已检查。
+
+Add to my saves
+添加到我的存档
+
+Remove
+移除
+
+Remove {0}?
+要移除 {0} 吗？
+
+Ignition takes its saves out and puts back the saves of yours that it replaced.
+Ignition 会把它的存档移走，并把你被替换的存档放回去。
+
+{0} is removed, and your own saves are back.
+{0} 已移除，你自己的存档已恢复。
+
+Replace {0}?
+要替换 {0} 吗？
+
+{0} and {1} use the same save slots, so only one of them can be in your saves. Ignition takes out {1} first and puts your own saves back.
+{0} 和 {1} 用的是同一个存档位，所以只能留一个。Ignition 会先移出 {1}，并把你自己的存档放回去。
+
+{0} is in your saves. Load it from the game's menu.
+{0} 已在你的存档里，到游戏菜单里载入它。
+
+Add a save
+添加存档
+
+Each save goes into the game's save slots it uses. Ignition backs up every save first, and Remove puts your own saves back.
+每个存档会放进它使用的游戏存档位。Ignition 会先备份每个存档，而“移除”会把你自己的存档放回去。
+
+Add…
+添加…
+
+Esc keeps the old key.
+按 Esc 保留原来的键。
+
+larp-dilih reads this box when the game starts. Its README says what goes in it.
+larp-dilih 在游戏启动时读取这个框，里面的内容写它的 README。
+
+Open larp-dilih's README
+打开 larp-dilih 的 README
+
+The disk has {0} free, and the backup needs about {1}.
+磁盘还有 {0} 可用，备份大约需要 {1}。
+
+GAMEPAD
+手柄
+
+Gamepad
+手柄
+
+XBOX
+XBOX
+
+PLAYSTATION
+PlayStation
+
+Auto uses whatever you touched last. Controller only ignores the keyboard and mouse. A pad is read through larp itself, so Steam Input and DS4Windows must be closed: they hide the pad.
+自动跟随你最后碰的那个。仅手柄会忽略键鼠。手柄由 larp 自己读取，所以 Steam Input 和 DS4Windows 要关掉，它们会把手柄藏起来。
+
+Which buttons the game shows. PlayStation replaces the Xbox letters with the pad's symbols; it needs a larp build that has them.
+游戏显示哪套按键图标。PlayStation 会把 Xbox 的字母换成手柄符号；需要带这套图标的 larp 构建。
+
+DualSense
+DualSense
+
+Adaptive speed limiter (the R2 notch in cars, as on a PS5)
+自适应限速（汽车里 R2 的档位，和 PS5 一样）
+
+DualSense support (the PS5 patch's own triggers, haptics, rumble and light bar)
+DualSense 支持（PS5 补丁自带的扳机、触觉、震动和灯条）
+
+The last two are the PS5 patch's: a larp built from the CNF source with the DualSense patch. Other builds ignore them, and nothing breaks.
+最后两项是 PS5 补丁的东西：用 CNF 源码加上 DualSense 补丁编译出来的 larp 才有。别的构建会忽略，不会出问题。
+
+PS5 patch
+PS5 补丁
+
+Load PS5 saves (the patch's save support)
+加载 PS5 存档（补丁的存档支持）
+
+Lets the game list decrypted PS5 saves under Load Game. Converting them is not done here: the patch's own tool does that. Games saved by the Xbox build still load with or without this.
+让游戏在「载入游戏」里列出解密过的 PS5 存档。转换存档不在这里做，用补丁自带的小工具。Xbox 版本存的档不管开关都能读。
+
+Diagnostics
+诊断
+
+Write what is sent to the pad into the game's log, four times a second
+把发给手柄的数据每秒四次写进游戏日志
+
+Record the haptics into dualsense_haptics.wav in the game folder
+把触觉反馈录成游戏文件夹里的 dualsense_haptics.wav
+
+OPEN LOG
+打开日志
+
+Reading the last run's log…
+正在读取上次运行的日志…
+
+No log yet: start the game once, then check again.
+还没有日志：先启动一次游戏，再回来检查。
+
+The last run's log has the pad:
+上次运行的日志里能看到手柄：
+
+The prompts hook found another build of the game than the patch was made for.
+图标钩子发现游戏版本和补丁做的时候不一样。
+
+PlayStation button symbols: hook placed.
+PlayStation 按键图标：已挂上。
+
+The log has no DualSense lines: this larp build doesn't carry the PS5 patch, or the pad isn't plugged in by USB.
+日志里没有 DualSense 行：这个 larp 构建不带 PS5 补丁，或者手柄没插 USB。
+
+Xbox pads, plus DualShock 4 and DualSense pads over USB or Bluetooth, work without any setup. The haptics go through the pad's own USB audio, so a DualSense needs a cable for them.
+Xbox 手柄、DualShock 4 和 DualSense（USB 或蓝牙）都不用设置就能用。触觉反馈走手柄自己的 USB 音频，所以 DualSense 想用触觉得插线。
+
+Ignition only passes a setting to larp if you changed it from the default. A switch passed this way wins over larp's own F10 > Controls. Builds without these settings ignore them.
+只有你改了默认值，Ignition 才会把设置传给 larp。这样传过去的开关会压过 larp 自己 F10 > Controls 里的设置。没有这些设置的构建会忽略它们。
+
+Couldn't save the gamepad settings.
+保存手柄设置失败。
+
+Changing the gamepad settings
+正在修改手柄设置
+
+Gamepad settings saved. The game uses them the next time it starts.
+手柄设置已保存。游戏下次启动时生效。
+
+Gamepad settings saved.
+手柄设置已保存。
+

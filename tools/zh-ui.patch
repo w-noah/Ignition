@@ -1,0 +1,49 @@
+diff --git a/MainForm.Features.cs b/MainForm.Features.cs
+index eb4ef65..c138eb5 100644
+--- a/MainForm.Features.cs
++++ b/MainForm.Features.cs
+@@ -669,6 +669,8 @@ namespace Ignition
+             catch (Exception ex) { Log("controls.ini: " + ex.Message); }
+             var ini = Package.ReadIni(pkg.LauncherIni);
+             foreach (var kv in ControlsWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
++            // the Gamepad page's own switches (the PS5 patch's speed limiter, saves, its logs), the same way
++            foreach (var kv in GamepadWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
+             // larp-dilih has the DualSense's haptics off unless told otherwise, so the ticked box in Controls has to say it
+             // (not when dilih's own F10 menu or launcher set them: settings.ini has the line then)
+             if (!psi.EnvironmentVariables.ContainsKey("LARP_DS_HAPTICS") && ControlsWindow.OwnKeymap(pkg) && !HapticsChosenInGame())
+@@ -1059,5 +1061,14 @@ namespace Ignition
+                 if (w.Saved) { SetStatus(game != null ? L.T("Controls saved. The game uses them the next time it starts.") : L.T("Controls saved."), Theme.Good); NoteGameRestart(); }
+             }
+         }
++
++        void OpenGamepadWindow()
++        {
++            using (var w = new GamepadWindow(pkg))
++            {
++                WithPresence(L.T("Changing the gamepad settings"), () => w.ShowDialog(this));
++                if (w.Saved) { SetStatus(game != null ? L.T("Gamepad settings saved. The game uses them the next time it starts.") : L.T("Gamepad settings saved."), Theme.Good); NoteGameRestart(); }
++            }
++        }
+     }
+ }
+diff --git a/MainForm.cs b/MainForm.cs
+index 3fa335d..d568e05 100644
+--- a/MainForm.cs
++++ b/MainForm.cs
+@@ -1277,9 +1277,15 @@ namespace Ignition
+             else
+             {
+                 Add(SectionLabel(L.T("CONTROLS")));
++                var padRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0), Dock = DockStyle.Top };
+                 var editControls = Pill(L.T("EDIT CONTROLS"));
+                 editControls.Click += (s, e) => OpenControlsWindow();
+-                Add(editControls);
++                var gamepadPage = Pill(L.T("GAMEPAD"));
++                gamepadPage.Margin = new Padding(S(12), 0, 0, 0);
++                gamepadPage.Click += (s, e) => OpenGamepadWindow();
++                padRow.Controls.Add(editControls);
++                padRow.Controls.Add(gamepadPage);
++                Add(padRow);
+                 Add(Note(L.T("Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.")));
+             }
+             AddQuitHotkeySection(Add);
