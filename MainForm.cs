@@ -1277,9 +1277,15 @@ namespace Ignition
             else
             {
                 Add(SectionLabel(L.T("CONTROLS")));
+                var padRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0), Dock = DockStyle.Top };
                 var editControls = Pill(L.T("EDIT CONTROLS"));
                 editControls.Click += (s, e) => OpenControlsWindow();
-                Add(editControls);
+                var gamepadPage = Pill(L.T("GAMEPAD"));
+                gamepadPage.Margin = new Padding(S(12), 0, 0, 0);
+                gamepadPage.Click += (s, e) => OpenGamepadWindow();
+                padRow.Controls.Add(editControls);
+                padRow.Controls.Add(gamepadPage);
+                Add(padRow);
                 Add(Note(L.T("Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.")));
             }
             AddQuitHotkeySection(Add);
@@ -1606,8 +1612,11 @@ namespace Ignition
                 Version fv = PackageUpdate.ForkVersion(build), tv = PackageUpdate.ParseVersion(o.Release.Tag);
                 return fv != null && tv != null && PackageUpdate.Compare(fv, tv) == 0;
             }
+            // the same number as the test build installed is not that release: it is the stable one, and picking it switches
+            bool testHere = (build ?? "").IndexOf("[Test]", StringComparison.OrdinalIgnoreCase) >= 0;
             return PackageUpdate.LarpVersion(build) is Version v && v == o.Version
-                   && (PackageUpdate.LarpFlavour(build) ?? "nvidia") == o.Flavour;
+                   && (PackageUpdate.LarpFlavour(build) ?? "nvidia") == o.Flavour
+                   && o.Release.Prerelease == testHere;
         }
 
         /// <summary>Settings > Version: the releases of the build larp comes from, in a list; the one picked is installed
@@ -1648,13 +1657,13 @@ namespace Ignition
                         var list = all.Take(12).ToList();
                         if (mine >= 12) list.Add(all[mine]);
                         int here = mine < 0 ? -1 : Math.Min(mine, list.Count - 1);
-                        // the newest is the one updates bring: the newest stable release (AMD builds come only as tests)
-                        int newest = flavour == "amd" ? 0 : Math.Max(0, list.FindIndex(o => !o.Release.Prerelease));
+                        // the newest is the one updates bring: the newest stable release, so a test is never the default pick
+                        int newest = Math.Max(0, list.FindIndex(o => !o.Release.Prerelease));
                         string[] labels = list.Select((o, i) =>
                         {
                             var marks = new List<string>();
                             if (i == newest) marks.Add(L.T("newest"));
-                            if (o.Release.Prerelease) marks.Add(L.T("test"));
+                            marks.Add(o.Release.Prerelease ? L.T("test build") : L.T("stable release"));
                             if (i == here) marks.Add(L.T("installed"));
                             return o.Release.Tag + "  ·  " + o.Release.Published.ToLocalTime().ToString("d MMM yyyy", L.Culture)
                                    + (marks.Count > 0 ? "  (" + string.Join(", ", marks) + ")" : "");
@@ -3301,6 +3310,9 @@ namespace Ignition
             bool sourceChanged = LarpSourceChanged;
             string pinned = sourceChanged ? null : PinnedTag; // larp stays on a version chosen in Settings > Version
             string tagHere = Package.ReadIni(pkg.LauncherIni).TryGetValue("larp_tag_installed", out string th) ? th : "";
+            // a test build: by the tag Ignition installed it from, or by the [Test] larp writes in BUILD.txt (an install
+            // from a zip keeps no tag, which is the usual case)
+            bool testHere = GitHub.IsTestTag(tagHere) || (build ?? "").IndexOf("[Test]", StringComparison.OrdinalIgnoreCase) >= 0;
             bool withDarner = darner;
             Darner.Offer darnerFound = null;
             System.Threading.Tasks.Task.Run(() =>
@@ -3334,7 +3346,7 @@ namespace Ignition
                     Version mine = PackageUpdate.LarpVersion(build);
                     if (sourceChanged || fork) mine = null; // another build of larp: its newest release, as a FULL install
                     var releases = GitHub.Releases(repo, manual);
-                    larp = GitHub.FindLarp(releases, flavour, mine, sourceChanged || fork ? null : PackageUpdate.LarpFlavour(build));
+                    larp = GitHub.FindLarp(releases, flavour, mine, sourceChanged || fork ? null : PackageUpdate.LarpFlavour(build), testHere);
                     if (larp != null) larp.Repo = repo;
                     if (larp != null && forkRepo)
                     {
@@ -3356,7 +3368,10 @@ namespace Ignition
                     if (larp != null && !sourceChanged && !fork)
                     {
                         bool newer;
-                        if (mine != null) newer = larp.Version > mine || larp.Version == mine && PackageUpdate.LarpFlavour(build) is string f && f != larp.Flavour;
+                        // the stable release of the version a test build has counts as newer: same number, but it is the
+                        // one larp stands behind, and without this there is no way off a test build
+                        bool replacingTest = testHere && !larp.Release.Prerelease;
+                        if (mine != null) newer = larp.Version > mine || larp.Version == mine && (replacingTest || PackageUpdate.LarpFlavour(build) is string f && f != larp.Flavour);
                         else
                         {
                             // an older build names no version, only when it was built
@@ -3397,7 +3412,16 @@ namespace Ignition
                         if (manual && githubNote != null)
                         {
                             string layer = withDarner ? "Darner" : "larp";
-                            if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
+                            // Ignition's releases come from GitHub, larp's from its own server (git.gtahub.st): when only that
+                            // one stalls, "couldn't reach GitHub" sends people looking at the wrong thing
+                            if (error != null && !withDarner && error.StartsWith("larp: "))
+                            {
+                                githubNote.Text = (ign == null ? L.T("Ignition is up to date.") : L.T("Found a new Ignition."))
+                                                + " " + L.T("larp's update servers didn't answer this time. Try again in a minute.")
+                                                + " (" + error.Substring("larp: ".Length) + ")";
+                                githubNote.ForeColor = ign == null ? Theme.PictureWarn : Theme.Good;
+                            }
+                            else if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
                             else if (!layerNew && ignitionOffer == null)
                             {
                                 githubNote.Text = "Up to date: Ignition " + GitHub.IgnitionVersionText + ", "
@@ -3459,10 +3483,17 @@ namespace Ignition
                     + (notes != null ? "\n\n" + L.T("What's new:") + "\n" + notes : "")
                     + "\n\n" + L.F("Ignition downloads {0}{1} from larp's releases and installs it. It backs up your saves first and keeps your settings, options and game folder.",
                         o.Asset.Name, mb(o.Asset.Size))
+                    + (o.Release.Prerelease ? "\n\n" + L.T("This is a test version, and it can have bugs.") : "")
                     + (GitHub.CommunityNote(LarpRepo) is string community ? "\n\n" + community : ""),
-                    new[] { L.T("Skip this version"), L.T("Not now"), L.T("Download and update") }, primary: 2, cancel: 1);
+                    new[] { L.T("Skip this version"), L.T("Not now"), L.T("Choose another version"), L.T("Download and update") }, primary: 3, cancel: 1);
                 if (a == 0) RememberSkip("skip_larp", o.Version);
-                if (a == 2) UpdateLarp(o);
+                if (a == 2)
+                {
+                    // straight to Settings > Version: any release can be installed from there, tests included
+                    if (versionButton != null) ChooseLarpVersion();
+                    else SetStatus(L.T("Choose the version in Settings > Version."), Theme.DialogText);
+                }
+                if (a == 3) UpdateLarp(o);
             }
             if (darnerOffer != null)
             {

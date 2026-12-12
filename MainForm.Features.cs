@@ -669,6 +669,8 @@ namespace Ignition
             catch (Exception ex) { Log("controls.ini: " + ex.Message); }
             var ini = Package.ReadIni(pkg.LauncherIni);
             foreach (var kv in ControlsWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
+            // the Gamepad page's own switches (the PS5 patch's speed limiter, saves, its logs), the same way
+            foreach (var kv in GamepadWindow.Environment(ini)) psi.EnvironmentVariables[kv.Key] = kv.Value;
             // larp-dilih has the DualSense's haptics off unless told otherwise, so the ticked box in Controls has to say it
             // (not when dilih's own F10 menu or launcher set them: settings.ini has the line then)
             if (!psi.EnvironmentVariables.ContainsKey("LARP_DS_HAPTICS") && ControlsWindow.OwnKeymap(pkg) && !HapticsChosenInGame())
@@ -1057,6 +1059,15 @@ namespace Ignition
             {
                 WithPresence(L.T("Changing the controls"), () => w.ShowDialog(this));
                 if (w.Saved) { SetStatus(game != null ? L.T("Controls saved. The game uses them the next time it starts.") : L.T("Controls saved."), Theme.Good); NoteGameRestart(); }
+            }
+        }
+
+        void OpenGamepadWindow()
+        {
+            using (var w = new GamepadWindow(pkg))
+            {
+                WithPresence(L.T("Changing the gamepad settings"), () => w.ShowDialog(this));
+                if (w.Saved) { SetStatus(game != null ? L.T("Gamepad settings saved. The game uses them the next time it starts.") : L.T("Gamepad settings saved."), Theme.Good); NoteGameRestart(); }
             }
         }
     }
