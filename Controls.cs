@@ -97,6 +97,91 @@ namespace Ignition
 
         static bool IsInstalled(string family) => FontFiles().ContainsKey(FontKey(family));
 
+        // —— Chinese ——
+        // Every face above is Latin: Helvetica Now, Segoe UI, Bahnschrift, Impact have no Chinese characters, so
+        // Windows draws the Chinese with its fallback (宋体, SimSun), which looks nothing like them: uneven strokes,
+        // a serif in a grotesque window. With a Chinese language the launcher uses a Chinese family of the same
+        // weight instead. HarmonyOS Sans, MiSans and Source Han Sans are the closest to Helvetica Now and are used
+        // when they're installed; Microsoft YaHei comes with Windows and is the usual answer.
+        static string cjkFace;
+
+        /// <summary>A Chinese font named in launcher.ini (zh_font = …), for a PC whose Chinese face is another one.</summary>
+        static string CjkFromIni()
+        {
+            try
+            {
+                string root = Package.FindRoot();
+                if (root == null) return null;
+                if (Package.ReadIni(Path.Combine(root, "launcher.ini")).TryGetValue("zh_font", out string f)
+                    && !string.IsNullOrWhiteSpace(f) && IsInstalled(f.Trim()))
+                    return f.Trim();
+            }
+            catch { }
+            return null;
+        }
+
+        /// <summary>Does this family come with a real bold face? A family without one draws its bold by smearing the
+        /// regular letters, which at these sizes looks worse than the fallback this is here to replace.</summary>
+        static bool HasBold(string family)
+        {
+            string key = FontKey(family);
+            foreach (string k in FontFiles().Keys) if (k.Contains(key + "bold")) return true;
+            return false;
+        }
+
+        /// <summary>In the order they suit Helvetica Now: the Chinese faces that are drawn like a grotesque, then the
+        /// ones that come with Windows.</summary>
+        static readonly string[] CjkCandidates =
+        {
+            "HarmonyOS Sans SC", "MiSans", "Source Han Sans SC", "Noto Sans SC",
+            "OPPO Sans", "Microsoft YaHei UI", "Microsoft YaHei", "SimHei"
+        };
+
+        /// <summary>The Chinese face in use, or null when the launcher speaks English or has no Chinese font.</summary>
+        public static string CjkFace
+        {
+            get
+            {
+                if (cjkFace != null) return cjkFace;
+                if (L.Code == "en") return null;
+                cjkFace = CjkFromIni();
+                if (cjkFace == null)
+                    foreach (string n in CjkCandidates)
+                        if (IsInstalled(n) && HasBold(n)) { cjkFace = n; break; }
+                if (cjkFace == null)
+                    foreach (string n in CjkCandidates)
+                        if (IsInstalled(n)) { cjkFace = n; break; }
+                return cjkFace;
+            }
+        }
+
+        /// <summary>A Chinese character fills its square, where the Latin one beside it is shorter: at the same point
+        /// size a line of Chinese looks like a bigger typeface than the English it replaced. 0.9 keeps the height.</summary>
+        const float CjkScale = 0.9f;
+
+        /// <summary>A Chinese font in the weight of a Helvetica Now face ("Display Black", "Text Medium" …). Its
+        /// bold and light files are loaded too: from a collection the family only has the styles that were added,
+        /// and a bold made by smearing the regular one looks bad at the sizes this window draws.</summary>
+        static Font CjkFont(string face, float size)
+        {
+            size *= CjkScale;
+            bool bold = face.EndsWith("Bold") || face.EndsWith("Black") || face.EndsWith("Medium");
+            string family = CjkFace;
+            FontStyle style = bold ? FontStyle.Bold : FontStyle.Regular;
+            try
+            {
+                string key = FontKey(family);
+                foreach (var kv in FontFiles())
+                    if (kv.Key.Contains(key) && File.Exists(kv.Value) && windowsFilesLoaded.Add(kv.Value))
+                        WindowsFonts.AddFontFile(kv.Value);
+                var fam = WindowsFonts.Families.FirstOrDefault(f => f.Name.Equals(family, StringComparison.OrdinalIgnoreCase));
+                if (fam != null) return new Font(fam, size, fam.IsStyleAvailable(style) ? style : FontStyle.Regular);
+            }
+            catch { }
+            try { return new Font(family, size, style); } // by name: slower the first time, but it finds the bold face
+            catch { return PickLatin(face, size); }
+        }
+
         /// <summary>An installed font, loaded from its file (its bold file too, for bold).</summary>
         public static Font SystemFont(string family, float size, FontStyle style = FontStyle.Regular)
         {
@@ -159,8 +244,11 @@ namespace Ignition
         const bool ForceArial = false;
 #endif
 
-        /// <summary>A Helvetica Now face ("Text Regular", "Display Bold" …), or Arial in the same weight.</summary>
-        public static Font Pick(string face, float size)
+        /// <summary>A Helvetica Now face ("Text Regular", "Display Bold" …), or Arial in the same weight; in Chinese,
+        /// the Chinese face in that weight instead.</summary>
+        public static Font Pick(string face, float size) => CjkFace != null ? CjkFont(face, size) : PickLatin(face, size);
+
+        static Font PickLatin(string face, float size)
         {
             if (D.Font != null) return DesignFont(face, size);
             string family = "HelveticaNow" + face;
@@ -230,7 +318,8 @@ namespace Ignition
         public static string Case(string s) => s == null ? null : D.Caps ? s.ToUpper(L.Culture) : L.Sentence(s);
 
         /// <summary>The design's big-heading face at <paramref name="size"/> (Impact for tall condensed headings).</summary>
-        public static Font Display(float size) => D.Display == "impact" ? SystemFont("Impact", size) : Pick("Display Black", size);
+        public static Font Display(float size) => CjkFace != null ? CjkFont("Display Black", size)
+            : D.Display == "impact" ? SystemFont("Impact", size) : Pick("Display Black", size);
 
         /// <summary>A rounded rectangle with exactly this radius, whatever the design's corners.</summary>
         public static GraphicsPath RoundedExact(RectangleF r, float radius)

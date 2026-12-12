@@ -1277,9 +1277,15 @@ namespace Ignition
             else
             {
                 Add(SectionLabel(L.T("CONTROLS")));
+                var padRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = new Padding(0), Dock = DockStyle.Top };
                 var editControls = Pill(L.T("EDIT CONTROLS"));
                 editControls.Click += (s, e) => OpenControlsWindow();
-                Add(editControls);
+                var gamepadPage = Pill(L.T("GAMEPAD"));
+                gamepadPage.Margin = new Padding(S(12), 0, 0, 0);
+                gamepadPage.Click += (s, e) => OpenGamepadWindow();
+                padRow.Controls.Add(editControls);
+                padRow.Controls.Add(gamepadPage);
+                Add(padRow);
                 Add(Note(L.T("Keyboard and mouse keys, mouse sensitivity and controller options (input mode, button prompts, DualSense). The game reads them when it starts.")));
             }
             AddQuitHotkeySection(Add);
@@ -3397,7 +3403,16 @@ namespace Ignition
                         if (manual && githubNote != null)
                         {
                             string layer = withDarner ? "Darner" : "larp";
-                            if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
+                            // Ignition's releases come from GitHub, larp's from its own server (git.gtahub.st): when only that
+                            // one stalls, "couldn't reach GitHub" sends people looking at the wrong thing
+                            if (error != null && !withDarner && error.StartsWith("larp: "))
+                            {
+                                githubNote.Text = (ign == null ? L.T("Ignition is up to date.") : L.T("Found a new Ignition."))
+                                                + " " + L.T("larp's update servers didn't answer this time. Try again in a minute.")
+                                                + " (" + error.Substring("larp: ".Length) + ")";
+                                githubNote.ForeColor = ign == null ? Theme.PictureWarn : Theme.Good;
+                            }
+                            else if (error != null) { githubNote.Text = L.T("Couldn't reach GitHub.") + " " + error; githubNote.ForeColor = Theme.Bad; }
                             else if (!layerNew && ignitionOffer == null)
                             {
                                 githubNote.Text = "Up to date: Ignition " + GitHub.IgnitionVersionText + ", "
