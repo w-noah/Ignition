@@ -26,6 +26,11 @@ namespace Ignition
         /// another repository (a fork). CNF and LarpCity are one repository since the move to gtahub.</summary>
         public const string DefaultLarpRepo = LarpCityRepo;
 
+        /// <summary>LarpCity's larp is mirrored on GitHub as well. Both addresses are asked at the same time and the
+        /// first answer that comes back is the one used, so a site that stalls can't slow the check or fail it.</summary>
+        public const string LarpCityGitHubRepo = "larpcity/larp";
+        static readonly string[] LarpCityMirrors = { LarpCityRepo, LarpCityGitHubRepo };
+
         /// <summary>The GitHub repositories CNF and LarpCity came from before the move to gtahub (gamingwithhomie/larp
         /// was renamed larpcity/larp, and neither has releases now); launcher.ini may still name them.</summary>
         static readonly string[] OldLarpCityRepos = { "larpcity/larp", "gamingwithhomie/larp" };
@@ -123,7 +128,9 @@ namespace Ignition
             KnownLarp(repo)
                 ? L.F("Note: the larp Ignition installs ({0}) is a community version of larp made by its own authors. It isn't the original larp, and Ignition didn't make it.", KnownLarp(repo) ? repo : DefaultLarpRepo)
                 : null;
-        public const string IgnitionRepo = "zro-zro-zro-zro/Ignition";
+        // the fork that carries the Chinese build: its releases are the ones Check now looks at, so a new build of ours
+        // is offered as an update (the tags there are v1.14.4.3, one number above the upstream 1.14.4 they are built from)
+        public const string IgnitionRepo = "w-noah/Ignition";
 
         public sealed class Asset { public string Name, Url; public long Size; }
         public sealed class Release
@@ -157,7 +164,9 @@ namespace Ignition
             var r = (HttpWebRequest)WebRequest.Create(url);
             r.UserAgent = "Ignition-launcher";
             r.Accept = "application/vnd.github+json";
-            r.Timeout = 15000;
+            // larp's own releases come from gtahub (a Gitea behind Cloudflare), which stalls now and then on a slow
+            // line: it gets longer than GitHub, whose answers are cached for the check at start
+            r.Timeout = url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0 ? 30000 : 15000;
             r.ReadWriteTimeout = 30000;
             r.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
             return r;
@@ -174,51 +183,98 @@ namespace Ignition
         {
             string body = CacheFile(repo, ".json"), tag = CacheFile(repo, ".etag");
             try { if (!fresh && File.Exists(body) && DateTime.UtcNow - File.GetLastWriteTimeUtc(body) < TimeSpan.FromHours(1)) return File.ReadAllText(body); } catch { }
-            var req = Request(url);
-            try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
-            try
+            // gtahub stalls now and then instead of refusing: one more go, so "Check now" doesn't fail on a bad minute
+            for (int attempt = 1; ; attempt++)
             {
-                using (var resp = (HttpWebResponse)req.GetResponse())
-                using (var rd = new StreamReader(resp.GetResponseStream()))
+                var req = Request(url);
+                try { if (File.Exists(body) && File.Exists(tag)) req.Headers[HttpRequestHeader.IfNoneMatch] = File.ReadAllText(tag).Trim(); } catch { }
+                try
                 {
-                    string json = rd.ReadToEnd();
-                    try
+                    using (var resp = (HttpWebResponse)req.GetResponse())
+                    using (var rd = new StreamReader(resp.GetResponseStream()))
                     {
-                        Directory.CreateDirectory(Path.GetDirectoryName(body));
-                        File.WriteAllText(body, json);
-                        string etag = resp.Headers["ETag"];
-                        if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
+                        string json = rd.ReadToEnd();
+                        try
+                        {
+                            Directory.CreateDirectory(Path.GetDirectoryName(body));
+                            File.WriteAllText(body, json);
+                            string etag = resp.Headers["ETag"];
+                            if (!string.IsNullOrEmpty(etag)) File.WriteAllText(tag, etag); else File.Delete(tag);
+                        }
+                        catch { }
+                        return json;
                     }
-                    catch { }
-                    return json;
+                }
+                catch (WebException ex) when (ex.Response is HttpWebResponse r)
+                {
+                    using (r)
+                    {
+                        if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
+                        if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
+                        if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
+                        {
+                            string when = "";
+                            if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
+                                when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
+                            throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
+                        }
+                        throw;
+                    }
+                }
+                // no answer at all: a stalled connection, which is what gtahub does; GitHub refusing is handled above
+                catch (WebException ex) when (attempt == 1 && ex.Response == null
+                                              && url.IndexOf(GtaHub, StringComparison.OrdinalIgnoreCase) >= 0
+                                              && (ex.Status == WebExceptionStatus.Timeout || ex.Status == WebExceptionStatus.ConnectionClosed
+                                                  || ex.Status == WebExceptionStatus.ReceiveFailure || ex.Status == WebExceptionStatus.KeepAliveFailure))
+                {
                 }
             }
-            catch (WebException ex) when (ex.Response is HttpWebResponse r)
+        }
+        /// <summary>The releases list's address for a repository (gtahub is a Gitea server: the same releases JSON as
+        /// GitHub's, at its own address).</summary>
+        static string ReleasesUrl(string repo) =>
+            OnGtaHub(repo)
+                ? "https://" + GtaHub + "/api/v1/repos/" + repo.Substring(GtaHub.Length + 1) + "/releases?limit=30"
+                : "https://api.github.com/repos/" + repo + "/releases?per_page=30";
+
+        /// <summary>LarpCity's larp from both of its addresses at once: whichever answers first is the one used, so
+        /// gtahub (behind Cloudflare, it stalls now and then) can't hold the check up or fail it.</summary>
+        static string LarpCityJson(bool fresh)
+        {
+            var calls = new List<System.Threading.Tasks.Task<string>>();
+            foreach (string mirror in LarpCityMirrors)
             {
-                using (r)
+                string repo = mirror;
+                calls.Add(System.Threading.Tasks.Task.Run<string>(() =>
                 {
-                    if (r.StatusCode == HttpStatusCode.NotModified && File.Exists(body)) { File.SetLastWriteTimeUtc(body, DateTime.UtcNow); return File.ReadAllText(body); }
-                    if (!fresh && File.Exists(body)) return File.ReadAllText(body); // refused: the last answer will do at start
-                    if ((int)r.StatusCode == 403 || (int)r.StatusCode == 429)
-                    {
-                        string when = "";
-                        if (r.Headers["X-RateLimit-Remaining"] == "0" && long.TryParse(r.Headers["X-RateLimit-Reset"], out long reset))
-                            when = " " + L.F("Try again after {0}.", DateTimeOffset.FromUnixTimeSeconds(reset).ToLocalTime().ToString("t", L.Culture));
-                        throw new IOException(L.T("GitHub's check limit for your internet address is used up for now. Everyone on the same VPN or network shares it.") + when, ex);
-                    }
-                    throw;
-                }
+                    try { return Fetch(ReleasesUrl(repo), repo, fresh); } catch { return null; }
+                }));
             }
+            Exception last = null;
+            while (calls.Count > 0)
+            {
+                int i = System.Threading.Tasks.Task.WaitAny(calls.Cast<System.Threading.Tasks.Task>().ToArray(), 45000);
+                if (i < 0) break;
+                System.Threading.Tasks.Task<string> done = calls[i];
+                calls.RemoveAt(i);
+                string json = null;
+                try { json = done.Result; } catch (Exception ex) { last = ex; }
+                if (!string.IsNullOrEmpty(json)) return json;
+            }
+            throw last ?? new IOException(L.T("larp's update servers didn't answer this time. Try again in a minute."));
         }
 
         /// <summary>The repository's releases, newest first (drafts aren't listed by GitHub).</summary>
         public static List<Release> Releases(string repo, bool fresh = true)
         {
-            // gtahub is a Gitea server: the same releases JSON as GitHub's, at its own address
-            string url = OnGtaHub(repo)
-                ? "https://" + GtaHub + "/api/v1/repos/" + repo.Substring(GtaHub.Length + 1) + "/releases?limit=30"
-                : "https://api.github.com/repos/" + repo + "/releases?per_page=30";
-            string json = Fetch(url, repo, fresh);
+            string json = LarpCityMirrors.Any(m => m.Equals((repo ?? "").Trim(), StringComparison.OrdinalIgnoreCase))
+                ? LarpCityJson(fresh)
+                : Fetch(ReleasesUrl(repo), repo, fresh);
+            return ParseReleases(json);
+        }
+
+        static List<Release> ParseReleases(string json)
+        {
             var ser = new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = int.MaxValue };
             var list = new List<Release>();
             foreach (var o in ser.Deserialize<object[]>(json).OfType<Dictionary<string, object>>())
@@ -300,14 +356,15 @@ namespace Ignition
 
         /// <summary>The newest larp release for <paramref name="flavour"/>, as the zip to download: the small UPDATE zip
         /// when <paramref name="installed"/> is the same minor version (its DLLs and upscalers are then current), the
-        /// FULL zip otherwise. NVIDIA builds come from stable releases (test releases only if there is no stable one);
-        /// AMD builds are all published as tests. Null if there is none.</summary>
+        /// FULL zip otherwise. Stable releases come first for either build, a test release only when no stable one has
+        /// this flavour: larp publishes the AMD build as tests, so that build still falls back to them when it must.
+        /// Null if there is none.</summary>
         public static LarpOffer FindLarp(List<Release> releases, string flavour, Version installed, string installedFlavour = null)
         {
             // switching between the NVIDIA and AMD builds needs the whole package, not just the update
             if (installedFlavour != null && !installedFlavour.Equals(flavour, StringComparison.OrdinalIgnoreCase)) installed = null;
             LarpOffer best = null;
-            foreach (bool allowPre in flavour == "amd" ? new[] { true } : new[] { false, true })
+            foreach (bool allowPre in new[] { false, true })
             {
                 foreach (var r in releases)
                 {
